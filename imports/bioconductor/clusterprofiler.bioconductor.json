@@ -1,18 +1,22 @@
 {
-    "Author": "Guangchuang Yu [aut, cre, cph] (ORCID: <https://orcid.org/0000-0002-6485-8781>), Li-Gen Wang [ctb], Xiao Luo [ctb], Meijun Chen [ctb], Giovanni Dall'Olio [ctb], Wanqian Wei [ctb], Chun-Hui Gao [ctb] (ORCID: <https://orcid.org/0000-0002-1445-7939>)",
+    "Author": "Guangchuang Yu [aut, cre, cph] (ORCID: <https://orcid.org/0000-0002-6485-8781>), Li-Gen Wang [ctb], Giovanni Dall'Olio [ctb], Qianwen Wang [ctb], Wanqian Wei [ctb], Chun-Hui Gao [ctb] (ORCID: <https://orcid.org/0000-0002-1445-7939>)",
     "BugReports": "https://github.com/YuLab-SMU/clusterProfiler/issues",
-    "Date/Publication": "2026-10-19",
+    "Date/Publication": "2026-11-26",
     "Depends": [
         "R (>= 4.2.0)"
     ],
-    "Description": "A universal tool for interpreting functional characteristics of omics data. It supports Over-Representation Analysis (ORA) and Gene Set Enrichment Analysis (GSEA) for both coding and non-coding genomics data of thousands of species. It provides a unified and tidy interface to access, manipulate, and visualize enrichment results. A key capability is the simultaneous analysis and comparison of datasets from multiple treatments or time points. Furthermore, it integrates Large Language Model (LLM) capabilities to provide automated and insightful interpretation of enrichment results.",
+    "Description": "A universal tool for interpreting functional characteristics of omics data. It supports Over-Representation Analysis (ORA) and Gene Set Enrichment Analysis (GSEA) for both coding and non-coding genomics data of thousands of species. It provides a unified and tidy interface to access, manipulate, and visualize enrichment results. A key capability is the simultaneous analysis and comparison of datasets from multiple treatments or time points. It also provides high-level access to topology-aware enrichment workflows powered by 'enrichit', including single-network and multi-layer network enrichment for Gene Ontology and KEGG analyses. Furthermore, it integrates Large Language Model (LLM) capabilities to provide automated and insightful interpretation of enrichment results.",
+    "Enhances": [
+        "aisdk.mcp",
+        "gpsadb"
+    ],
     "Imports": [
         "AnnotationDbi",
         "GO.db",
         "GOSemSim (>= 2.27.2)",
         "aisdk",
         "dplyr",
-        "enrichit (>= 0.1.1)",
+        "enrichit (>= 0.1.6)",
         "enrichplot (>= 1.9.3)",
         "ggplot2",
         "gson (>= 0.0.7)",
@@ -21,6 +25,7 @@
         "jsonlite",
         "magrittr",
         "methods",
+        "parallel",
         "plyr",
         "qvalue",
         "rlang",
@@ -30,7 +35,7 @@
         "yulab.utils (>= 0.2.3)"
     ],
     "License": "Artistic-2.0",
-    "MD5sum": "4dfd43e4135925b09825ac0458b3e6ae",
+    "MD5sum": "3ed5f8eb34c778b519ae64b23661023c",
     "Maintainer": "Guangchuang Yu <guangchuangyu@gmail.com>",
     "NeedsCompilation": "no",
     "Package": "clusterProfiler",
@@ -39,15 +44,21 @@
         "AnnotationHub",
         "BiocManager",
         "DOSE",
+        "ape",
+        "digest",
         "ggtangle",
+        "ggtree",
+        "mechgraph",
         "org.Hs.eg.db",
         "quarto",
         "readr",
-        "testthat"
+        "testthat",
+        "treeio",
+        "withr"
     ],
     "Title": "A Universal Enrichment Tool for Interpreting Omics Data",
     "URL": "https://yulab-smu.top/contribution-knowledge-mining/",
-    "Version": "4.20.3",
+    "Version": "4.22.1",
     "VignetteBuilder": "quarto",
     "biocViews": [
         "Annotation",
@@ -61,10 +72,10 @@
         "Software",
         "Visualization"
     ],
-    "dependencyCount": "138",
-    "git_branch": "RELEASE_3_23",
-    "git_last_commit": "72bb1f4",
-    "git_last_commit_date": "2026-10-18",
+    "dependencyCount": "141",
+    "git_branch": "RELEASE_3_24",
+    "git_last_commit": "03c896e",
+    "git_last_commit_date": "2026-11-25",
     "git_url": "https://git.bioconductor.org/packages/clusterProfiler",
     "hasINSTALL": false,
     "hasLICENSE": false,
@@ -112,9 +123,9 @@
         "recountWorkflow",
         "vsclust"
     ],
-    "mac.binary.big-sur-x86_64.ver": "bin/macosx/big-sur-x86_64/contrib/4.6/clusterProfiler_4.20.3.tgz",
-    "mac.binary.sonoma-arm64.ver": "bin/macosx/sonoma-arm64/contrib/4.6/clusterProfiler_4.20.3.tgz",
-    "source.ver": "src/contrib/clusterProfiler_4.20.3.tar.gz",
+    "mac.binary.big-sur-x86_64.ver": "bin/macosx/big-sur-x86_64/contrib/4.6/clusterProfiler_4.21.4.tgz",
+    "mac.binary.sonoma-arm64.ver": "bin/macosx/sonoma-arm64/contrib/4.6/clusterProfiler_4.21.4.tgz",
+    "source.ver": "src/contrib/clusterProfiler_4.22.1.tar.gz",
     "suggestsMe": [
         "ChIPseeker",
         "ClusterGVis",
@@ -169,5 +180,5 @@
     "vignettes": [
         "vignettes/clusterProfiler/inst/doc/clusterProfiler.html"
     ],
-    "win.binary.ver": "bin/windows/contrib/4.6/clusterProfiler_4.20.3.zip"
+    "win.binary.ver": "bin/windows/contrib/4.6/clusterProfiler_4.21.4.zip"
 }
