@@ -4,9 +4,10 @@ about:
 
     recruits sequences sharing k-mers with a query using back_to_sequences, and
 
-    aligns them against the query with BLAST. It can also process a session ID
+    aligns them against the query with BLAST. Accessions and query can also be
 
-    from the Logan search portal (logan-search.org).
+    retrieved from a logan-search.org session or from a brc-analytics Logan Search
+    job.
 
     '
   dev_url: https://github.com/pierrepeterlongo/logan_blaster
@@ -23,14 +24,14 @@ build:
   run_exports:
   - null
   script:
-  - export SETUPTOOLS_SCM_PRETEND_VERSION=0.1.5
+  - export SETUPTOOLS_SCM_PRETEND_VERSION=0.1.6
   - -m pip install . --no-deps --no-build-isolation -vv
 extra:
   recipe-maintainers:
   - pierrepeterlongo
 package:
   name: logan_blaster
-  version: 0.1.5
+  version: 0.1.6
 requirements:
   host:
   - python >=3.8
@@ -41,13 +42,13 @@ requirements:
   run:
   - python >=3.8
   - blast
-  - jq
+  - pyarrow
   - back_to_sequences
   - wget
   - count_logan_tig_coverage
 source:
-  sha256: df64f20ff28282f6670f3a116312a8fa92fead27349c78dc63e44b5ec895114e
-  url: https://github.com/pierrepeterlongo/logan_blaster/archive/refs/tags/v0.1.5.tar.gz
+  sha256: 496d16ef5198604c6e2bf3b2d050893154d66408d02cb4712fb125a57b8d5d9d
+  url: https://github.com/pierrepeterlongo/logan_blaster/archive/refs/tags/v0.1.6.tar.gz
 test:
   commands:
   - logan_blaster --version

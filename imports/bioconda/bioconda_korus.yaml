@@ -1,0 +1,37 @@
+about:
+  home: https://github.com/BirolLab/korus
+  license: GPL-3.0-or-later
+  license_file: LICENSE
+  summary: Probabilistic ancestry inference using Bloom filter-encoded k-mer signals
+build:
+  noarch: generic
+  number: 0
+  run_exports:
+  - null
+package:
+  name: korus
+  version: 1.1.1
+requirements:
+  run:
+  - python >=3.9,<3.13
+  - btllib >=1.7.1
+  - snakemake
+  - ntcard >=1.0.1
+  - ntstat
+  - numpy
+  - pandas
+  - scikit-learn
+  - matplotlib-base
+  - plotly
+  - packaging
+  - ntroot >=1.2.2
+source:
+  sha256: 7f2c10ac9e7b59747f224341775cd4adcd786f0a8e11810df297d72eac2390b8
+  url: https://github.com/BirolLab/korus/releases/download/v1.1.1/KORUS-1.1.1.tar.gz
+test:
+  commands:
+  - korus --version
+  - korusEncode --help
+  - korusDecode.py --help
+  - korusAggregateMatrices.py --help
+  - korusMatrix.py --help
