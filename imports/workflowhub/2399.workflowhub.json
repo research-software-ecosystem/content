@@ -1,0 +1,27 @@
+{
+    "content_blobs": [],
+    "create_time": "2026-11-24",
+    "creators": [
+        "Adam Hospital",
+        "Gen\u00eds Bayarri"
+    ],
+    "description": "# Protein conformational transitions calculations tutorial using BioExcel Building Blocks (biobb) and GOdMD: Nextflow\n\nNextflow version of the [python workflow](https://github.com/bioexcel/biobb_workflows/blob/main/biobb_wf_godmd/python/workflow.py), with the [BioBB Nextflow modules](https://github.com/bioexcel/biobb_adapters/tree/master/biobb_adapters/nextflow) it uses copied in `modules/`. Every step runs the BioBB block inside its biocontainer (or bioconda package) with the properties of [python/workflow.yml](https://github.com/bioexcel/biobb_workflows/blob/main/biobb_wf_godmd/python/workflow.yml).\n\nPorted by hand: utils_biobb `nextflow_wf_generator.py` can't translate the python logic of `workflow.py`, where step2 and step3 only run when their `molecules` property is not empty. Running the generator on it only refreshes the modules.\n\n## Run\n\nFrom a clone of this repository, with [Nextflow](https://www.nextflow.io/docs/latest/install.html) >=25.10.0 and Docker:\n\n```bash\nnextflow run biobb_wf_godmd/nextflow -profile docker\n```\n\nProfiles: `docker`, `apptainer`, `singularity` and `conda`. Results are written to `results/<id>/<step>/` (`-output-dir` to change it), with files named `<id>_<step>_<role>.<ext>`.\n\n## Inputs\n\n`samplesheet.csv` (`--input`): one row per system, all of them run in parallel. Paths are absolute or relative to the samplesheet folder. The default samplesheet runs the inputs of the python workflow.\n\n| Column | Python workflow input | Used by |\n|---|---|---|\n| `id` | | Name of the run, prefix of the output files |\n| `origin` | `origin.pdb` | step0_extract_chain |\n| `target` | `target.pdb` | step1_extract_chain |\n\nParameters (lists: give them in a `-params-file`):\n\n| Parameter | Default | Description |\n|---|---|---|\n| `step2_molecules` | `[[name: 'AP5']]` | `molecules` property of step2_remove_molecules (origin). Empty: step2 is skipped and step4/step5 take the step0 chains |\n| `step3_molecules` | `[]` | `molecules` property of step3_remove_molecules (target). Empty: step3 is skipped and step4/step5 take the step1 chains |\n\nFor example, `-params-file molecules.yml` with:\n\n```yaml\nstep2_molecules: [{name: AP5}]\nstep3_molecules: [{name: HOH}]\n```\n\n## Configuration\n\n`nextflow.config` has the BioBB properties (`ext.properties`) and output extensions (`ext.outputs`) of every step. Change them there or in a config file given with `-c`.\n\n## Steps\n\n| Step | Block | Description |\n|---|---|---|\n| step0_extract_chain | [biobb_structure_utils/extract_chain](modules/bioexcel/biobb_structure_utils/extract_chain/README.md) | Extracting the interesting chains from the origin structure |\n| step1_extract_chain | [biobb_structure_utils/extract_chain](modules/bioexcel/biobb_structure_utils/extract_chain/README.md) | Extracting the interesting chains from the target structure |\n| step2_remove_molecules | [biobb_structure_utils/remove_molecules](modules/bioexcel/biobb_structure_utils/remove_molecules/README.md) | Removing the inhibitor from the closed conformation (origin), only with `step2_molecules` |\n| step3_remove_molecules | [biobb_structure_utils/remove_molecules](modules/bioexcel/biobb_structure_utils/remove_molecules/README.md) | Removing the inhibitor from the closed conformation (target), only with `step3_molecules` |\n| step4_godmd_prep | [biobb_godmd/godmd_prep](modules/bioexcel/biobb_godmd/godmd_prep/README.md) | Computing the mapping |\n| step5_godmd_run | [biobb_godmd/godmd_run](modules/bioexcel/biobb_godmd/godmd_run/README.md) | Running GOdMD |\n| step6_cpptraj_convert | [biobb_analysis/cpptraj_convert](modules/bioexcel/biobb_analysis/cpptraj_convert/README.md) | Converting trajectory to DCD  |\n",
+    "discussion_links": [],
+    "doi": "",
+    "edam_operation": [],
+    "edam_topic": [],
+    "id": "2399",
+    "latest_version": "1",
+    "license": "Apache-2.0",
+    "link": "https://workflowhub.eu/workflows/2399?version=1",
+    "mapped_tools": [],
+    "name": "Nextflow Protein Conformational Transitions calculations tutorial",
+    "number_of_steps": 0,
+    "projects": [],
+    "source": "WorkflowHub",
+    "tags": [],
+    "tools": [],
+    "update_time": "2026-11-24",
+    "versions": "1",
+    "workflow_class": "Nextflow"
+}
