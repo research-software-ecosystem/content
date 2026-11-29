@@ -1,16 +1,16 @@
 # RSEc contents summary
 
-42586 tool folders, 9 sources.
+42608 tool folders, 9 sources.
 
 ## Tools per source
 
 | source | tools | share |
 | --- | --- | --- |
-| bio.tools | 35309 | 82.9% |
-| OEB Metrics | 40869 | 96.0% |
+| bio.tools | 35331 | 82.9% |
+| OEB Metrics | 40869 | 95.9% |
 | BioContainers | 9042 | 21.2% |
 | Bioconductor | 2430 | 5.7% |
-| Bioconda | 1535 | 3.6% |
+| Bioconda | 1536 | 3.6% |
 | BIII | 0 | 0.0% |
 | Galaxy | 559 | 1.3% |
 | Debian Med | 345 | 0.8% |
@@ -21,8 +21,8 @@
 | sources | tools | share |
 | --- | --- | --- |
 | 0 | 9 | 0.0% |
-| 1 | 1665 | 3.9% |
-| 2 | 36509 | 85.7% |
+| 1 | 1686 | 4.0% |
+| 2 | 36510 | 85.7% |
 | 3 | 2421 | 5.7% |
 | 4 | 1568 | 3.7% |
 | 5 | 245 | 0.6% |
@@ -37,8 +37,8 @@
 | OEB Metrics + BioContainers | 6192 |
 | bio.tools + OEB Metrics + Bioconductor | 1270 |
 | BioContainers only | 992 |
+| bio.tools only | 682 |
 | bio.tools + OEB Metrics + BioContainers | 662 |
-| bio.tools only | 661 |
 | bio.tools + OEB Metrics + Bioconductor + Bioconda | 635 |
 | bio.tools + OEB Metrics + BioContainers + Bioconductor | 383 |
 | bio.tools + OEB Metrics + BioContainers + Bioconda | 259 |
@@ -66,38 +66,38 @@
 | bio.tools + OEB Metrics + BioContainers + Bioconda + WorkflowHub | 13 |
 | bio.tools + OEB Metrics + BioContainers + Bioconda + Debian Med + WorkflowHub | 12 |
 | OEB Metrics only | 11 |
-| bio.tools + OEB Metrics + Bioconductor + Bioconda + Galaxy | 9 |
-| bio.tools + OEB Metrics + Bioconda + WorkflowHub | 9 |
-| (no source) | 9 |
 | bio.tools + OEB Metrics + BioContainers + Bioconductor + Bioconda | 9 |
+| bio.tools + OEB Metrics + Bioconductor + Bioconda + Galaxy | 9 |
+| (no source) | 9 |
 | bio.tools + Bioconductor | 9 |
+| bio.tools + OEB Metrics + Bioconda + WorkflowHub | 9 |
+| bio.tools + OEB Metrics + Bioconductor + Galaxy | 8 |
 | bio.tools + WorkflowHub | 8 |
 | bio.tools + OEB Metrics + Bioconductor + Bioconda + Galaxy + Debian Med + WorkflowHub | 8 |
-| bio.tools + OEB Metrics + Bioconductor + Galaxy | 8 |
 | bio.tools + Galaxy + WorkflowHub | 7 |
 | bio.tools + OEB Metrics + BioContainers + Galaxy + Debian Med | 6 |
 | bio.tools + OEB Metrics + Bioconductor + Bioconda + Galaxy + WorkflowHub | 6 |
-| bio.tools + OEB Metrics + BioContainers + Debian Med + WorkflowHub | 5 |
 | bio.tools + OEB Metrics + Bioconductor + Bioconda + WorkflowHub | 5 |
+| bio.tools + OEB Metrics + BioContainers + Debian Med + WorkflowHub | 5 |
 | bio.tools + OEB Metrics + Bioconda + Debian Med | 4 |
 | bio.tools + OEB Metrics + BioContainers + Galaxy + Debian Med + WorkflowHub | 4 |
-| bio.tools + OEB Metrics + Bioconductor + Debian Med | 3 |
 | OEB Metrics + Bioconda | 3 |
-| bio.tools + OEB Metrics + Debian Med + WorkflowHub | 3 |
+| bio.tools + Bioconda | 3 |
 | bio.tools + Bioconda + Galaxy | 3 |
+| bio.tools + OEB Metrics + Bioconductor + Debian Med | 3 |
+| bio.tools + OEB Metrics + Debian Med + WorkflowHub | 3 |
 | bio.tools + OEB Metrics + Bioconductor + WorkflowHub | 3 |
-| bio.tools + Bioconda | 2 |
-| bio.tools + OEB Metrics + Bioconda + Galaxy + Debian Med + WorkflowHub | 2 |
-| bio.tools + OEB Metrics + Bioconductor + Galaxy + WorkflowHub | 2 |
 | bio.tools + OEB Metrics + Galaxy + Debian Med + WorkflowHub | 2 |
 | bio.tools + OEB Metrics + Bioconductor + Bioconda + Galaxy + Debian Med | 2 |
-| BioContainers + Bioconductor | 1 |
+| bio.tools + OEB Metrics + Bioconda + Galaxy + Debian Med + WorkflowHub | 2 |
+| bio.tools + OEB Metrics + Bioconductor + Galaxy + WorkflowHub | 2 |
+| bio.tools + BioContainers + Bioconductor | 1 |
+| bio.tools + BioContainers | 1 |
+| bio.tools + OEB Metrics + Bioconda + Galaxy + Debian Med | 1 |
+| Bioconductor only | 1 |
 | OEB Metrics + Galaxy | 1 |
 | bio.tools + OEB Metrics + BioContainers + Bioconductor + Galaxy | 1 |
-| Bioconductor only | 1 |
-| bio.tools + OEB Metrics + Bioconda + Galaxy + Debian Med | 1 |
-| bio.tools + BioContainers | 1 |
-| bio.tools + BioContainers + Bioconductor | 1 |
+| BioContainers + Bioconductor | 1 |
 | bio.tools + OEB Metrics + BioContainers + Bioconductor + Bioconda + Debian Med | 1 |
 | bio.tools + OEB Metrics + BioContainers + Bioconductor + Bioconda + Galaxy | 1 |
 | bio.tools + OEB Metrics + BioContainers + Bioconductor + Bioconda + Galaxy + WorkflowHub | 1 |
