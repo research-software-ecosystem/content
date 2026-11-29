@@ -27,7 +27,7 @@
             ]
         }
     ],
-    "description": "Toolkit for FAIR-bioHeaders (FHR) metadata on genomic data files. It embeds validated provenance metadata headers with a checksum in FASTA, GFA and GFF3 files (combine), strips and verifies them, validates metadata against the FHR, FHP and FHGFF3 schemas, converts metadata between JSON, YAML, JSON-LD and HTML microdata, and assesses FAIRness. It ships as a Python library and command-line tool (bioheaders), with Galaxy tool wrappers, nf-core-style Nextflow modules and a Nextflow workflow.",
+    "description": "Toolkit for FAIR-bioHeaders metadata headers on genomic data files. It embeds validated provenance metadata and a checksum as a header in FASTA, GFA, and GFF3 files (combined), and verifies, validates, strips, and extracts those headers. Supported header types are FHR (genome assemblies), FHP (protein sets), FHGFF3 (GFF3 annotations) and FHT (transcriptomes), with plain or gzip/BGZF input. It also writes new metadata records with computed assembly statistics (metadata), converts metadata between YAML, JSON, JSON-LD and HTML microdata, builds samtools-compatible FASTA indexes for headed files (faidx), and assesses FAIRness. It is available as a Python library and command-line tool (bioheaders) on PyPI, Bioconda, and as a container, with Galaxy tools in the IUC Tool Shed and nf-core modules for Nextflow.",
     "documentation": [
         {
             "note": "FAIR-bioHeaders specification.",
@@ -73,23 +73,28 @@
         {
             "note": "Container image ghcr.io/fair-bioheaders/fair-bioheaders:0.8.1 (linux/amd64, linux/arm64).",
             "type": "Container file",
-            "url": "https://github.com/FAIR-bioHeaders/FAIR-bioHeaders-Tools/pkgs/container/fair-bioheaders",
-            "version": "0.8.1"
+            "url": "https://github.com/FAIR-bioHeaders/FAIR-bioHeaders-Tools/pkgs/container/fair-bioheaders"
         },
         {
             "note": "pip install fair-bioheaders",
             "type": "Software package",
-            "url": "https://pypi.org/project/fair-bioheaders/0.8.1/",
-            "version": "0.8.1"
+            "url": "https://pypi.org/project/fair-bioheaders/"
+        },
+        {
+            "type": "Software package",
+            "url": "https://anaconda.org/bioconda/fair-bioheaders"
+        },
+        {
+            "type": "Source code",
+            "url": "https://github.com/FAIR-bioHeaders/FAIR-bioHeaders-Tools/releases/latest"
         },
         {
             "type": "Tool wrapper (Galaxy)",
             "url": "https://github.com/FAIR-bioHeaders/FAIR-bioHeaders-Tools/tree/main/galaxy/tools/fair_bioheaders"
         },
         {
-            "type": "Source code",
-            "url": "https://github.com/FAIR-bioHeaders/FAIR-bioHeaders-Tools/releases/tag/v0.8.1",
-            "version": "0.8.1"
+            "type": "Tool wrapper (Galaxy)",
+            "url": "https://toolshed.g2.bx.psu.edu/repository?owner=iuc&name=suite_fair_bioheaders"
         }
     ],
     "editPermission": {
@@ -365,16 +370,9 @@
     "language": [
         "Python"
     ],
-    "lastUpdate": "2026-10-22T04:05:31.461496Z",
+    "lastUpdate": "2026-11-26T14:34:37.020100Z",
     "license": "MPL-2.0",
     "link": [
-        {
-            "note": "Dockstore entry for the fair-bioheaders Nextflow workflow (combine, then verify)",
-            "type": [
-                "Other"
-            ],
-            "url": "https://dockstore.org/workflows/github.com/FAIR-bioHeaders/FAIR-bioHeaders-Tools/fair-bioheaders"
-        },
         {
             "note": "Galaxy tool wrappers (combine, verify, strip, convert).",
             "type": [
@@ -390,17 +388,22 @@
             "url": "https://pypi.org/project/fair-bioheaders/"
         },
         {
-            "note": "nf-core-style Nextflow modules and a Nextflow workflow.",
-            "type": [
-                "Other"
-            ],
-            "url": "https://github.com/FAIR-bioHeaders/FAIR-bioHeaders-Tools/tree/main/nextflow"
-        },
-        {
             "type": [
                 "Issue tracker"
             ],
             "url": "https://github.com/FAIR-bioHeaders/FAIR-bioHeaders-Tools/issues"
+        },
+        {
+            "type": [
+                "Other"
+            ],
+            "url": "https://nf-co.re/modules/fairbioheaders_combine"
+        },
+        {
+            "type": [
+                "Repository"
+            ],
+            "url": "https://github.com/FAIR-bioHeaders/FAIR-bioHeaders-Nextflow"
         },
         {
             "type": [
@@ -426,16 +429,66 @@
     "owner": "adam7",
     "publication": [
         {
+            "doi": "10.1093/bib/bbae122",
+            "metadata": {
+                "abstract": "The lack of interoperable data standards among reference genome data-sharing platforms inhibits cross-platform analysis while increasing the risk of data provenance loss. Here, we describe the FAIR bioHeaders Reference genome (FHR), a metadata standard guided by the principles of Findability, Accessibility, Interoperability and Reuse (FAIR) in addition to the principles of Transparency, Responsibility, User focus, Sustainability and Technology. The objective of FHR is to provide an extensive set of data serialisation methods and minimum data field requirements while still maintaining extensibility, flexibility and expressivity in an increasingly decentralised genomic data ecosystem. The effort needed to implement FHR is low; FHR's design philosophy ensures easy implementation while retaining the benefits gained from recording both machine and human-readable provenance.",
+                "authors": [
+                    {
+                        "name": "Cain S"
+                    },
+                    {
+                        "name": "Geib S"
+                    },
+                    {
+                        "name": "Jacobs JL"
+                    },
+                    {
+                        "name": "Molik DC"
+                    },
+                    {
+                        "name": "Mungall C"
+                    },
+                    {
+                        "name": "Provin E"
+                    },
+                    {
+                        "name": "Raciti D"
+                    },
+                    {
+                        "name": "Richards S"
+                    },
+                    {
+                        "name": "Stein L"
+                    },
+                    {
+                        "name": "Sternberg P"
+                    },
+                    {
+                        "name": "Wilkinson MD"
+                    },
+                    {
+                        "name": "Wright A"
+                    },
+                    {
+                        "name": "Yook K"
+                    }
+                ],
+                "citationCount": 5,
+                "date": "2024-03-01T00:00:00Z",
+                "journal": "Briefings in bioinformatics",
+                "title": "FAIR Header Reference genome: a TRUSTworthy standard."
+            },
+            "pmcid": "PMC10981671",
+            "pmid": "38555475",
+            "type": [
+                "Primary"
+            ]
+        },
+        {
             "doi": "10.5281/zenodo.6762547",
             "note": "Zenodo concept DOI of the toolkit (all versions).",
             "type": [
                 "Other"
-            ]
-        },
-        {
-            "doi": "10.1093/bib/bbae122",
-            "type": [
-                "Primary"
             ]
         }
     ],
@@ -459,6 +512,6 @@
         }
     ],
     "version": [
-        "0.8.1"
+        "0.13.1"
     ]
 }
