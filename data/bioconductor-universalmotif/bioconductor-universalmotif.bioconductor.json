@@ -1,11 +1,11 @@
 {
-    "Author": "Benjamin Jean-Marie Tremblay [aut, cre] (ORCID: <https://orcid.org/0000-0002-7441-2951>), Spencer Nystrom [ctb] (ORCID: <https://orcid.org/0000-0003-1000-1579>)",
+    "Author": "Benjamin Jean-Marie Tremblay [aut, cre] (ORCID: <https://orcid.org/0000-0002-7441-2951>), Sabrina Nystrom [ctb] (ORCID: <https://orcid.org/0000-0003-1000-1579>)",
     "BugReports": "https://github.com/bjmt/universalmotif/issues",
-    "Date/Publication": "2026-05-03",
+    "Date/Publication": "2026-11-26",
     "Depends": [
         "R (>= 4.1.0)"
     ],
-    "Description": "Allows for importing most common motif types into R for use by functions provided by other Bioconductor motif-related packages. Motifs can be exported into most major motif formats from various classes as defined by other Bioconductor packages. A suite of motif and sequence manipulation and analysis functions are included, including enrichment, comparison, P-value calculation, shuffling, trimming, higher-order motifs, and others.",
+    "Description": "A comprehensive toolkit for working with sequence motifs in R. Imports and exports most common motif formats (JASPAR, MEME, HOMER, TRANSFAC, CIS-BP, UNIPROBE) and interoperates with the other Bioconductor motif packages. Analysis functions cover de novo motif discovery, motif-vs-motif comparison and clustering, P-value calculation, sequence scanning, enrichment against shuffled or composition-matched backgrounds, positional bias testing, and pairwise motif co-occurrence. Also includes utilities for sequence shuffling, motif trimming, higher-order representations, ground-truth simulation by motif implantation, and logo-plotting functionality.",
     "Enhances": [
         "PWMEnrich",
         "rGADEM"
@@ -18,9 +18,11 @@
         "MatrixGenerics",
         "Rcpp",
         "S4Vectors",
-        "ggplot2",
+        "ggplot2 (>= 4.0.0)",
+        "grDevices",
         "grid",
         "methods",
+        "parallel",
         "rlang",
         "stats",
         "utils",
@@ -31,20 +33,25 @@
         "Rcpp",
         "RcppThread"
     ],
-    "MD5sum": "bfa886b5b56179fba796aff8256ed6bd",
+    "MD5sum": "c9a0c4956baad8897e75f79fdcf10341",
     "Maintainer": "Benjamin Jean-Marie Tremblay <benjamin.tremblay@uwaterloo.ca>",
     "NeedsCompilation": "yes",
     "Package": "universalmotif",
     "Rank": 224,
     "Rfiles": [
+        "vignettes/universalmotif/inst/doc/ChIPseqWorkflow.R",
         "vignettes/universalmotif/inst/doc/Introduction.R",
         "vignettes/universalmotif/inst/doc/IntroductionToSequenceMotifs.R",
         "vignettes/universalmotif/inst/doc/MotifComparisonAndPvalues.R",
+        "vignettes/universalmotif/inst/doc/MotifDatabaseCuration.R",
         "vignettes/universalmotif/inst/doc/MotifManipulation.R",
         "vignettes/universalmotif/inst/doc/SequenceSearches.R"
     ],
     "Suggests": [
+        "BSgenome",
+        "BSgenome.Athaliana.TAIR.TAIR9",
         "BiocParallel",
+        "GenomeInfoDb",
         "GenomicRanges",
         "MotifDb",
         "TFBSTools",
@@ -59,13 +66,14 @@
         "motifStack",
         "processx",
         "rmarkdown",
+        "rtracklayer",
         "seqLogo",
         "spelling",
         "testthat"
     ],
-    "Title": "Import, Modify, and Export Motifs with R",
+    "Title": "A Toolkit for Sequence Motif Analysis",
     "URL": "https://bioconductor.org/packages/universalmotif/",
-    "Version": "1.30.1",
+    "Version": "1.32.1",
     "VignetteBuilder": "knitr",
     "biocViews": [
         "DataImport",
@@ -75,9 +83,9 @@
         "Software"
     ],
     "dependencyCount": "39",
-    "git_branch": "RELEASE_3_23",
-    "git_last_commit": "d18451d",
-    "git_last_commit_date": "2026-05-03",
+    "git_branch": "RELEASE_3_24",
+    "git_last_commit": "7fcc002",
+    "git_last_commit_date": "2026-11-26",
     "git_url": "https://git.bioconductor.org/packages/universalmotif",
     "hasINSTALL": false,
     "hasLICENSE": false,
@@ -90,13 +98,15 @@
         "circRNAprofiler",
         "memes"
     ],
-    "mac.binary.big-sur-x86_64.ver": "bin/macosx/big-sur-x86_64/contrib/4.6/universalmotif_1.30.1.tgz",
-    "mac.binary.sonoma-arm64.ver": "bin/macosx/sonoma-arm64/contrib/4.6/universalmotif_1.30.1.tgz",
-    "source.ver": "src/contrib/universalmotif_1.30.1.tar.gz",
+    "mac.binary.big-sur-x86_64.ver": "bin/macosx/big-sur-x86_64/contrib/4.6/universalmotif_1.31.66.tgz",
+    "mac.binary.sonoma-arm64.ver": "bin/macosx/sonoma-arm64/contrib/4.6/universalmotif_1.31.66.tgz",
+    "source.ver": "src/contrib/universalmotif_1.32.1.tar.gz",
     "suggestsMe": [
         "epiSeeker"
     ],
     "vignetteTitles": [
+        "An end-to-end ChIP-seq workflow",
+        "Building a curated motif database",
         "Introduction to \"universalmotif\"",
         "Introduction to sequence motifs",
         "Motif comparisons and P-values",
@@ -104,11 +114,13 @@
         "Sequence manipulation and scanning"
     ],
     "vignettes": [
+        "vignettes/universalmotif/inst/doc/ChIPseqWorkflow.pdf",
         "vignettes/universalmotif/inst/doc/Introduction.pdf",
         "vignettes/universalmotif/inst/doc/IntroductionToSequenceMotifs.pdf",
         "vignettes/universalmotif/inst/doc/MotifComparisonAndPvalues.pdf",
+        "vignettes/universalmotif/inst/doc/MotifDatabaseCuration.pdf",
         "vignettes/universalmotif/inst/doc/MotifManipulation.pdf",
         "vignettes/universalmotif/inst/doc/SequenceSearches.pdf"
     ],
-    "win.binary.ver": "bin/windows/contrib/4.6/universalmotif_1.30.1.zip"
+    "win.binary.ver": "bin/windows/contrib/4.6/universalmotif_1.31.66.zip"
 }
