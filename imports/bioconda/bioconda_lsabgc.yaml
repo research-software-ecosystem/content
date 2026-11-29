@@ -8,58 +8,76 @@ about:
   summary: lsaBGC-Pan - refined workflow for pan-BGC-omic evolutionary investigations.
 build:
   noarch: python
-  number: 1
+  number: 0
   run_exports:
   - null
-  script:
-  - -m pip install . --no-build-isolation --no-deps --no-cache-dir -vvv
+  script: -m pip install . --no-deps --no-build-isolation --no-cache-dir -vvv
 extra:
   recipe-maintainers:
   - raufs
 package:
   name: lsabgc
-  version: 1.1.10
+  version: 1.2.0
 requirements:
   host:
-  - python >=3.10
+  - python 3.11
   - setuptools
   - pip
   run:
-  - python >=3.10
-  - r-base
-  - zol >=1.6.10, <= 1.6.19
-  - pyhmmer =0.10.15
-  - muscle =5.1
+  - python >=3.11
+  - zol >=1.8.0
+  - bofasa
+  - gecco >=0.10.0
   - orthofinder =2.5.5
   - pyseer >=1.3
-  - gecco =0.9.6
+  - muscle 5.1.*
+  - famsa
   - prodigal
   - pyrodigal
-  - biopython
+  - trimal
+  - fasttree
+  - iqtree
+  - mcl
+  - hmmer
+  - pal2nal
+  - diamond
+  - curl
   - tar
+  - legacy-cgi
+  - biopython
+  - ete3
+  - numpy
+  - scipy
   - pandas
   - xlsxwriter >=3.0.3
-  - scikit-learn
-  - numpy >=2.0.0, <=2.2.6
-  - r-ggplot2
-  - r-cowplot
-  - r-phytools
-  - r-ape
-  - r-dplyr
-  - r-gggenes
-  - bioconductor-ggtree
-  - r-data.table
-  - r-plyr
-  - r-gridextra
-  - intbitset
-  - networkx
-  - gffutils
-  - edlib
-  - joblib
-  - cd-hit
+  - plotly >=5.0
+  - matplotlib-base >=3.6
+  - tqdm
+  - rich-argparse
 source:
-  sha256: 35bfe057f9fa53863d925be16d395681463e7a86fc13de7ea2620ca25cbbdacd
-  url: https://github.com/Kalan-Lab/lsaBGC-Pan/archive/refs/tags/v1.1.10.tar.gz
+  sha256: fe0ca05f252ad6093256df96f8e0bc85e796a2c7a964b8b24b16e13f6947885c
+  url: https://github.com/Kalan-Lab/lsaBGC-Pan/archive/refs/tags/v1.2.0.tar.gz
 test:
   commands:
   - lsaBGC-Pan -h
+  - lsaBGC-Pan setup -h
+  - lsaBGC-Cluster -h
+  - lsaBGC-See -h
+  - lsaBGC-ComprehenSeeIve -h
+  - lsaBGC-MIBiGMapper -h
+  - lsaBGC-Reconcile -h
+  - lsaBGC-Sociate -h
+  - GSeeF -h
+  - popstrat -h
+  - phylogenate -h
+  imports:
+  - lsaBGC
+  - lsaBGC.util
+  - lsaBGC.phyloplot
+  - lsaBGC.paramplots
+  - lsaBGC.setup_databases
+  - lsaBGC.classes.Pan
+  - lsaBGC.classes.GCF
+  - lsaBGC.classes.BGC
+  requires:
+  - python 3.11

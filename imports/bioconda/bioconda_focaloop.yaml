@@ -18,11 +18,12 @@ extra:
   - nekrut
 package:
   name: focaloop
-  version: 0.3.0
+  version: 0.4.0
 requirements:
   build:
   - null
   - null
+  - make
   - llvm-openmp
   - libgomp
   host:
@@ -67,8 +68,8 @@ requirements:
   - curl
   - zstd
 source:
-  sha256: 7b2657012b143fab822b4e7f7fbd50bd3881534e0a6caa1753b521510884dc24
-  url: https://github.com/nekrut/focaloop/archive/refs/tags/v0.3.0.tar.gz
+  sha256: 7639681000aa4aead19add1c869c992793940d2e5f154d75f12ed1c9ab5b7aa7
+  url: https://github.com/nekrut/focaloop/archive/refs/tags/v0.4.0.tar.gz
 test:
   commands:
   - focaloop --version
@@ -76,6 +77,13 @@ test:
   - focaloop variationloop --help
   - focaloop geneloop --help
   - focaloop query --help
+  - '(glcore 2>&1 || true) | grep -q "usage: glcore"'
+  - prep_unitigs_filt_adapt < /dev/null
+  - '(logan_var_pileup 2>&1 || true) | grep -q "usage: logan_var_pileup"'
+  - prep_expr_unitigs < /dev/null
+  - '(expr_sam_ec_v2 2>&1 || true) | grep -q "usage: expr_sam_ec_v2"'
+  - python -c "from focaloop.galaxy_runners import prebuild_all_native_libs; assert
+    len(prebuild_all_native_libs()) == 16"
   imports:
   - focaloop
   - focaloop.panexpr

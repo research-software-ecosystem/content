@@ -7,10 +7,16 @@ about:
   home: https://chaconlab.org/multiscale-simulations/imod
   license: Copyright 2018 Chaconlab.org https://chaconlab.org/images/download/License.txt
   license_family: OTHER
-  summary: toolkit to perform Normal Mode Analysis (NMA) in internal coordinates (IC)
-    on both protein and nucleic acid atomic structures.
+  summary: Normal Mode Analysis in internal coordinates for proteins and nucleic acids.
 build:
-  number: 3
+  ignore_run_exports:
+  - arpack
+  - libopenblas
+  - libgfortran5
+  - mkl
+  number: 4
+  run_exports:
+  - null
   script:
   - mkdir -p $PREFIX/bin
   - cd bin
@@ -34,18 +40,21 @@ package:
   version: 1.0.4
 requirements:
   host:
-  - arpack ==3.7.0
-  - mkl ==2023.0.0
+  - arpack >=3.7.0,<4
+  - libopenblas
+  - libgfortran5
+  - libcxx
+  - mkl >=2023.0,<2024
   run:
-  - arpack ==3.7.0
-  - mkl ==2023.0.0
+  - arpack >=3.7.0,<4
+  - libopenblas
+  - libgfortran5
+  - mkl >=2023.0,<2024
 source:
 - sha256: 4fa9e172d4990c2b6c39cd9bfa7b886a54cf0d526081cb3a5eaaf5de85dd059a
-  url: https://mmb.irbbarcelona.org/biobb-dev/sw/imod/iMOD_v1.04_Linux_20160112.tgz
+  url: https://github.com/mmb-irb/imods_biobb/raw/37ba285cadd1401a5b96228a772c5b7ce7b4ca9e/iMOD_v1.04_Linux_20160112.tgz
 - sha256: f40398c2c3e54431165c2c95ca299fe1e6427393f7b303b2f07bd80682500639
-  url: https://mmb.irbbarcelona.org/biobb-dev/sw/imod/iMOD_v1.04_osx-arm64.tgz
-- sha256: f40398c2c3e54431165c2c95ca299fe1e6427393f7b303b2f07bd80682500639
-  url: https://mmb.irbbarcelona.org/biobb-dev/sw/imod/iMOD_v1.04_osx-arm64.tgz
+  url: https://github.com/mmb-irb/imods_biobb/raw/37ba285cadd1401a5b96228a772c5b7ce7b4ca9e/iMOD_v1.04_osx-arm64.tgz
 test:
   commands:
   - imc -h

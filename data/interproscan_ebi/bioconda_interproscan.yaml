@@ -7,7 +7,7 @@ about:
   summary: InterPro integrates together predictive information about proteins function
     from a number of partner resources
 build:
-  number: 3
+  number: 4
   run_exports:
   - null
   skip: true
@@ -23,10 +23,12 @@ requirements:
   build:
   - make
   - null
+  - null
   - openjdk >=11,<17
-  - maven >=3
+  - maven >=3,<3.9
   run:
   - python >=3
+  - procps-ng
   - perl >=5.08
   - openjdk >=11,<17
   - cath-tools
@@ -49,6 +51,7 @@ test:
   - interproscan.sh | grep XX
   - interproscan.sh | grep Xmx
   - interproscan.sh --version
+  - ps -o pid,vsize,rss,command -p $$
   files:
   - test_proteins.fasta
   - test_nt_seqs.fasta
