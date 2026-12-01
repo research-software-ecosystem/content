@@ -7,7 +7,7 @@ on:
 jobs:
   build:
 
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
 
     steps:
     - uses: actions/checkout@v7
@@ -20,11 +20,6 @@ jobs:
         GITHUB_USER: ${{ secrets.GITHUB_USER }}
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
-        sudo apt install python3-pip
-        sudo apt install python3-setuptools
-        sudo pip3 install virtualenv
-        virtualenv -p python3 venv
-        . venv/bin/activate	
         pip3 install setuptools wheel
         pip3 install ruamel.yaml
         pwd
