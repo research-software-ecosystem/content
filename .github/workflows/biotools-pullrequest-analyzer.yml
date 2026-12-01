@@ -15,13 +15,15 @@ jobs:
       with:
         repository: bio-tools/content-ecosystem-utils
         path: content-ecosystem-utils
+    - name: Setup Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: "3.12"
     - name: analyze biotools difference
       env:
         GITHUB_USER: ${{ secrets.GITHUB_USER }}
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
-        sudo apt install python3-pip
-        sudo apt install python3-setuptools git
         pip3 install gitpython
         cd ${{ github.workspace }}/content
         git remote add biotools-content${{ github.run_id }} https://github.com/bio-tools/content.git
