@@ -1,0 +1,51 @@
+about:
+  dev_url: https://github.com/clintval/streampile
+  doc_url: https://github.com/clintval/streampile/blob/0.2.0/README.md
+  home: https://github.com/clintval/streampile
+  license: MIT
+  license_family: MIT
+  license_file:
+  - LICENSE
+  - NOTICE
+  - THIRDPARTY.yml
+  summary: Forward-only pileups streamed from coordinate-sorted SAM, BAM, and CRAM
+    records.
+build:
+  number: 0
+  run_exports:
+  - null
+  skip: true
+extra:
+  additional-platforms:
+  - linux-aarch64
+  - osx-arm64
+  recipe-maintainers:
+  - clintval
+package:
+  name: streampile
+  version: 0.2.0
+requirements:
+  build:
+  - null
+  - null
+  - null
+  - cargo-bundle-licenses
+  host:
+  - python
+  - maturin >=1.15,<2
+  - pip
+  run:
+  - python
+  - bedspec >=4.0.0
+  - pybgzf >=0.1.2
+  - pysam >=0.23,<0.25
+  - typeline >=2.4.0
+  - typing-extensions >=4.12
+source:
+  sha256: a7d06e59d46329b0382bd9895b30cb836760bac7d4600b0196649b532b488204
+  url: https://pypi.org/packages/source/s/streampile/streampile-0.2.0.tar.gz
+test:
+  commands:
+  - streampile --help
+  imports:
+  - streampile

@@ -16,14 +16,16 @@ about:
   summary: A tool to convert spliced BAM alignments into GFF2 format
 build:
   binary_relocation: false
-  number: 1
+  number: 2
+  run_exports:
+  - null
   script:
   - pushd src/github.com/nanoporetech/spliced_bam2gff
-  - export GOPATH=`readlink -f src/github.com/nanoporetech/spliced_bam2gff/gopath`
-  - pwd -P
-  - go get -v -u github.com/biogo/biogo/feat
-  - go get -v -u github.com/biogo/hts/bam
-  - go build -v
+  - export GOPATH="${SRC_DIR}/gopath" GOFLAGS=-modcacherw
+  - go mod init github.com/nanoporetech/spliced_bam2gff
+  - go get github.com/biogo/biogo@v1.0.4 github.com/biogo/hts@v1.4.5
+  - go mod tidy
+  - go build -v -trimpath -ldflags "-s -w"
   - mkdir -p /bin
   - cp spliced_bam2gff /bin
 extra:
@@ -36,8 +38,11 @@ package:
 requirements:
   build:
   - null
+  - null
 source:
 - folder: src/github.com/nanoporetech/spliced_bam2gff
+  patches:
+  - fix-deletion-flags.patch
   sha256: 23e9ffda9751a3198177b40d8427efdd692a7a5316a56a0781a15c68a866f5ef
   url: https://github.com/nanoporetech/spliced_bam2gff/archive/v1.3.tar.gz
 test:

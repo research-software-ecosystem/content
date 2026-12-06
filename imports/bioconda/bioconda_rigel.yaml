@@ -1,20 +1,37 @@
 about:
+  description: 'Rigel is a Bayesian transcript quantification method for RNA-seq data
+
+    that models three sources of signal in the same library: RNA from the
+
+    annotated transcripts, nascent RNA, and genomic DNA contamination (gDNA). A single-pass
+
+    native BAM scan feeds a calibration stage that separates RNA from gDNA
+
+    genome-wide, and a locus-level EM then assigns the RNA to transcripts.
+
+    '
   dev_url: https://github.com/mkiyer/rigel
+  doc_url: https://github.com/mkiyer/rigel/blob/main/docs/MANUAL.md
   home: https://github.com/mkiyer/rigel
   license: GPL-3.0-or-later
   license_family: GPL3
-  summary: Bayesian RNA-seq transcript quantification tool
+  license_file: LICENSE
+  summary: Bayesian RNA-seq transcript quantification that separates RNA from genomic
+    DNA contamination
 build:
   number: 0
   run_exports:
   - null
   skip: true
 extra:
+  additional-platforms:
+  - linux-aarch64
+  - osx-arm64
   recipe-maintainers:
   - mkiyer
 package:
   name: rigel
-  version: 0.7.1
+  version: 0.8.2
 requirements:
   build:
   - null
@@ -26,7 +43,7 @@ requirements:
   host:
   - python
   - pip
-  - scikit-build-core >=0.4.3
+  - scikit-build-core >=0.12,<2
   - nanobind >=2.0
   - htslib
   - zlib
@@ -43,12 +60,14 @@ requirements:
   - pyarrow >=14.0
   - pysam >=0.22
   - pyyaml >=6.0
-  - scipy >=1.11
+  - scipy >=1.12
+  - htslib
 source:
-  sha256: 55f33b3324556940f91711b4cf572247168bd585a2c31c9f53e04f8c06ede25b
-  url: https://pypi.org/packages/source/r/rigel-rnaseq/rigel_rnaseq-0.7.1.tar.gz
+  sha256: bd7ab9d7cdbf6f1f168df1ec12b39120d2578c21b5eb2c55ccc0fb100d66a559
+  url: https://pypi.org/packages/source/r/rigel-rnaseq/rigel_rnaseq-0.8.2.tar.gz
 test:
   commands:
   - rigel --help
   imports:
   - rigel
+  - rigel.native

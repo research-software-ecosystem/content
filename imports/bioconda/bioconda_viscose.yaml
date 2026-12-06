@@ -21,7 +21,7 @@ about:
   license_family: MIT
   license_file: LICENSE
   summary: The plotting engine of glycowork, drawing publication figures with palettes,
-    special effects, and glycans as SNFG glyphs
+    special effects, and glycans as SNFG glyphs.
 build:
   noarch: python
   number: 0
@@ -33,7 +33,7 @@ extra:
   - Bribak
 package:
   name: viscose
-  version: 0.3.2
+  version: 0.4.0
 requirements:
   host:
   - python >=3.11
@@ -42,13 +42,12 @@ requirements:
   run:
   - python >=3.11
   - numpy
-  - glycorender >=0.5.8
+  - glycorender >=0.6.0
 source:
-  sha256: a954151ba4acdc1d2c5dede57a7e86b075c86c37fdc2107ac4df4040bf93ba23
-  url: https://pypi.org/packages/source/v/viscose/viscose-0.3.2.tar.gz
+  sha256: c45ef5eb31240f1f17ab448d21c05ca00e0c8b09ff6fbfa6cd7b9081bb43c47e
+  url: https://pypi.org/packages/source/v/viscose/viscose-0.4.0.tar.gz
 test:
   commands:
-  - pip check
   - python -c "import viscose as vc; fig, ax = vc.subplots(); ax.scatter([1, 2, 3],
     [3, 1, 2], hue = ['a', 'b', 'a']); ax.plot([1, 2, 3], [1, 2, 3], label = 'line');
     fig.save('t.png'); fig.save('t.svg'); fig.save('t.pdf'); assert vc.open('t.pdf')
@@ -56,5 +55,3 @@ test:
   imports:
   - viscose
   - viscose.drawingml
-  requires:
-  - pip

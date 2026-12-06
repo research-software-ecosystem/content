@@ -1,0 +1,56 @@
+about:
+  dev_url: https://github.com/odelaneau/GLIMPSE
+  doc_url: https://odelaneau.github.io/GLIMPSE
+  home: https://github.com/odelaneau/GLIMPSE
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: GLIMPSE is a phasing and imputation method for large-scale low-coverage
+    sequencing studies.
+build:
+  number: 0
+  run_exports:
+  - null
+extra:
+  additional-platforms:
+  - linux-aarch64
+  - osx-arm64
+  identifiers:
+  - doi:10.1038/s41588-023-01438-3
+  - doi:10.1038/s41588-020-00756-0
+  - biotools:glimpse2
+package:
+  name: glimpse-bio
+  version: 2.1.0
+requirements:
+  build:
+  - make
+  - null
+  - null
+  - null
+  - clangdev
+  host:
+  - boost-cpp >=1.65
+  - simde >=0.8.2
+  - htslib >=1.7
+  - openssl
+  - pthread-stubs
+  - bzip2
+  - zlib
+  - xz
+  - libcurl
+  - libdeflate
+  run:
+  - boost-cpp
+  - openssl
+  - pthread-stubs
+source:
+  sha256: eb367726140630e2777c7a73257434fbe94f6b6baa84b371e0cd4270015165a3
+  url: https://github.com/odelaneau/GLIMPSE/archive/refs/tags/v2.1.0.tar.gz
+test:
+  commands:
+  - GLIMPSE2_chunk --help
+  - GLIMPSE2_concordance --help
+  - GLIMPSE2_split_reference --help
+  - GLIMPSE2_ligate --help
+  - GLIMPSE2_phase --help

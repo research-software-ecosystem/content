@@ -1,0 +1,40 @@
+about:
+  doc_url: https://opencloning.github.io/OpenCloning_LinkML
+  home: https://github.com/OpenCloning/OpenCloning_LinkML
+  license: MIT
+  license_file: LICENSE
+  summary: A LinkML data model for OpenCloning
+build:
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+  script: -m pip install . -vv --no-deps --no-build-isolation
+extra:
+  recipe-maintainers:
+  - ramez17khaled
+package:
+  name: opencloning-linkml
+  version: 2.0.1
+requirements:
+  host:
+  - python >=3.11
+  - hatchling
+  - uv-dynamic-versioning
+  - pip
+  run:
+  - python >=3.11
+  - packaging >=24.0
+  - pydantic >=2.14.4
+source:
+  sha256: 9de9d680751f4c03c3f0667f777e0284ff448fe100114215a0e24aa27ff19bf9
+  url: https://pypi.org/packages/source/o/opencloning-linkml/opencloning_linkml-2.0.1.tar.gz
+test:
+  commands:
+  - pip check
+  - python -c "from importlib.metadata import version; assert version('opencloning-linkml')
+    == '2.0.1'"
+  imports:
+  - opencloning_linkml
+  requires:
+  - pip

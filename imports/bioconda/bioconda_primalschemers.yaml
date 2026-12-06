@@ -1,0 +1,48 @@
+about:
+  dev_url: https://github.com/ChrisgKent/primalschemers
+  home: https://github.com/ChrisgKent/primalschemers
+  license: GPL-3.0-only
+  license_family: GPL3
+  license_file:
+  - LICENSE
+  - THIRDPARTY.yml
+  summary: Rust library for sequence digestion and thermodynamic calculations for
+    PrimalScheme3.
+build:
+  number: 0
+  run_exports:
+  - null
+  skip: true
+extra:
+  additional-platforms:
+  - linux-aarch64
+  - osx-arm64
+  recipe-maintainers:
+  - ChrisgKent
+package:
+  name: primalschemers
+  version: 0.3.2
+requirements:
+  build:
+  - python
+  - cross-python_
+  - maturin >=1.8,<2.0
+  - null
+  - null
+  - null
+  - cargo-bundle-licenses
+  host:
+  - python
+  - pip
+  - maturin >=1.8,<2.0
+  run:
+  - python
+source:
+  sha256: 779216b060da13642d3629a795b77f8c28c1ac0e1b46598c30450cc03dd6e708
+  url: https://pypi.org/packages/source/p/primalschemers/primalschemers-0.3.2.tar.gz
+test:
+  commands:
+  - python -c 'import primalschemers; tm = primalschemers.calc_tm("ACGTACGTACGTACGTACGT");
+    assert 40 < tm < 80, tm'
+  imports:
+  - primalschemers

@@ -1,0 +1,38 @@
+about:
+  dev_url: https://github.com/vxxqv/omics-design-audit
+  doc_url: https://vxxqv.github.io/omics-design-audit/
+  home: https://github.com/vxxqv/omics-design-audit
+  license: MIT
+  license_file: LICENSE
+  summary: Verifiable contrast estimability checks for exported omics model matrices
+build:
+  entry_points:
+  - omics-design-audit = omics_design_audit.cli:main
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+  script: -m pip install . --no-deps --no-build-isolation --no-cache-dir
+extra:
+  recipe-maintainers:
+  - vxxqv
+package:
+  name: omics-design-audit
+  version: 0.2.0
+requirements:
+  host:
+  - python >=3.11
+  - pip
+  - setuptools >=77
+  run:
+  - python >=3.11
+source:
+  sha256: 21af4726dcc4ceb25f2ce21d04cc8e3fc2e9fb2d7f90778a60aed5b2fc83b14a
+  url: https://github.com/vxxqv/omics-design-audit/archive/refs/tags/v0.2.0.tar.gz
+test:
+  commands:
+  - omics-design-audit --version
+  - omics-design-audit audit --help
+  - omics-design-audit verify --help
+  imports:
+  - omics_design_audit

@@ -1,42 +1,59 @@
 about:
-  description: 'UNetCoreograph is a Python tool for segmenting and analyzing nuclei
-    in tissue images using a U-Net based model.
+  description: 'Coreograph uses UNet, a deep learning model, to identify complete/incomplete
+    tissue cores on a
+
+    tissue microarray (TMA), or tissue regions on a slide, and crops them into individual
+    images.
+
+    It is part of the MCMICRO pipeline. Run it with `unetcoreograph --imagePath <image>
+    --outputPath <dir>`.
 
     '
   dev_url: https://github.com/HMS-IDAC/UNetCoreograph
+  doc_url: https://mcmicro.org/parameters/core.html#coreograph
   home: https://github.com/HMS-IDAC/UNetCoreograph
   license: MIT
   license_family: MIT
-  summary: UNetCoreograph - Automated segmentation of nuclei in 3D imaging data.
+  license_file: LICENSE
+  summary: UNetCoreograph - TMA core and tissue detection and dearraying using a U-Net
+    model.
 build:
   noarch: python
-  number: 0
+  number: 1
   run_exports:
   - null
-  script:
-  - mkdir -p "/unetcoreograph"
-  - cp -rf * "/unetcoreograph"
 extra:
+  identifiers:
+  - doi:10.1038/s41592-021-01308-y
   recipe-maintainers:
   - jaidevjoshi83
+  - mashehu
 package:
   name: unetcoreograph
   version: 2.4.6
 requirements:
+  host:
+  - python
   run:
-  - python >=3.7
+  - python >=
+  - imagecodecs
+  - matplotlib-base
   - numpy
-  - pandas
+  - ome-types
+  - pint
+  - py-opencv * headless*
   - scikit-image
   - scipy
-  - tqdm
-  - h5py
+  - tensorflow
+  - tf-keras
   - tifffile
-  - matplotlib-base
+  - zarr
 source:
-  folder: UNetCoreograph-2.4.6
   sha256: e75934695181545fa03a7cffb7f15603f0c4beacadca7be269b5a694e790ef10
   url: https://github.com/HMS-IDAC/UNetCoreograph/archive/refs/tags/2.4.6.tar.gz
 test:
   commands:
-  - python -c "import unetcoreograph"
+  - unetcoreograph --help
+  - test -f "${PREFIX}/share/unetcoreograph/model/model.ckpt.index"
+  requires:
+  - python

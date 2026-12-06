@@ -1,0 +1,38 @@
+about:
+  dev_url: https://github.com/vxxqv/cellmeta-receipt
+  doc_url: https://vxxqv.github.io/cellmeta-receipt/
+  home: https://github.com/vxxqv/cellmeta-receipt
+  license: MIT
+  license_file: LICENSE
+  summary: Audit typed single-cell observation metadata before and after a format
+    handoff
+build:
+  entry_points:
+  - cellmeta-receipt = cellmeta_receipt.cli:main
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+  script: -m pip install . --no-deps --no-build-isolation --no-cache-dir
+extra:
+  recipe-maintainers:
+  - vxxqv
+package:
+  name: cellmeta-receipt
+  version: 0.4.0
+requirements:
+  host:
+  - python >=3.11
+  - pip
+  - setuptools >=77
+  run:
+  - python >=3.11
+source:
+  sha256: 48ce7739499dc0f992055616f76101042ea8c16157baa2e47179af42690caa01
+  url: https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.4.0/cellmeta_receipt-0.4.0.tar.gz
+test:
+  commands:
+  - cellmeta-receipt --version
+  - cellmeta-receipt check --help
+  imports:
+  - cellmeta_receipt.cli

@@ -1,0 +1,67 @@
+about:
+  description: 'SARGENT (Sparse ARG-based ENcoding of Traits) fits Bayesian sparse
+    linear
+
+    mixed models for complex traits that combine effects of typed SNPs with a
+
+    random effect derived from an ancestral recombination graph (ARG), and
+
+    predicts phenotypes for held-out individuals.
+
+    '
+  dev_url: https://github.com/CshlSiepelLab/sargent
+  doc_url: https://github.com/CshlSiepelLab/sargent#readme
+  home: https://github.com/CshlSiepelLab/sargent
+  license: BSD-3-Clause
+  license_family: BSD
+  license_file:
+  - LICENSE
+  - tskit/LICENSE
+  summary: 'SARGENT: Bayesian sparse linear mixed models for complex traits using
+    ancestral recombination graphs.'
+build:
+  number: 0
+  run_exports:
+  - null
+  script:
+  - cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=${PREFIX}
+    -DCMAKE_C_COMPILER=${CC} -DTSKIT_SOURCE_DIR=${SRC_DIR}/tskit/c
+  - cmake --build build --parallel ${CPU_COUNT}
+  - cmake --install build
+  - mkdir -p ${PREFIX}/share/${PKG_NAME}
+  - cp -r examples ${PREFIX}/share/${PKG_NAME}/
+  skip: true
+extra:
+  additional-platforms:
+  - linux-aarch64
+  - osx-arm64
+  recipe-maintainers:
+  - asiepel
+package:
+  name: sargent
+  version: 0.10.0
+requirements:
+  build:
+  - null
+  - null
+  - cmake
+  - make
+  host:
+  - llvm-openmp
+  - libgomp
+  - libblas
+  - liblapack
+source:
+- sha256: c0f50b0e68aab0a7101c5f31f3523e4dcda25f226c35c1b467a22e86eb36242a
+  url: https://github.com/CshlSiepelLab/sargent/archive/refs/tags/v0.10.0.tar.gz
+- folder: tskit
+  sha256: 87e1cd9591cc9cf22f2fedf6e846c495f4573ac09f1b7d5ac12f7d569ee71d58
+  url: https://github.com/tskit-dev/tskit/archive/refs/tags/C_1.3.1.tar.gz
+test:
+  commands:
+  - sargent --version
+  - cp "$(dirname "$(dirname "$(command -v sargent)")")"/share/sargent/examples/toy.*
+    .
+  - sargent --silent --stage1-gibbs --joint --uniform-arg --gibbs-iter 200 --gibbs-burn
+    50 -o toy toy.phen toy.trees toy
+  - test -s toy.summary.json

@@ -1,0 +1,63 @@
+about:
+  description: 'DIAMOnD identifies disease modules in the human interactome by iteratively
+
+    adding the node with the most significant connectivity to the seed genes.
+
+    This is a maintained fork of https://github.com/dinaghiassian/DIAMOnD,
+
+    packaged with the original author''s agreement
+
+    (https://github.com/dinaghiassian/DIAMOnD/issues/8).
+
+    '
+  dev_url: https://github.com/REPO4EU/DIAMOnD
+  home: https://github.com/REPO4EU/DIAMOnD
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: 'DIAMOnD: DIseAse MOdule Detection in protein-protein interaction networks'
+build:
+  entry_points:
+  - diamond-module = DIAMOnD:main
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+  script: -m pip install . --no-deps --no-build-isolation -vvv
+extra:
+  identifiers:
+  - doi:10.1371/journal.pcbi.1004120
+  recipe-maintainers:
+  - JohannesKersting
+  - dinaghiassian
+package:
+  name: diamond-module
+  version: 1.0.0
+requirements:
+  host:
+  - python >=3.9
+  - pip
+  - hatchling
+  run:
+  - python >=3.9
+  - networkx >=2.4
+  - numpy >=1.19
+  - scipy >=1.5
+source:
+  sha256: 73b38dbae2f1d5e829da785eaf188e293ff6a16621ab153ed164f03e93f32f42
+  url: https://github.com/REPO4EU/DIAMOnD/archive/refs/tags/v1.0.0.tar.gz
+test:
+  commands:
+  - pip check
+  - printf 'a,c\nb,c\na,d\nd,e\ne,f\nf,g\ng,d\nc,h\nh,e\n' > net.txt && printf 'a\nb\n'
+    > seeds.txt
+  - diamond-module net.txt seeds.txt 1 out.txt
+  - awk -F'\t' 'NR == 2 && $1 == 1 && $2 == "c" { ok = 1 } END { exit !ok }' out.txt
+  imports:
+  - DIAMOnD
+  requires:
+  - pip
+  - pytest
+  source_files:
+  - tests/
+  - Example/

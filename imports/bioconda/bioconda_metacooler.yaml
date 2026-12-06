@@ -1,0 +1,49 @@
+about:
+  doc_url: https://js2264.github.io/metacooler/
+  home: https://github.com/js2264/metacooler
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: Hi-C contact maps for metagenomes, an extension of the cooler format.
+build:
+  entry_points:
+  - metacooler = metacooler.cli.main:cli
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+  script: -m pip install . --no-deps --no-build-isolation -vvv
+extra:
+  recipe-maintainers:
+  - js2264
+package:
+  name: metacooler
+  version: 0.5.1
+requirements:
+  host:
+  - python >=3.10
+  - hatchling >=1.27
+  - pip
+  run:
+  - python >=3.10
+  - cooler >=0.10
+  - h5py >=3.8
+  - numpy >=1.24
+  - pandas >=2.0
+  - rich-click >=1.9
+  - rich >=13
+  - pyfaidx >=0.7.2.2
+  - matplotlib-base >=3.7
+  - scipy >=1.10
+  - click >=8.1
+  - pyyaml >=6.0
+  - pyarrow >=13
+  - jinja2 >=3.1
+source:
+  sha256: 2d4e3280db563a7d09f4641240191a287cb2bd59e7e056d730b927590d6d6859
+  url: https://files.pythonhosted.org/packages/source/m/metacooler/metacooler-0.5.1.tar.gz
+test:
+  commands:
+  - metacooler --help
+  imports:
+  - metacooler

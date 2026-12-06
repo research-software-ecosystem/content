@@ -1,0 +1,44 @@
+about:
+  dev_url: https://github.com/sbhattlab/vecme
+  doc_url: https://github.com/sbhattlab/vecme/tree/main/docs
+  home: https://github.com/sbhattlab/vecme
+  license: LGPL-3.0-only
+  license_family: LGPL
+  license_file: LICENSE
+  summary: Balanced minimum evolution trees for up to millions of DNA sequences, on
+    GPUs or CPU cores.
+build:
+  number: 0
+  run_exports:
+  - null
+  skip: true
+extra:
+  recipe-maintainers:
+  - Neclow
+  - bhattsamir
+package:
+  name: vecme
+  version: 0.1.0
+requirements:
+  build:
+  - null
+  - null
+  - null
+  - cmake
+  - make
+  - libgomp
+  - cuda-nvcc
+  - cuda-version >=12.8,<13
+  host:
+  - cxxopts
+  - cuda-cudart-dev
+  - cuda-version >=12.8,<13
+  run:
+  - cuda-cudart
+source:
+  sha256: 6c68c56c8842eb36dfa50b999df8a7b9ffca50a74450f5bbb4725f7934872cb8
+  url: https://github.com/sbhattlab/vecme/archive/refs/tags/v0.1.0.tar.gz
+test:
+  commands:
+  - vecme --version | grep -qF "0.1.0"
+  - vecme --help > /dev/null
