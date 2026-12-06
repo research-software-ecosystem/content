@@ -1,0 +1,145 @@
+{
+    "additionDate": "2026-12-01T08:57:37.753028Z",
+    "biotoolsCURIE": "biotools:immunewatch_detect",
+    "biotoolsID": "immunewatch_detect",
+    "cost": "Free of charge (with restrictions)",
+    "credit": [
+        {
+            "email": "we.love.tcells@immunewatch.com",
+            "name": "ImmuneWatch",
+            "typeRole": [
+                "Developer",
+                "Primary contact"
+            ],
+            "url": "https://www.immunewatch.com"
+        }
+    ],
+    "description": "Predicts which epitope each T-cell receptor (TCR) in a repertoire recognises. Input is TCR-seq output with CDR3 amino acid sequence and V/J genes, from bulk or paired alpha/beta single-cell data (AIRR, MiXCR, Adaptive immunoSEQ, 10x Genomics and QIAGEN formats). For each TCR, it returns the most likely epitope from IMWdb, a curated database of more than 200,000 TCRs and 2,400 epitopes, with a score from 0 to 1. Each prediction lists the reference TCRs that support it, with the DOI of the publication that reported them. Runs locally with Docker on Linux and macOS. Ranked first in the IMMREP23 TCR-epitope benchmark.",
+    "documentation": [
+        {
+            "type": [
+                "General"
+            ],
+            "url": "https://immunewatch.gitlab.io/detect-docs/"
+        }
+    ],
+    "download": [
+        {
+            "note": "Docker image. Installation instructions are in the documentation.",
+            "type": "Container file",
+            "url": "https://gallery.ecr.aws/q5z5g5i0/detect"
+        }
+    ],
+    "editPermission": {
+        "type": "private"
+    },
+    "function": [
+        {
+            "input": [
+                {
+                    "data": {
+                        "term": "Sequence",
+                        "uri": "http://edamontology.org/data_2044"
+                    },
+                    "format": [
+                        {
+                            "term": "CSV",
+                            "uri": "http://edamontology.org/format_3752"
+                        },
+                        {
+                            "term": "TSV",
+                            "uri": "http://edamontology.org/format_3475"
+                        }
+                    ]
+                }
+            ],
+            "note": "Annotates TCR repertoires with epitope specificity, a score and the supporting reference TCRs.",
+            "operation": [
+                {
+                    "term": "Epitope mapping",
+                    "uri": "http://edamontology.org/operation_0416"
+                },
+                {
+                    "term": "Sequence annotation",
+                    "uri": "http://edamontology.org/operation_0361"
+                }
+            ],
+            "output": [
+                {
+                    "data": {
+                        "term": "Report",
+                        "uri": "http://edamontology.org/data_2048"
+                    },
+                    "format": [
+                        {
+                            "term": "TSV",
+                            "uri": "http://edamontology.org/format_3475"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "homepage": "https://www.immunewatch.com/solutions/imw-detect",
+    "lastUpdate": "2026-12-01T09:05:07.694589Z",
+    "license": "Proprietary",
+    "link": [
+        {
+            "note": "ImmuneWatch Analyser: no-code web application that runs DETECT together with clustering and longitudinal analysis.",
+            "type": [
+                "Other"
+            ],
+            "url": "https://www.immunewatch.com/analyser"
+        }
+    ],
+    "maturity": "Mature",
+    "name": "ImmuneWatch DETECT",
+    "operatingSystem": [
+        "Linux",
+        "Mac"
+    ],
+    "owner": "swuyts",
+    "publication": [
+        {
+            "doi": "10.1016/j.immuno.2024.100045",
+            "note": "IMMREP23 TCR-epitope specificity prediction benchmark",
+            "type": [
+                "Benchmarking study"
+            ]
+        },
+        {
+            "doi": "10.1016/j.immuno.2026.100067",
+            "note": "TCR-epitope annotation as TIL product quality control",
+            "type": [
+                "Usage"
+            ]
+        }
+    ],
+    "relation": [
+        {
+            "biotoolsID": "immunewatch_analyser",
+            "type": "usedBy"
+        }
+    ],
+    "toolType": [
+        "Command-line tool"
+    ],
+    "topic": [
+        {
+            "term": "Immunoinformatics",
+            "uri": "http://edamontology.org/topic_3948"
+        },
+        {
+            "term": "Immunology",
+            "uri": "http://edamontology.org/topic_0804"
+        },
+        {
+            "term": "Immunoproteins and antigens",
+            "uri": "http://edamontology.org/topic_2830"
+        },
+        {
+            "term": "Machine learning",
+            "uri": "http://edamontology.org/topic_3474"
+        }
+    ]
+}

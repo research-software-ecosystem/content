@@ -1,0 +1,285 @@
+{
+    "accessibility": "Open access (with restrictions)",
+    "additionDate": "2026-12-05T02:49:27.380664Z",
+    "biotoolsCURIE": "biotools:concordtree",
+    "biotoolsID": "concordtree",
+    "cost": "Free of charge (with restrictions)",
+    "credit": [
+        {
+            "email": "492773624@qq.com",
+            "typeRole": [
+                "Primary contact"
+            ]
+        },
+        {
+            "name": "ConcordTree contributors",
+            "typeRole": [
+                "Contributor"
+            ]
+        }
+    ],
+    "description": "ConcordTree supports large scale phylogenetic analysis by inferring gene trees and species trees and placing additional taxa on existing backbone trees. In comparative benchmarks, it achieves high accuracy and fast runtimes on large datasets. Gene tree inference includes maximum-likelihood refinement of trees inferred from aligned DNA sequences. The free web service accepts PHYLIP alignments, with a 500 MB total upload limit per task, and returns inferred trees and associated output files. A command-line version is also available.",
+    "documentation": [
+        {
+            "note": "Backbone tree completion workflow and requirements.",
+            "type": [
+                "User manual"
+            ],
+            "url": "https://github.com/PullMyBoots/ConcordTree/blob/main/app/BACKBONE_COMPLETION.md"
+        },
+        {
+            "note": "Comparative accuracy benchmarks and technical report.",
+            "type": [
+                "Other"
+            ],
+            "url": "https://concordtree.duckdns.org/report/accuracy.html"
+        },
+        {
+            "note": "Comparative runtime benchmarks and technical report.",
+            "type": [
+                "Other"
+            ],
+            "url": "https://concordtree.duckdns.org/report/performance.html"
+        },
+        {
+            "note": "Input formats and usage documentation.",
+            "type": [
+                "User manual"
+            ],
+            "url": "https://concordtree.duckdns.org/report/"
+        },
+        {
+            "note": "Local Linux and NVIDIA GPU setup instructions.",
+            "type": [
+                "Installation instructions"
+            ],
+            "url": "https://github.com/PullMyBoots/ConcordTree/blob/main/app/LOCAL_RUNTIME.md"
+        },
+        {
+            "note": "Local command-line workflows, inputs, outputs, and compute settings.",
+            "type": [
+                "Command-line options",
+                "User manual"
+            ],
+            "url": "https://github.com/PullMyBoots/ConcordTree/blob/main/app/README.md"
+        },
+        {
+            "note": "Methods and algorithm description.",
+            "type": [
+                "General"
+            ],
+            "url": "https://concordtree.duckdns.org/report/method.html"
+        }
+    ],
+    "download": [
+        {
+            "note": "Example PHYLIP DNA alignment for gene-tree inference.",
+            "type": "Test data",
+            "url": "https://concordtree.duckdns.org/report/examples/gene.phy"
+        },
+        {
+            "note": "Example multi-locus PHYLIP/PAML DNA alignment for species-tree inference.",
+            "type": "Test data",
+            "url": "https://concordtree.duckdns.org/report/examples/species.paml"
+        },
+        {
+            "note": "Source code and model weights. See the local setup instructions for Linux and NVIDIA GPU requirements.",
+            "type": "Source code",
+            "url": "https://github.com/PullMyBoots/ConcordTree",
+            "version": "1.0.3"
+        }
+    ],
+    "editPermission": {
+        "type": "private"
+    },
+    "function": [
+        {
+            "cmd": "./scripts/run_local.sh --task gene --input alignment.phy --backbone backbone.nwk --out runs/completion --gpu 0",
+            "input": [
+                {
+                    "data": {
+                        "term": "Phylogenetic tree",
+                        "uri": "http://edamontology.org/data_0872"
+                    },
+                    "format": [
+                        {
+                            "term": "newick",
+                            "uri": "http://edamontology.org/format_1910"
+                        }
+                    ]
+                },
+                {
+                    "data": {
+                        "term": "Sequence alignment",
+                        "uri": "http://edamontology.org/data_0863"
+                    },
+                    "format": [
+                        {
+                            "term": "FASTA-aln",
+                            "uri": "http://edamontology.org/format_1984"
+                        },
+                        {
+                            "term": "PHYLIP format",
+                            "uri": "http://edamontology.org/format_1997"
+                        }
+                    ]
+                }
+            ],
+            "note": "Adds taxa to an existing binary Newick backbone. The alignment must contain all backbone taxa and the taxa to add. The web service accepts PHYLIP alignments.",
+            "operation": [
+                {
+                    "term": "Phylogenetic tree generation (from molecular sequences)",
+                    "uri": "http://edamontology.org/operation_0540"
+                }
+            ],
+            "output": [
+                {
+                    "data": {
+                        "term": "Phylogenetic tree",
+                        "uri": "http://edamontology.org/data_0872"
+                    },
+                    "format": [
+                        {
+                            "term": "newick",
+                            "uri": "http://edamontology.org/format_1910"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "cmd": "./scripts/run_local.sh --task gene --input alignment.phy --out runs/gene --gpu 0",
+            "input": [
+                {
+                    "data": {
+                        "term": "Sequence alignment",
+                        "uri": "http://edamontology.org/data_0863"
+                    },
+                    "format": [
+                        {
+                            "term": "FASTA-aln",
+                            "uri": "http://edamontology.org/format_1984"
+                        },
+                        {
+                            "term": "PHYLIP format",
+                            "uri": "http://edamontology.org/format_1997"
+                        }
+                    ]
+                }
+            ],
+            "note": "Gene-tree inference from aligned DNA. The web service accepts PHYLIP alignments; the Linux command-line version also accepts equal-length FASTA alignments. At least four taxa are required.",
+            "operation": [
+                {
+                    "term": "Phylogenetic tree generation (from molecular sequences)",
+                    "uri": "http://edamontology.org/operation_0540"
+                }
+            ],
+            "output": [
+                {
+                    "data": {
+                        "term": "Phylogenetic tree",
+                        "uri": "http://edamontology.org/data_0872"
+                    },
+                    "format": [
+                        {
+                            "term": "newick",
+                            "uri": "http://edamontology.org/format_1910"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "cmd": "./scripts/run_local.sh --task species --input supermatrix.fasta --out runs/species --gpu 0",
+            "input": [
+                {
+                    "data": {
+                        "term": "Sequence alignment",
+                        "uri": "http://edamontology.org/data_0863"
+                    },
+                    "format": [
+                        {
+                            "term": "FASTA-aln",
+                            "uri": "http://edamontology.org/format_1984"
+                        },
+                        {
+                            "term": "PHYLIP format",
+                            "uri": "http://edamontology.org/format_1997"
+                        }
+                    ]
+                }
+            ],
+            "note": "Species-tree inference from one alignment or multiple loci. The web service accepts PHYLIP/PAML alignment blocks; the Linux command-line version also accepts aligned FASTA. At least 24 distinct taxa are required for de novo inference.",
+            "operation": [
+                {
+                    "term": "Phylogenetic tree generation (from molecular sequences)",
+                    "uri": "http://edamontology.org/operation_0540"
+                }
+            ],
+            "output": [
+                {
+                    "data": {
+                        "term": "Phylogenetic tree",
+                        "uri": "http://edamontology.org/data_0872"
+                    },
+                    "format": [
+                        {
+                            "term": "newick",
+                            "uri": "http://edamontology.org/format_1910"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "homepage": "https://concordtree.duckdns.org/",
+    "language": [
+        "C++",
+        "CUDA",
+        "JavaScript",
+        "Python",
+        "Shell"
+    ],
+    "lastUpdate": "2026-12-05T02:49:27.382831Z",
+    "license": "MIT",
+    "link": [
+        {
+            "type": [
+                "Issue tracker"
+            ],
+            "url": "https://github.com/PullMyBoots/ConcordTree/issues"
+        },
+        {
+            "type": [
+                "Repository"
+            ],
+            "url": "https://github.com/PullMyBoots/ConcordTree"
+        }
+    ],
+    "name": "ConcordTree",
+    "operatingSystem": [
+        "Linux"
+    ],
+    "owner": "shinka-sustech",
+    "toolType": [
+        "Command-line tool",
+        "Web application"
+    ],
+    "topic": [
+        {
+            "term": "Evolutionary biology",
+            "uri": "http://edamontology.org/topic_3299"
+        },
+        {
+            "term": "Phylogenetics",
+            "uri": "http://edamontology.org/topic_3293"
+        },
+        {
+            "term": "Sequence analysis",
+            "uri": "http://edamontology.org/topic_0080"
+        }
+    ],
+    "version": [
+        "1.0.3"
+    ]
+}
