@@ -1,0 +1,47 @@
+about:
+  dev_url: https://gitlab.in2p3.fr/guy.perriere/isosel
+  doc_url: https://gitlab.in2p3.fr/guy.perriere/isosel/-/blob/v2.0/README
+  home: https://gitlab.in2p3.fr/guy.perriere/isosel
+  license: CECILL-2.1
+  license_family: OTHER
+  license_file: LICENSE
+  summary: 'IsoSel: select the best-aligned alternative transcript (isoform) from
+    sets of homologous protein sequences for phylogenetic reconstructions.'
+build:
+  number: 0
+  run_exports:
+  - null
+  skip: true
+extra:
+  additional-platforms:
+  - linux-aarch64
+  - osx-arm64
+  identifiers:
+  - doi:10.1371/journal.pone.0174250
+  recipe-maintainers:
+  - leapicard
+package:
+  name: isosel
+  version: '2.0'
+requirements:
+  build:
+  - make
+  - null
+  - null
+  - null
+  host:
+  - llvm-openmp
+  - libgomp
+  run:
+  - llvm-openmp
+  - libgomp
+  - mafft
+  - clustalo
+  - muscle <5
+source:
+  sha256: a259f0b1407a3fa8d3197fa8295fafa8c69896cfbd24f4d30c9f5aed2ede7563
+  url: https://gitlab.in2p3.fr/guy.perriere/isosel/-/archive/v2.0/isosel-v2.0.tar.gz
+test:
+  commands:
+  - isosel --help 2>&1 | grep -q "IsoSel version 2.0"
+  - fastdist --help

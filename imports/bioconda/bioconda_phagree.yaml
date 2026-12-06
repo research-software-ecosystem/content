@@ -1,0 +1,71 @@
+about:
+  description: 'Phagree compares the CDS of bacteriophage genomes with PHANOTATE and
+    Pyrodigal-gv gene calls
+
+    and PHROGs homology, applies explicit consensus rules and reports genes without
+    support, genes to
+
+    add, start codon corrections and hypothetical proteins with a known function.
+    Inputs are GenBank
+
+    accessions, GenBank files or FASTA files. The PHROGs library is downloaded and
+    verified by
+
+    `phagree setup`.
+
+    '
+  dev_url: https://github.com/rarltyD/Phagree
+  doc_url: https://github.com/rarltyD/Phagree#readme
+  home: https://github.com/rarltyD/Phagree
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: Annotate or re-annotate bacteriophage genomes with two gene callers and
+    PHROGs, and check GenBank annotations
+build:
+  entry_points:
+  - phagree = phagree.cli:main
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+  script: -m pip install . --no-deps --no-build-isolation -vv
+extra:
+  identifiers:
+  - doi:10.5281/zenodo.24523208
+  recipe-maintainers:
+  - rarltyD
+package:
+  name: phagree
+  version: 1.1.0
+requirements:
+  host:
+  - python 3.11
+  - pip
+  - setuptools >=69
+  run:
+  - python >=3.11
+  - biopython >=1.85,<2
+  - pyarrow >=19,<27
+  - python-duckdb >=1.2,<2
+  - pandas >=2
+  - numpy >=1.26
+  - psutil >=7,<8
+  - pyrodigal-gv 0.3.2
+  - pyhmmer >=0.12.3,<0.13
+  - phanotate 1.6.7
+source:
+  sha256: b1c4f3170c6a71e546517ca82c33563ce02ec1590ea53e65bc09ef5562030a6a
+  url: https://github.com/rarltyD/Phagree/archive/refs/tags/v1.1.0.tar.gz
+test:
+  commands:
+  - phagree --version
+  - phagree annotate --help
+  - python -c "from phagree.setup_tools import run_template; assert run_template()"
+  - phanotate.py --help
+  imports:
+  - phagree
+  - phagree.reannotation
+  - phagree.phrogs_search
+  requires:
+  - python 3.11

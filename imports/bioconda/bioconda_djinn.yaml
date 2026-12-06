@@ -9,7 +9,7 @@ about:
     other linked-read specific tools.
 
     '
-  dev_url: https://github.com/blinkseq/djinn
+  dev_url: https://github.com/BLinkseq/djinn
   doc_url: https://blinkseq.github.io/djinn
   home: https://github.com/blinkseq/djinn
   license: GPL-3.0-or-later
@@ -22,22 +22,22 @@ build:
   - null
   script:
   - mkdir -p $PREFIX/bin
-  - go build -ldflags "-X github.com/blinkseq/djinn/cmd.VERSION=${PKG_VERSION} -s
-    -w" -o $PREFIX/bin/djinn
+  - CGO_ENABLED=0 go build -ldflags "-X github.com/blinkseq/djinn/cmd.VERSION=${PKG_VERSION}
+    -s -w" -o $PREFIX/bin/djinn
 extra:
   recipe-maintainers:
   - pdimens
 package:
   name: djinn
-  version: '3.0'
+  version: '3.1'
 requirements:
   build:
   - null
   - null
   - go-licenses
 source:
-  sha256: f874a934ba37162e874a852b18afa9dc1ae86e5755126bcaa02be0019f705a4b
-  url: https://github.com/blinkseq/djinn/releases/download/3.0/djinn.3.0.tar.gz
+  sha256: 2485111feed31b134de113750c427b4206d54488ead2510b289959cd1b0c96b5
+  url: https://github.com/BLinkseq/djinn/releases/download/3.1/djinn.3.1.tar.gz
 test:
   commands:
   - djinn --version

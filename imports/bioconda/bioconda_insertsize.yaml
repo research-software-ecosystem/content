@@ -1,0 +1,45 @@
+about:
+  description: 'insize reads a BAM (or SAM) file and prints the insert size of each
+
+    fragment: the template length of paired reads and the read length of
+
+    single-end reads. Options restrict the output to mapped reads or properly
+
+    paired reads, to a length range, or print a histogram instead.
+
+    '
+  dev_url: https://github.com/grenaud/insertsize
+  doc_url: https://github.com/grenaud/insertsize/blob/v1.0.2/README.md
+  home: https://github.com/grenaud/insertsize
+  license: GPL-3.0-or-later
+  license_family: GPL3
+  license_file: LICENSE
+  summary: Insert (fragment) size distribution of a BAM file
+build:
+  ignore_run_exports:
+  - libgab
+  number: 0
+  run_exports:
+  - null
+  skip: true
+extra:
+  recipe-maintainers:
+  - grenaud
+package:
+  name: insertsize
+  version: 1.0.2
+requirements:
+  build:
+  - make
+  - null
+  - null
+  - samtools
+  host:
+  - htslib
+  - libgab
+source:
+  sha256: 6a854f90035adceae6de378ed88cbfc455fe9a6a485acd8367633485e019d32d
+  url: https://github.com/grenaud/insertsize/archive/refs/tags/v1.0.2.tar.gz
+test:
+  commands:
+  - insize 2>&1 | grep -q "in BAM file"

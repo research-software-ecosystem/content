@@ -1,0 +1,56 @@
+about:
+  dev_url: https://github.com/mpgriffith/accio
+  home: https://github.com/mpgriffith/accio
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: ACCIO - an assembly-based tool enabling plasmid detection
+build:
+  entry_points:
+  - accio = accio.cli:main
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+  script: -m pip install . -vv --no-deps --no-build-isolation
+extra:
+  identifiers:
+  - doi:10.1099/mgen.0.001843
+  recipe-maintainers:
+  - mpgriffith
+package:
+  name: accio
+  version: 0.2.0
+requirements:
+  host:
+  - python >=3.10
+  - pip
+  - setuptools >=61.0
+  - wheel
+  run:
+  - python >=3.10
+  - pandas >=2.0
+  - biopython
+  - scipy
+  - numpy
+  - intervaltree
+  - pysam
+  - blast
+  - mash
+  - mummer4
+  - samtools
+  - bwa
+  - minimap2
+  - skani
+  - ncbi-amrfinderplus
+  - pling
+  - plasnet
+  - genomad
+source:
+  sha256: a0c9bfcfe82c5cf3f886e06533c8114fa7a0a6a33f05f4a9e406cb6fd228de81
+  url: https://github.com/mpgriffith/accio/archive/refs/tags/v0.2.0.tar.gz
+test:
+  commands:
+  - accio --help
+  imports:
+  - accio

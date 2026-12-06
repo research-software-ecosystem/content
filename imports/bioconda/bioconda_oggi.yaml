@@ -30,7 +30,7 @@ extra:
   - uses_setuptools
 package:
   name: oggi
-  version: 1.0.0
+  version: 3.0.0
 requirements:
   host:
   - python 3.11
@@ -56,17 +56,21 @@ requirements:
   - mafft
   - trimal
   - iqtree >=2
+  - aster >=1.25
   - orthofinder
+  - brotli-python
   - mcscanx
   - wgdi
   - agat
 source:
-  sha256: 68b8ffe5daff921186ca48c7585a349351ff53e92cf18b0770b92a0fe0e31373
-  url: https://github.com/liushuotong/oggi/archive/refs/tags/v1.0.0.tar.gz
+  sha256: 721169582031cd464ebfed592a367a830a9d597c0c4a3b0789ae363dead1aea9
+  url: https://github.com/liushuotong/oggi/archive/refs/tags/v3.0.0.tar.gz
 test:
   commands:
   - oggi --version
   - oggi --help
+  - python -c "import brotli"
+  - astral -h
   - pip check
   imports:
   - oggi

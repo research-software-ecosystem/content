@@ -1,16 +1,17 @@
 about:
   dev_url: https://github.com/hyulab/PINTS
-  home: https://pints.yulab.org
+  doc_url: https://pints.yulab.org
+  home: https://github.com/hyulab/PINTS
   license: GPL-3.0-only
   license_family: GPL3
   license_file: LICENSE
-  summary: Peak Identifier for Nascent Transcripts Starts (PINTS)
+  summary: Peak Identifier for Nascent Transcripts Starts (PINTS).
 build:
   noarch: python
   number: 0
   run_exports:
   - null
-  script: ' -m pip install . --no-deps --no-build-isolation -vvv'
+  script: -m pip install . --no-deps --no-build-isolation --no-cache-dir -vvv
 extra:
   identifiers:
   - doi:10.1038/s41587-022-01211-7
@@ -20,12 +21,14 @@ extra:
     \ counts), \nand `pints_boundary_extender`."
 package:
   name: pypints
-  version: 1.2.1
+  version: 1.3.0
 requirements:
   host:
-  - pip
   - python
+  - pip
+  - setuptools
   run:
+  - python
   - bedtools
   - biopython
   - matplotlib-base
@@ -34,15 +37,14 @@ requirements:
   - pybedtools
   - pybigwig
   - pysam
-  - python
   - requests
   - samtools
   - scipy
   - statsmodels
   - tabix
 source:
-  sha256: afc4b4d6922aa39ca6d2982f104382b40cbf71e1ac8fcd765c6120de4bd98720
-  url: https://files.pythonhosted.org/packages/b7/9b/c82f8aafbe10fcd9e6529f5c7c763a17108c13a69623a528875e507ce0fe/pypints-1.2.1.tar.gz
+  sha256: a439f47a46e3ccbc181a90e0f4adb85fed3449474235cae72abacd10b826e30f
+  url: https://pypi.org/packages/source/p/pypints/pypints-1.3.0.tar.gz
 test:
   imports:
   - pints

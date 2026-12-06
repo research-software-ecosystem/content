@@ -1,0 +1,57 @@
+about:
+  home: https://casanovo.readthedocs.io/en/latest/
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: De novo mass spectrometry peptide sequencing with a transformer model
+build:
+  entry_points:
+  - casanovo = casanovo.casanovo:main
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+  script: -m pip install . -vv --no-deps --no-build-isolation
+extra:
+  recipe-maintainers:
+  - wagnerr-umn
+package:
+  name: casanovo
+  version: 5.2.2
+requirements:
+  host:
+  - python >=3.10
+  - setuptools >=61
+  - wheel
+  - setuptools-scm >=3.4
+  - pip
+  run:
+  - python >=3.10
+  - appdirs
+  - lightning >=2.6
+  - click
+  - depthcharge-ms >=0.4.10,<0.5.0
+  - natsort
+  - numpy <2.0
+  - pandas
+  - psutil
+  - pygithub
+  - pylance ==0.15.0
+  - pyyaml
+  - requests
+  - rich-click >=1.6.1
+  - scikit-learn
+  - spectrum_utils >=0.5.0
+  - tensorboard
+  - pytorch >=2.2
+  - tqdm
+source:
+  sha256: 1ac8b36eeebf48548720514241e0890687b4ea990dcc9c39ca1f4f68c7831c6b
+  url: https://pypi.org/packages/source/C/Casanovo/casanovo-5.2.2.tar.gz
+test:
+  commands:
+  - pip check
+  - casanovo --help
+  imports:
+  - casanovo
+  requires:
+  - pip

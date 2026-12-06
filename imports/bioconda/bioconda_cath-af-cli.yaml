@@ -1,0 +1,73 @@
+about:
+  description: 'cath-af-cli provides the steps of the CATH AlphaFlow workflow as standalone
+    commands:
+
+    converting mmCIF files to DSSP, FASTA and Foldseek databases, summarising pLDDT
+    and
+
+    secondary structure, running Foldseek, measuring globularity and optimising domain
+    boundaries.
+
+
+    Settings (e.g. FS_DB_PATH, DSSP_PDB_DICT, ORACLE_DB_*, MONGO_*) are read from
+    environment
+
+    variables only; unlike the upstream checkout, a .env file is not read. To use
+    one, export it
+
+    first: set -a; source .env; set +a
+
+    '
+  dev_url: https://github.com/UCLOrengoGroup/cath-alphaflow
+  home: https://github.com/UCLOrengoGroup/cath-alphaflow
+  license: LGPL-2.1-only
+  license_family: LGPL
+  license_file: LICENSE
+  summary: Command line tools to assign CATH structural domains to protein models
+    predicted by AlphaFold
+build:
+  entry_points:
+  - cath-af-cli = cath_alphaflow.cli:cli
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+extra:
+  recipe-maintainers:
+  - FernandoDuarteF
+package:
+  name: cath-af-cli
+  version: 0.1.1
+requirements:
+  host:
+  - python
+  - pip
+  - setuptools
+  run:
+  - python >=
+  - click
+  - biopython
+  - numpy
+  - pydantic >=2.0
+  - oracledb
+  - pymongo
+  - dssp >=4
+  - foldseek
+source:
+  patches:
+  - packaging-and-foldseek.patch
+  - env-config.patch
+  sha256: 9f2227fca73f7bc0c381fad94323b19871ec91186ab215f2d65fd8a883c8e454
+  url: https://github.com/UCLOrengoGroup/cath-alphaflow/archive/refs/tags/v0.1.1.tar.gz
+test:
+  commands:
+  - pip check
+  - cath-af-cli --help
+  - cath-af-cli --version | grep 0.1.1
+  imports:
+  - cath_alphaflow
+  - cath_alphaflow.commands
+  - cath_alphaflow.models.domains
+  requires:
+  - python
+  - pip

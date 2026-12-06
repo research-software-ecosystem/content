@@ -1,0 +1,65 @@
+about:
+  description: 'It reduces the spatial clustering problem to a previously solved problem--generic
+    graph based
+
+    clustering--by augmenting transcriptional signatures with transcriptional features
+    averaged
+
+    over spatial microenvironments.
+
+    '
+  dev_url: https://github.com/prabhakarlab/Banksy_py
+  doc_url: https://github.com/prabhakarlab/Banksy_py/blob/main/README.md
+  home: https://github.com/prabhakarlab/Banksy_py
+  license: GPL-3.0-only
+  license_file: LICENSE.md
+  summary: 'BANKSY: Spatial Clustering Algorithm that Unifies Cell-Typing and Tissue
+    Domain Segmentation'
+build:
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+  script:
+  - sed -i.bak 's/"python-igraph>=/"igraph>=/' pyproject.toml
+  - -m pip install . -vv --no-deps --no-build-isolation --no-cache-dir
+extra:
+  identifiers:
+  - doi:10.1038/s41588-024-01664-3
+  recipe-maintainers:
+  - nilchia
+package:
+  name: pybanksy
+  version: 1.3.5
+requirements:
+  host:
+  - python >=3.8,<3.14
+  - setuptools >=65.0
+  - wheel
+  - pip
+  run:
+  - python >=3.8,<3.14
+  - anndata >=0.8.0
+  - numpy >=1.21
+  - scipy >=1.7.0
+  - pandas >=1.3.0
+  - scikit-learn >=1.0.0
+  - matplotlib-base >=3.4.0
+  - seaborn >=0.11.0
+  - scanpy >=1.8.0
+  - umap-learn >=0.5.0
+  - python-igraph >=0.9.0
+  - leidenalg >=0.8.0
+  - h5py >=3.0.0
+source:
+  sha256: 24adff98ece5cc94cea7e1fe59919ea87f83de3453c8a4ec63dc6ffe318cb407
+  url: https://files.pythonhosted.org/packages/source/p/pybanksy/pybanksy-1.3.5.tar.gz
+test:
+  commands:
+  - pip check
+  imports:
+  - banksy
+  - banksy_utils
+  requires:
+  - pip
+  - python

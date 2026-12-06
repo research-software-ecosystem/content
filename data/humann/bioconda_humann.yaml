@@ -29,7 +29,7 @@ build:
   - humann_benchmark = humann.tools.humann_benchmark:main
   - humann_expand_cluster = humann.tools.expand_cluster:main
   noarch: generic
-  number: 0
+  number: 2
   run_exports:
   - null
   script: ' -m pip install . -vvv --no-deps --no-build-isolation --no-cache-dir'
@@ -43,10 +43,10 @@ package:
 requirements:
   host:
   - pip
-  - python >=3
+  - python >=3,<3.13
   run:
   - python >=3
-  - metaphlan >=4.0
+  - metaphlan >=4.0,<4.1.2
   - diamond >=0.9.36
   - glpk
   - bowtie2 >2.1
@@ -74,6 +74,12 @@ test:
   - humann_barplot --help
   - humann_benchmark --help
   - humann_test
+  - python -c 'import os, re, metaphlan; src = open(os.path.join(os.path.dirname(metaphlan.__file__),
+    "metaphlan.py")).read(); assert re.search(r"arg\(.--bowtie2out", src), "metaphlan
+    no longer defines --bowtie2out (required by the humann prescreen)"; assert re.search(r"arg\(.--bowtie2db",
+    src), "metaphlan no longer defines --bowtie2db (required by the humann prescreen)"'
+  - python -c 'from humann.config import metaphlan_version; from humann.utilities
+    import check_software_version; check_software_version("metaphlan", metaphlan_version)'
   imports:
   - humann
   - humann.quantify

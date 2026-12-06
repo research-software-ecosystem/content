@@ -1,0 +1,53 @@
+about:
+  description: 'deML assigns reads to samples using the quality scores of the index
+    reads
+
+    in a likelihood framework, instead of counting mismatches against the
+
+    expected indices. It reads and writes BAM or FASTQ files, single or double
+
+    indexed, and reports the posterior probability of each assignment.
+
+    '
+  dev_url: https://github.com/grenaud/deML
+  doc_url: https://github.com/grenaud/deML/blob/v1.2.1/README.md
+  home: https://grenaud.github.io/deML/
+  license: GPL-3.0-only
+  license_family: GPL3
+  license_file:
+  - LICENSE
+  - SimpleJSON/LICENSE
+  summary: Maximum likelihood demultiplexing of Illumina sequencing data
+build:
+  ignore_run_exports:
+  - libgab
+  number: 0
+  run_exports:
+  - null
+  skip: true
+extra:
+  identifiers:
+  - doi:10.1093/bioinformatics/btu719
+  recipe-maintainers:
+  - grenaud
+package:
+  name: deml
+  version: 1.2.1
+requirements:
+  build:
+  - make
+  - null
+  - null
+  host:
+  - htslib
+  - libgab
+  - zlib
+source:
+- sha256: 277c10407b58f761ea7119fbd1156e6a83afae4f7458ca9f6af4aef5eb39ec2e
+  url: https://github.com/grenaud/deML/archive/refs/tags/v1.2.1.tar.gz
+- folder: SimpleJSON
+  sha256: 43cbd5b97308ba0fa2a40e907bd06d0f158c0fc35684186441430925a50dfd31
+  url: https://github.com/MJPA/SimpleJSON/archive/611748a1e815e9e9bc9944a8b73f7d6505e77216.tar.gz
+test:
+  source_files:
+  - testData/index.txt

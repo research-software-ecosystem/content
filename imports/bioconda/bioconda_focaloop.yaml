@@ -5,7 +5,7 @@ about:
   license_family: MIT
   license_file: LICENSE
   summary: Adaptive byte-budgeted streaming loops for RNA-seq expression, genomic
-    variation, and eukaryotic genome annotation
+    variation, and eukaryotic genome annotation.
 build:
   entry_points:
   - focaloop = focaloop.cli:main
@@ -14,24 +14,29 @@ build:
   - null
   skip: true
 extra:
+  additional-platforms:
+  - linux-aarch64
+  - osx-arm64
   recipe-maintainers:
   - nekrut
 package:
   name: focaloop
-  version: 0.4.0
+  version: 0.5.3
 requirements:
   build:
   - null
   - null
   - make
-  - llvm-openmp
-  - libgomp
   host:
   - python
   - pip
   - setuptools >=68
+  - llvm-openmp
+  - libgomp
   run:
   - python
+  - llvm-openmp
+  - libgomp
   - numpy >=1.24
   - pandas >=2.0
   - pyarrow >=14
@@ -68,8 +73,8 @@ requirements:
   - curl
   - zstd
 source:
-  sha256: 7639681000aa4aead19add1c869c992793940d2e5f154d75f12ed1c9ab5b7aa7
-  url: https://github.com/nekrut/focaloop/archive/refs/tags/v0.4.0.tar.gz
+  sha256: e5f123aba2a998b6d0f86df66279f9b0661b653573aebe25dd356217187b3f20
+  url: https://github.com/nekrut/focaloop/archive/refs/tags/v0.5.3.tar.gz
 test:
   commands:
   - focaloop --version
@@ -82,8 +87,6 @@ test:
   - '(logan_var_pileup 2>&1 || true) | grep -q "usage: logan_var_pileup"'
   - prep_expr_unitigs < /dev/null
   - '(expr_sam_ec_v2 2>&1 || true) | grep -q "usage: expr_sam_ec_v2"'
-  - python -c "from focaloop.galaxy_runners import prebuild_all_native_libs; assert
-    len(prebuild_all_native_libs()) == 16"
   imports:
   - focaloop
   - focaloop.panexpr

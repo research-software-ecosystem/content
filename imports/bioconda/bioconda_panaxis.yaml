@@ -1,0 +1,42 @@
+about:
+  home: https://github.com/SouthernCD/PanAxis
+  license: MIT AND BSD-2-Clause
+  license_file:
+  - LICENSE
+  - NOTICE
+  summary: A reference-independent gene-level coordinate system for population-scale
+    pangenomics.
+build:
+  entry_points:
+  - panaxis = panaxis.cli:main
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+  script: ' -m pip install . --no-deps --no-build-isolation --no-cache-dir -vv'
+extra:
+  identifiers:
+  - doi:10.5281/zenodo.24692377
+  recipe-maintainers:
+  - SouthernCD
+package:
+  name: panaxis
+  version: 0.1.0
+requirements:
+  host:
+  - python >=3.10
+  - pip
+  - setuptools >=77
+  run:
+  - python >=3.10
+source:
+  sha256: 670397a86c6b898f18476ca0ad182f536ab17a7c17d62751b8f08ceabb09794c
+  url: https://github.com/SouthernCD/PanAxis/archive/refs/tags/v0.1.0.tar.gz
+test:
+  commands:
+  - panaxis --version
+  - panaxis build --help
+  imports:
+  - panaxis
+  source_files:
+  - examples/genes.tsv

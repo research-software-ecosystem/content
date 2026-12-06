@@ -9,18 +9,21 @@ build:
   entry_points:
   - SigProfilerMatrixGenerator=SigProfilerMatrixGenerator.scripts.SigProfilerMatrixGenerator_CLI:main_function
   noarch: python
-  number: 1
+  number: 0
   run_exports:
   - null
-  script: -m pip install . -vvv --no-deps --no-build-isolation --no-cache-dir
+  script: SETUPTOOLS_SCM_PRETEND_VERSION=1.6.0  -m pip install . -vvv --no-deps --no-build-isolation
+    --no-cache-dir
 package:
   name: sigprofilermatrixgenerator
-  version: 1.3.3
+  version: 1.6.0
 requirements:
   host:
   - python >=3.9
   - pip
-  - setuptools
+  - setuptools >=69
+  - setuptools-scm >=8
+  - wheel
   run:
   - python >=3.9
   - matplotlib-base >=2.2.2
@@ -30,8 +33,8 @@ requirements:
   - pandas >=2.0.0
   - scipy >=1.12.0
 source:
-  sha256: 8dd0f7031244c45f3ba75a066fb9eb807a5048e18e924ae504e3a3da9ee76493
-  url: https://pypi.io/packages/source/S/SigProfilerMatrixGenerator/SigProfilerMatrixGenerator-1.3.3.tar.gz
+  sha256: 219266e4e859b4484bd33032bbd79c7f64affc7f6404187c2ebbe5ad5d42c79f
+  url: https://pypi.org/packages/source/S/SigProfilerMatrixGenerator/sigprofilermatrixgenerator-1.6.0.tar.gz
 test:
   commands:
   - SigProfilerMatrixGenerator install --help

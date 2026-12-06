@@ -1,0 +1,37 @@
+about:
+  home: https://github.com/merv1n34k/sgffp
+  license: MIT
+  license_file: LICENSE
+  summary: Read, write, and manipulate SnapGene files (.dna, .rna, .prot)
+build:
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+  script: -m pip install . -vv --no-deps --no-build-isolation
+extra:
+  recipe-maintainers:
+  - ramez17khaled
+package:
+  name: sgffp
+  version: 0.22.1
+requirements:
+  host:
+  - python >=3.10
+  - hatchling
+  - pip
+  run:
+  - python >=3.10
+  - xmltodict >=0.14
+source:
+  sha256: 4b27461e5c60e9a22adaf909beb621e8c7112b5d18221cde91b3f058b79f131b
+  url: https://pypi.org/packages/source/s/sgffp/sgffp-0.22.1.tar.gz
+test:
+  commands:
+  - pip check
+  - sff --help
+  imports:
+  - sgffp
+  requires:
+  - pip
+  - python
