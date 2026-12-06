@@ -1,12 +1,12 @@
 {
     "content_blobs": [],
-    "create_time": "2026-09-07",
+    "create_time": "2026-12-01",
     "creators": [
         "Khaled Jum'ah",
         "Krzysztof Potwerlowicz",
         "Myrthe van Baardwijk"
     ],
-    "description": "Seurat-based analysis of 10x Genomics Xenium spatial transcriptomics data including filtering, SCTransform normalization, dimensionality reduction, clustering, marker detection, panel-based cell-type annotation and spatial/UMAP visualization.",
+    "description": "Complete Seurat analysis of Xenium with optional native CellMarker or 10x cell-type evidence and optional Ensembl GO. Automatic mode uses species-specific, literature-supported broad lineages across tissues. Specimen tissue and condition are optional, and missing or ambiguous evidence remains unassigned.",
     "discussion_links": [],
     "doi": "",
     "edam_operation": [
@@ -20,12 +20,12 @@
         "http://edamontology.org/topic_4028"
     ],
     "id": "2306",
-    "latest_version": "1",
+    "latest_version": "2",
     "license": "MIT",
-    "link": "https://workflowhub.eu/workflows/2306?version=1",
+    "link": "https://workflowhub.eu/workflows/2306?version=2",
     "mapped_tools": [],
-    "name": "Seurat Xenium Spatial Transcriptomics Workflow",
-    "number_of_steps": 34,
+    "name": "Seurat Xenium Spatial Transcriptomics - Automatic Cell-Type Annotation",
+    "number_of_steps": 58,
     "projects": [],
     "source": "WorkflowHub",
     "tags": [
@@ -37,21 +37,26 @@
         "xenium"
     ],
     "tools": [
-        "convert characters1",
-        "cut1",
-        "filter1",
-        "join1",
+        "a lossless text-to-tabular conversion required by galaxy query tabular; one assay name per file.\nconvert characters1",
+        "cell-type annotation is automatic when a native reference is supplied. optional tissue or condition settings refine cellmarker evidence; no tissue is inferred from the panel design.",
+        "convert the numeric and gene-symbol marker csv columns to a real tab-delimited dataset.\nconvert characters1",
+        "convert the reference-availability check into a workflow boolean.\nparam_value_from_file",
+        "jq",
+        "one louvain run per input value. uses the same graph and embedding as the primary run.",
+        "passes the computed assay-aware qc parameter to the relevant seurat wrapper.\nparam_value_from_file",
+        "pick_value",
         "query_tabular",
-        "remove beginning1",
+        "read one newline-free comma-separated gene-list record as a galaxy text parameter for seurat visualize.\nparam_value_from_file",
         "seurat_clustering",
         "seurat_create",
         "seurat_data",
         "seurat_plot",
         "seurat_preprocessing",
         "seurat_reduce_dimension",
-        "tp_replace_in_column"
+        "tp_text_file_with_recurring_lines",
+        "unzip"
     ],
-    "update_time": "2026-09-07",
-    "versions": "1",
+    "update_time": "2026-12-02",
+    "versions": "2",
     "workflow_class": "Galaxy"
 }
