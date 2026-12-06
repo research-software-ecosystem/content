@@ -1,75 +1,91 @@
 {
-    "additionDate": "2026-11-29T04:34:30.658046Z",
-    "biotoolsCURIE": "biotools:bioconductor-mrccc",
-    "biotoolsID": "bioconductor-mrccc",
-    "collectionID": [
-        "BioConductor"
-    ],
-    "credit": [
-        {
-            "name": "Bitan Sarkar",
-            "typeEntity": "Person",
-            "typeRole": [
-                "Developer",
-                "Maintainer"
-            ]
-        },
-        {
-            "name": "National Institutes of Health",
-            "typeEntity": "Funding agency",
-            "typeRole": [
-                "Contributor"
-            ]
-        },
-        {
-            "name": "Yang Ni",
-            "typeEntity": "Person",
-            "typeRole": [
-                "Developer"
-            ]
-        }
-    ],
-    "description": "Implements MR-CCC, a Bayesian Mendelian randomization framework for inferring causal ligand-receptor signalling between cell types from population-scale single-cell expression and genotype data. For each ligand-receptor-pathway triplet, cis-eQTL genotypes instrument ligand expression in the sender cell type and receptor expression in the receiver cell type. A working model with a ligand-by-receptor interaction is then fitted to downstream pathway activity by a blocked Gibbs sampler. A spike-and-slab prior on the causal block yields a posterior inclusion probability that serves as the communication score. The retained draws support credible intervals, sign probabilities, the receptor level at which the ligand effect reverses sign, and Bayesian false discovery rate control across many triplets. Inputs are taken from SummarizedExperiment objects of donor-level expression and genotype dosages, and cis-eQTL instruments can be selected within the package.",
-    "documentation": [
-        {
-            "type": [
-                "User manual"
-            ],
-            "url": "https://bioconductor.org/packages/MRCCC"
-        }
-    ],
-    "download": [
-        {
-            "type": "Source code",
-            "url": "https://github.com/bitansa/MRCCC"
-        }
-    ],
-    "editPermission": {
-        "type": "private"
+  "additionDate": "2026-11-29T04:34:30.658046Z",
+  "biotoolsCURIE": "biotools:bioconductor-mrccc",
+  "biotoolsID": "bioconductor-mrccc",
+  "collectionID": [
+    "BioConductor"
+  ],
+  "credit": [
+    {
+      "name": "Bitan Sarkar",
+      "typeEntity": "Person",
+      "typeRole": [
+        "Developer",
+        "Maintainer"
+      ]
     },
-    "homepage": "https://bioconductor.org/packages/MRCCC",
-    "language": [
-        "R"
-    ],
-    "lastUpdate": "2026-11-29T04:34:30.663571Z",
-    "license": "MIT",
-    "name": "MRCCC",
-    "operatingSystem": [
-        "Linux",
-        "Mac",
-        "Windows"
-    ],
-    "owner": "gh2biotools",
-    "publication": [
-        {
-            "doi": "10.1093/bioinformatics/btag852"
-        }
-    ],
-    "toolType": [
-        "Command-line tool",
-        "Library"
-    ],
-    "version": [
-        "1.0.1"
-    ]
+    {
+      "name": "National Institutes of Health",
+      "typeEntity": "Funding agency",
+      "typeRole": [
+        "Contributor"
+      ]
+    },
+    {
+      "name": "Yang Ni",
+      "typeEntity": "Person",
+      "typeRole": [
+        "Developer"
+      ]
+    }
+  ],
+  "description": "Implements MR-CCC, a Bayesian Mendelian randomization framework for inferring causal ligand-receptor signalling between cell types from population-scale single-cell expression and genotype data. For each ligand-receptor-pathway triplet, cis-eQTL genotypes instrument ligand expression in the sender cell type and receptor expression in the receiver cell type. A working model with a ligand-by-receptor interaction is then fitted to downstream pathway activity by a blocked Gibbs sampler. A spike-and-slab prior on the causal block yields a posterior inclusion probability that serves as the communication score. The retained draws support credible intervals, sign probabilities, the receptor level at which the ligand effect reverses sign, and Bayesian false discovery rate control across many triplets. Inputs are taken from SummarizedExperiment objects of donor-level expression and genotype dosages, and cis-eQTL instruments can be selected within the package.",
+  "documentation": [
+    {
+      "type": [
+        "User manual"
+      ],
+      "url": "https://bioconductor.org/packages/MRCCC"
+    }
+  ],
+  "download": [
+    {
+      "type": "Source code",
+      "url": "https://github.com/bitansa/MRCCC"
+    }
+  ],
+  "editPermission": {
+    "type": "private"
+  },
+  "homepage": "https://bioconductor.org/packages/MRCCC",
+  "language": [
+    "R"
+  ],
+  "lastUpdate": "2026-12-06T01:37:25.596261Z",
+  "license": "MIT",
+  "name": "MRCCC",
+  "operatingSystem": [
+    "Windows",
+    "Linux",
+    "Mac"
+  ],
+  "owner": "gh2biotools",
+  "publication": [
+    {
+      "doi": "10.1093/bioinformatics/btag852",
+      "metadata": {
+        "abstract": "<h4>Motivation</h4>Cell-cell communication (CCC) is commonly inferred from ligand-receptor co-expression, an associational paradigm that cannot distinguish causal signaling from shared regulation or unmeasured confounding, which can lead to many false discoveries.<h4>Results</h4>We propose MR-CCC, a Bayesian Mendelian randomization (MR) framework that uses cis-eQTLs as instruments for ligand and receptor expression and models receptor-modulated ligand effects through an interaction term. A spike-and-slab prior yields posterior inclusion probabilities; an efficient Gibbs sampler provides scalable inference. Benchmarked against associational and standard MR approaches, MR-CCC is the only method that both removes confounding-driven false positives (at most 4% of correctly specified nulls rejected, versus 100% for naive regression) and jointly estimates ligand main and receptor-modulated interaction effects; it retains more power than standard MR methods under the weak instruments typical of single-cell eQTL data, with its error rates quantified by simulation and a Bayesian false discovery rate reported for every real-data discovery set. Applied to 20 ordered cell-type pairs of the OneK1K cohort (836 triplets, 46 discoveries), MR-CCC identifies candidate causal signals, including opposite-sign IL-18 receptor-chain interactions in NK cells\u2009\u2192\u2009monocytes signaling.<h4>Availability and implementation</h4>R/Rcpp source code and reproducibility scripts are at https://github.com/bitansa/MR-CCC (MIT license), archived on Zenodo (https://doi.org/10.5281/zenodo.23167575); the MRCCC R package is available from Bioconductor (https://bioconductor.org/packages/MRCCC).",
+        "authors": [
+          {
+            "name": "Sarkar B"
+          },
+          {
+            "name": "Ni Y"
+          }
+        ],
+        "date": "2026-11-01T00:00:00Z",
+        "journal": "Bioinformatics (Oxford, England)",
+        "title": "MR-CCC: Bayesian Mendelian randomization for causal cell-cell communication."
+      },
+      "pmcid": "PMC13832848",
+      "pmid": "43108451"
+    }
+  ],
+  "toolType": [
+    "Command-line tool",
+    "Library"
+  ],
+  "version": [
+    "1.0.1"
+  ]
 }
