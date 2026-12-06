@@ -1,11 +1,11 @@
 {
     "content_blobs": [],
-    "create_time": "2026-03-24",
+    "create_time": "2026-12-03",
     "creators": [
         "Gen\u00eds Bayarri",
         "Adam Hospital"
     ],
-    "description": "# Protein-ligand Docking tutorials using BioExcel Building Blocks (biobb)\r\n\r\nThis tutorials aim to illustrate the process of **protein-ligand docking**, step by step, using the **BioExcel Building Blocks library (biobb)**. The particular examples used are based on the **Mitogen-activated protein kinase 14** (p38-\u03b1) protein (PDB code [3HEC](https://www.rcsb.org/structure/3HEC)), a well-known **Protein Kinase enzyme**,\r\n in complex with the FDA-approved **Imatinib** (PDB Ligand code [STI](https://www.rcsb.org/ligand/STI), DrugBank Ligand Code [DB00619](https://go.drugbank.com/drugs/DB00619)) and **Dasatinib** (PDB Ligand code [1N1](https://www.rcsb.org/ligand/1N1), DrugBank Ligand Code [DB01254](https://go.drugbank.com/drugs/DB01254)), small **kinase inhibitors** molecules used to treat certain types of **cancer**.\r\n\r\nThe tutorials will guide you through the process of identifying the **active site cavity** (pocket) without previous knowledge, and the final prediction of the **protein-ligand complex**.\r\n\r\n***\r\n\r\n## Copyright & Licensing\r\nThis software has been developed in the [MMB group](http://mmb.irbbarcelona.org) at the [BSC](http://www.bsc.es/) & [IRB](https://www.irbbarcelona.org/) for the [European BioExcel](http://bioexcel.eu/), funded by the European Commission (EU H2020 [823830](http://cordis.europa.eu/projects/823830), EU H2020 [675728](http://cordis.europa.eu/projects/675728)).\r\n\r\n* (c) 2015-2026 [Barcelona Supercomputing Center](https://www.bsc.es/)\r\n* (c) 2015-2026 [Institute for Research in Biomedicine](https://www.irbbarcelona.org/)\r\n\r\nLicensed under the\r\n[Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), see the file LICENSE for details.\r\n\r\n![](https://bioexcel.eu/wp-content/uploads/2019/04/Bioexcell_logo_1080px_transp.png \"Bioexcel\")",
+    "description": "# <a name=\"execute-wf\"></a>Execute workflow through Apache Airflow\n\n<div align=\"center\"><img src=\"https://raw.githubusercontent.com/bioexcel/biobb_workflows/main/common/images/airflow.png\" height=\"120\" /></div>\n\nBelow can be found the instructions for running the **BioBB workflow** in Apache Airflow through **cwltool**. To install and execute the workflow, please follow the next steps:\n\n## <a name=\"files\"></a>Files\n\n### <a name=\"wf-files\"></a>Workflow files\n\nBelow you can find the list of all the needed **files** for executing this workflow:\n\n* **biobb_wf_virtual-screening_fpocket.py:** the **python DAG** file with all the steps to execute this workflow.\n* **inputs/:** the inputs folder contains the **input description** files (inputs, outputs and properties) for **each step** of the workflow. The **input files** for the workflow are in this folder as well.\n* **biobb_adapters/:** folder with the **CWL adapters** for each step of the workflow.\n\nBoth folders and the python file must be located into a **biobb_wf_virtual-screening_fpocket folder** where the other **Apache Airflow Dags** are located (usually the **dags/** folder).\n\n### <a name=\"utils\"></a>Utils\n\n* [**airflow_cwl_utils.py**](https://github.com/bioexcel/biobb_workflows/blob/main/common/airflow/dags/airflow_cwl_utils.py): This file **generates the bash command** that will be executed for each step of the dag. It must be located into the main **dags/** folder, at the same level of the **biobb_wf_virtual-screening_fpocket folder** created in the step before.\n\n### <a name=\"plugins\"></a>Plugins\n\n* [**cwl_run.sh**](https://github.com/bioexcel/biobb_workflows/blob/main/common/airflow/plugins/cwl_run.sh): This file **wraps the cwltool** instruction with all the executions needed for running CWL in Apache Airflow. It must be located into the **plugins/** folder.\n\n* [**docker_wrapper.sh**](https://github.com/bioexcel/biobb_workflows/blob/main/common/airflow/plugins/docker_wrapper.sh): This file is needed when executing a docker instance of Apache Airflow and it **maps the paths** of the folders. It must be located into the **plugins/** folder.\n\n## <a name=\"requirements-c\"></a>Requirements\n\nFor executing a **BioBB workflow** in Apache Airflow through **cwltool**, [cwltool](https://github.com/common-workflow-language/cwltool#install) and [docker](https://docs.docker.com/engine/install/) must be installed in the Apache Airflow instance.\n\n## <a name=\"run-wf\"></a>Run workflow\n\n### <a name=\"run-wf-c\"></a>Run workflow via command line\n\nBelow you can find the instructions for executing the workflow **via command line** in an Apache Airflow implementation in **docker**. For other implementations the command lines may vary.\n\n1) Get the docker-airflow-worker container ID:\n\n        docker ps -aqf \"name=worker\"\n\n2) Launch the workflow:\n\n        docker exec [CONTAINER ID] airflow dags trigger biobb_wf_virtual-screening_fpocket\n\n    Get the **dag_run_id** given after launching the workflow if you need monitoring the workflow status. The format is **manual__** followed by the timestamp (ie manual__2026-02-27T08:38:49.075884+00:00)\n\n3) Monitor workflow status:\n\n        docker exec [CONTAINER ID] airflow tasks states-for-dag-run biobb_wf_virtual-screening_fpocket [dag_run_id]\n\n### <a name=\"run-wf-i\"></a>Run workflow via GUI\n\nGo to **Dags list** in the main menu. Search for the **biobb_wf_virtual-screening_fpocket dag**, click it and, once inside the dag, click on **Execute button** at the top right.\n\n## <a name=\"time\"></a>Time of execution\n\nTake into account that depending on the number of steps, the tools executed and the settings provided, along with the power of your computer, the execution of the workflow can take from a **few minutes** to **several hours**.\n\n## <a name=\"get-output\"></a>Get output results\n\nOnce the workflow is finished, you just should enter the new **dags/biobb_wf_virtual-screening_fpocket/outputs/** folder and, inside it, you will find a folder for each step of the workflow with all the files generated in every step.\n",
     "discussion_links": [
         {
             "id": "2427",
@@ -13,13 +13,13 @@
             "url": "https://mmb.irbbarcelona.org/biobb/workflows"
         }
     ],
-    "doi": "10.48546/workflowhub.workflow.2124.1",
+    "doi": "10.48546/workflowhub.workflow.2124.2",
     "edam_operation": [],
     "edam_topic": [],
     "id": "2124",
-    "latest_version": "1",
+    "latest_version": "2",
     "license": "Apache-2.0",
-    "link": "https://workflowhub.eu/workflows/2124?version=1",
+    "link": "https://workflowhub.eu/workflows/2124?version=2",
     "mapped_tools": [],
     "name": "Apache Airflow Protein-ligand Docking tutorial (Fpocket)",
     "number_of_steps": 0,
@@ -27,7 +27,7 @@
     "source": "WorkflowHub",
     "tags": [],
     "tools": [],
-    "update_time": "2026-05-13",
-    "versions": "1",
+    "update_time": "2026-12-04",
+    "versions": "2",
     "workflow_class": "Apache Airflow"
 }

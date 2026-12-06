@@ -1,11 +1,11 @@
 {
     "content_blobs": [],
-    "create_time": "2026-03-26",
+    "create_time": "2026-12-03",
     "creators": [
         "Adam Hospital",
         "Gen\u00eds Bayarri"
     ],
-    "description": "# Molecular Structure Checking using BioExcel Building Blocks (biobb)\r\n\r\n***\r\n\r\nThis tutorial aims to illustrate the process of **checking** a **molecular structure** before using it as an input for a **Molecular Dynamics** simulation. The workflow uses the **BioExcel Building Blocks library (biobb)**. The particular structure used is the crystal structure of **human Adenylate Kinase 1A (AK1A)**, in complex with the **AP5A inhibitor** (PDB code [1Z83](https://www.rcsb.org/structure/1z83)).  \r\n\r\n**Structure checking** is a key step before setting up a protein system for **simulations**. A number of **common issues** found in structures at **Protein Data Bank** may compromise the success of the **simulation**, or may suggest that longer **equilibration** procedures are necessary.\r\n\r\nThe **workflow** shows how to:\r\n\r\n- Run **basic manipulations on structures** (selection of models, chains, alternative locations\r\n- Detect and fix **amide assignments** and **wrong chiralities**\r\n- Detect and fix **protein backbone** issues (missing fragments, and atoms, capping)\r\n- Detect and fix **missing side-chain atoms**\r\n- **Add hydrogen atoms** according to several criteria\r\n- Detect and classify **atomic clashes**\r\n- Detect possible **disulfide bonds (SS)**\r\n\r\nAn implementation of this workflow in a **web-based Graphical User Interface (GUI)** can be found in the [https://mmb.irbbarcelona.org/biobb-wfs/](https://mmb.irbbarcelona.org/biobb-wfs/) server (see [https://mmb.irbbarcelona.org/biobb-wfs/help/create/structure#check](https://mmb.irbbarcelona.org/biobb-wfs/help/create/structure#check)).\r\n\r\n***\r\n\r\n## Copyright & Licensing\r\nThis software has been developed in the [MMB group](http://mmb.irbbarcelona.org) at the [BSC](http://www.bsc.es/) & [IRB](https://www.irbbarcelona.org/) for the [European BioExcel](http://bioexcel.eu/), funded by the European Commission (EU H2020 [823830](http://cordis.europa.eu/projects/823830), EU H2020 [675728](http://cordis.europa.eu/projects/675728)).\r\n\r\n* (c) 2015-2026 [Barcelona Supercomputing Center](https://www.bsc.es/)\r\n* (c) 2015-2026 [Institute for Research in Biomedicine](https://www.irbbarcelona.org/)\r\n\r\nLicensed under the\r\n[Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), see the file LICENSE for details.\r\n\r\n![](https://bioexcel.eu/wp-content/uploads/2019/04/Bioexcell_logo_1080px_transp.png \"Bioexcel\")",
+    "description": "# <a name=\"execute-wf\"></a>Execute workflow through CWL script\n\n<div align=\"center\"><img src=\"https://raw.githubusercontent.com/bioexcel/biobb_workflows/main/common/images/cwl.png\" height=\"100\" /></div>\n\nTo execute the workflow through a CWL script, please follow the next steps:\n\n## <a name=\"files\"></a>Workflow files\n\nBelow you can find the list of all the needed **files** for executing this workflow:\n\n* **workflow.cwl:** the CWL file with all the steps to execute this workflow.\n* **workflow_input_descriptions.yml:** the configuration file with the I/O dependencies and settings for each step of the workflow.\n* **inputs:** the inputs vary depending on the workflow, all the needed files are available in this same repository, just be sure to have them in the same folder where **workflow.yml** is.\n* **BioBB adapters:** be sure to have the **biobb_adapters** folder at the same level where the **workflow.cwl** and **workflow_input_descriptions.yml** files are.\n\n## <a name=\"run-wf\"></a>Run workflow with cwltool\n\nInstructions for executing the **CWL workflow** through **cwltool**.\n\n### <a name=\"requirements-c\"></a>Requirements\n\nFor executing a **BioBB workflow** in CWL through **cwltool**, you should have [git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git), [cwltool](https://github.com/common-workflow-language/cwltool#install) and [docker](https://docs.docker.com/engine/install/) installed in your computer.\n\n### <a name=\"custom-paths\"></a>Custom paths\n\nTo run this workflow properly in your computer, you should open in a text/code editor the **workflow.cwl** file and replace all the occurrences of **biobb_adapters/** with the absolute path to the folder where you have installed the **biobb_adapters**.\n\n### <a name=\"run-wf-c\"></a>Run workflow\n\nAfter that, the only thing left is to run the workflow:\n\n    cwltool workflow.cwl workflow_input_descriptions.yml\n\nAdd the `--outdir` flag for indicate the directory where the outputs will be stored:\n\n    cwltool --outdir /path/to/outputs workflow.cwl workflow_input_descriptions.yml\n\n## <a name=\"run-wf\"></a>Run workflow with docker\n\nInstructions for executing the **CWL workflow** through **docker**.\n\n### <a name=\"requirements-d\"></a>Requirements\n\nFor executing a **BioBB workflow** in CWL through **docker**, you should have [docker](https://docs.docker.com/engine/install/) installed in your computer.\n\n### <a name=\"amd\"></a>AMD architecture\n\n#### Install docker\n\n    docker pull biobb/cwl_dind:amd64\n\n#### Run container\n\nBe sure to execute the following instructions in the **same folder** where the files described in the [**Workflow files**](#files) section are.\n\n    docker run --privileged -d --name my_container -v /path/to/files:/workspace biobb/cwl_dind:amd64\n    docker exec -w /workspace my_container cwltool --tmpdir-prefix /workspace/tmpd- workflow.cwl workflow_input_descriptions.yml\n\nWhere **/path/to/files** is the folder where the files described in the [**Workflow files**](#files) section are.\n\n### <a name=\"arm\"></a>ARM architecture\n\n#### Install docker\n\n    docker pull biobb/cwl_dind:arm64\n\n#### Run container\n\nBe sure to execute the following instructions in the **same folder** where the files described in the [**Workflow files**](#files) section are.\n\n    docker run --privileged -d --name my_container -v /path/to/files:/workspace biobb/cwl_dind:arm64\n    docker exec -w /workspace my_container cwltool --tmpdir-prefix /workspace/tmpd- workflow.cwl workflow_input_descriptions.yml\n\nWhere **/path/to/files** is the folder where the files described in the [**Workflow files**](#files) section are.\n\n## <a name=\"time\"></a>Time of execution\n\nTake into account that depending on the number of steps, the tools executed and the settings provided, along with the power of your computer, the execution of the workflow can take from a **few minutes** to **several hours**. The workflow progress will be shown in your terminal.\n\n## <a name=\"get-output\"></a>Get output results\n\nOnce the workflow is finished, you will have all the files generated in every step in the same folder unless the `--outdir` flag has been added.\n",
     "discussion_links": [
         {
             "id": "787",
@@ -13,13 +13,13 @@
             "url": "http://mmb.irbbarcelona.org/biobb/workflows"
         }
     ],
-    "doi": "10.48546/workflowhub.workflow.776.2",
+    "doi": "10.48546/workflowhub.workflow.776.3",
     "edam_operation": [],
     "edam_topic": [],
     "id": "776",
-    "latest_version": "2",
+    "latest_version": "3",
     "license": "Apache-2.0",
-    "link": "https://workflowhub.eu/workflows/776?version=2",
+    "link": "https://workflowhub.eu/workflows/776?version=3",
     "mapped_tools": [],
     "name": "CWL Molecular Structure Checking",
     "number_of_steps": 18,
@@ -44,7 +44,7 @@
         "this class is a wrapper of the structure checking tool to generate summary checking results on a json file.",
         "this class is a wrapper of the structure checking tool to remove water molecules from pdb 3d structures."
     ],
-    "update_time": "2026-05-13",
-    "versions": "2",
+    "update_time": "2026-12-04",
+    "versions": "3",
     "workflow_class": "Common Workflow Language"
 }
