@@ -1,40 +1,233 @@
 {
-    "additionDate": "2026-12-12T11:52:39.820401Z",
-    "biotoolsCURIE": "biotools:alpine-bioperl",
-    "biotoolsID": "alpine-bioperl",
-    "description": "Lightweight BioPerl 1.7.8 containers on Alpine Linux for Docker and Apptainer/Singularity (base 25 MB, remotedb with GenBank/EMBL/UniProt access)",
-    "editPermission": {
-        "type": "private"
+  "accessibility": "Open access",
+  "additionDate": "2026-12-12T11:52:39.820401Z",
+  "biotoolsCURIE": "biotools:alpine-bioperl",
+  "biotoolsID": "alpine-bioperl",
+  "cost": "Free of charge",
+  "credit": [
+    {
+      "name": "Stefano Ghignone",
+      "note": "Institute for Sustainable Plant Protection (IPSP), National Research Council (CNR), Torino, Italy",
+      "orcidid": "https://orcid.org/0000-0002-2033-2286",
+      "typeEntity": "Person",
+      "typeRole": [
+        "Developer",
+        "Maintainer",
+        "Primary contact"
+      ]
     },
-    "homepage": "https://github.com/sghignone/alpine-bioperl",
-    "lastUpdate": "2026-12-12T12:00:02.278177Z",
-    "license": "MIT",
-    "maturity": "Mature",
-    "name": "alpine-bioperl",
-    "operatingSystem": [
-        "Linux"
-    ],
-    "owner": "sghignone",
-    "publication": [
+    {
+      "name": "Institute for Sustainable Plant Protection (IPSP), National Research Council (CNR)",
+      "typeEntity": "Institute",
+      "url": "https://www.ipsp.cnr.it"
+    }
+  ],
+  "description": "alpine-bioperl packages BioPerl 1.7.8 in minimal Alpine Linux containers (alpine:3.25). Build tools are removed in the same layer, so the base image is about 121 MB (25 MB download), versus 250-600 MB for Debian-based BioPerl images. Two variants are provided: 1.7.8-base (BioPerl core: SeqIO, SearchIO, AlignIO, TreeIO, features and annotation) and 1.7.8-remotedb (base plus the remote database clients removed from core BioPerl since 1.7.3: NCBI GenBank/GenPept/Entrez Gene/Taxonomy, EUtilities, EMBL/ENA, Swiss-Prot, RefSeq, BioFetch, over HTTPS). Images run with Docker or are pulled directly by Apptainer/Singularity on HPC clusters without root access.",
+  "documentation": [
+    {
+      "type": [
+        "General",
+        "Installation instructions"
+      ],
+      "url": "https://github.com/sghignone/alpine-bioperl#readme"
+    },
+    {
+      "type": [
+        "Citation instructions"
+      ],
+      "url": "https://github.com/sghignone/alpine-bioperl/blob/master/CITATION.cff"
+    },
+    {
+      "type": [
+        "Terms of use"
+      ],
+      "url": "https://github.com/sghignone/alpine-bioperl/blob/master/LICENSE"
+    }
+  ],
+  "download": [
+    {
+      "note": "docker pull sghignone/alpine-bioperl:1.7.8-base / apptainer pull docker://sghignone/alpine-bioperl:1.7.8-base",
+      "type": "Container file",
+      "url": "https://hub.docker.com/r/sghignone/alpine-bioperl",
+      "version": "1.7.8"
+    },
+    {
+      "note": "1.7.8-remotedb variant",
+      "type": "Container file",
+      "url": "https://hub.docker.com/r/sghignone/alpine-bioperl/tags",
+      "version": "1.7.8"
+    },
+    {
+      "note": "Dockerfile and Apptainer/Singularity recipes",
+      "type": "Source code",
+      "url": "https://github.com/sghignone/alpine-bioperl"
+    },
+    {
+      "note": "Zenodo archive of v1.7.8 (source code)",
+      "type": "Source code",
+      "url": "https://doi.org/10.5281/zenodo.25108967",
+      "version": "1.7.8"
+    }
+  ],
+  "editPermission": {
+    "type": "private"
+  },
+  "function": [
+    {
+      "input": [
         {
-            "doi": "10.5281/zenodo.25108966"
-        }
-    ],
-    "toolType": [
-        "Library",
-        "Suite"
-    ],
-    "topic": [
-        {
-            "term": "Bioinformatics",
-            "uri": "http://edamontology.org/topic_0091"
+          "data": {
+            "term": "Sequence",
+            "uri": "http://edamontology.org/data_2044"
+          },
+          "format": [
+            {
+              "term": "FASTA",
+              "uri": "http://edamontology.org/format_1929"
+            },
+            {
+              "term": "GenBank format",
+              "uri": "http://edamontology.org/format_1936"
+            }
+          ]
         },
         {
-            "term": "Computer science",
-            "uri": "http://edamontology.org/topic_3316"
+          "data": {
+            "term": "Sequence alignment",
+            "uri": "http://edamontology.org/data_0863"
+          }
+        },
+        {
+          "data": {
+            "term": "Phylogenetic tree",
+            "uri": "http://edamontology.org/data_0872"
+          }
         }
-    ],
-    "version": [
-        "v1.7.8"
-    ]
+      ],
+      "note": "Data retrieval from remote databases (NCBI, EMBL/ENA, Swiss-Prot, RefSeq) is available in the 1.7.8-remotedb variant.",
+      "operation": [
+        {
+          "term": "Data retrieval",
+          "uri": "http://edamontology.org/operation_2422"
+        },
+        {
+          "term": "Data parsing",
+          "uri": "http://edamontology.org/operation_1812"
+        },
+        {
+          "term": "Format conversion",
+          "uri": "http://edamontology.org/operation_0335"
+        },
+        {
+          "term": "Data handling",
+          "uri": "http://edamontology.org/operation_2409"
+        }
+      ],
+      "output": [
+        {
+          "data": {
+            "term": "Sequence",
+            "uri": "http://edamontology.org/data_2044"
+          },
+          "format": [
+            {
+              "term": "FASTA",
+              "uri": "http://edamontology.org/format_1929"
+            },
+            {
+              "term": "GenBank format",
+              "uri": "http://edamontology.org/format_1936"
+            }
+          ]
+        },
+        {
+          "data": {
+            "term": "Sequence alignment",
+            "uri": "http://edamontology.org/data_0863"
+          }
+        },
+        {
+          "data": {
+            "term": "Phylogenetic tree",
+            "uri": "http://edamontology.org/data_0872"
+          }
+        }
+      ]
+    }
+  ],
+  "homepage": "https://github.com/sghignone/alpine-bioperl",
+  "language": [
+    "Perl"
+  ],
+  "lastUpdate": "2026-12-12T13:38:01.312727Z",
+  "license": "MIT",
+  "link": [
+    {
+      "type": [
+        "Repository"
+      ],
+      "url": "https://github.com/sghignone/alpine-bioperl"
+    },
+    {
+      "type": [
+        "Issue tracker"
+      ],
+      "url": "https://github.com/sghignone/alpine-bioperl/issues"
+    },
+    {
+      "note": "Docker Hub registry",
+      "type": [
+        "Software catalogue"
+      ],
+      "url": "https://hub.docker.com/r/sghignone/alpine-bioperl"
+    }
+  ],
+  "maturity": "Mature",
+  "name": "alpine-bioperl",
+  "operatingSystem": [
+    "Windows",
+    "Mac",
+    "Linux"
+  ],
+  "owner": "sghignone",
+  "publication": [
+    {
+      "doi": "10.5281/zenodo.25108966",
+      "note": "Zenodo concept DOI (always resolves to the latest version)",
+      "type": [
+        "Other"
+      ]
+    }
+  ],
+  "relation": [
+    {
+      "biotoolsID": "bioperl",
+      "type": "uses"
+    }
+  ],
+  "toolType": [
+    "Library",
+    "Suite"
+  ],
+  "topic": [
+    {
+      "term": "Bioinformatics",
+      "uri": "http://edamontology.org/topic_0091"
+    },
+    {
+      "term": "Sequence analysis",
+      "uri": "http://edamontology.org/topic_0080"
+    },
+    {
+      "term": "Software engineering",
+      "uri": "http://edamontology.org/topic_3372"
+    },
+    {
+      "term": "Data management",
+      "uri": "http://edamontology.org/topic_3071"
+    }
+  ],
+  "version": [
+    "1.7.8"
+  ]
 }
