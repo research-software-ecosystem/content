@@ -1,38 +1,61 @@
 about:
-  home: http://hgdownload.cse.ucsc.edu/admin/exe/
-  license: varies; see http://genome.ucsc.edu/license
-  summary: Remove chain-breaking alignments from chains that break nested chains.
+  dev_url: https://github.com/ucscGenomeBrowser/kent
+  doc_url: https://github.com/ucscGenomeBrowser/kent/blob/v502_base/README
+  home: https://hgdownload.soe.ucsc.edu/admin/exe
+  license: Varies; see https://genome.ucsc.edu/license
+  summary: Score chains.
 build:
-  number: 1
+  number: 0
   run_exports:
   - null
-  skip: true
+extra:
+  additional-platforms:
+  - linux-aarch64
+  - osx-arm64
+  identifiers:
+  - biotools:UCSC_Genome_Browser_Utilities
+  - doi:10.1093/bib/bbs038
 package:
   name: ucsc-chainscore
-  version: '455'
+  version: '502'
 requirements:
   build:
   - make
   - null
-  - binutils >=2.32
+  - null
   - null
   host:
   - libpng
   - libuuid
   - mysql-connector-c
+  - mariadb-connector-c
   - openssl
+  - clangdev
+  - libiconv
+  - bzip2
+  - liblzma-devel
   - zlib
+  - libcurl
   run:
+  - gzip
   - libpng
   - libuuid
   - mysql-connector-c
-  - openssl
-  - zlib
+  - mariadb-connector-c
 source:
+- folder: kent
   patches:
-  - include.patch
-  sha256: e458cadad7c4a5c1b8385edafffa1b29380ac725a0c20535bf5a3bab99fe80db
-  url: http://hgdownload.cse.ucsc.edu/admin/exe/userApps.archive/userApps.v455.src.tgz
+  - 0001-include.patch
+  - 0003-common.mk.patch
+  - 0004-straw.patch
+  sha256: 11d48e83b6f40c60e9910fb8bafb8c808ae0c05ef0d5fb0cae08ce0ee581cf1a
+  url: https://github.com/ucscGenomeBrowser/kent/archive/refs/tags/v502_base.tar.gz
+- folder: kent/src/submodules/htslib
+  sha256: 6d19da1aa98424b2b552b324dd2f2dc41b26325f3ab7e577972d48145e81567a
+  url: https://github.com/ucscGenomeBrowser/htslib/archive/d66d7fb2e57284afd7bd1ca7f24b26ec7637bab8.tar.gz
+- folder: kent/src/submodules/htslib/htscodecs
+  sha256: 2f9d5c5eb87fb3fab17e188b1174e784a95d2eda9f70f35407e13283268c3e99
+  url: https://github.com/samtools/htscodecs/archive/7dd27f4b2bfe0ffdce413337972b3ad68550c3bf.tar.gz
 test:
   commands:
-  - which chainScore
+  - test -x ${PREFIX}/bin/chainScore

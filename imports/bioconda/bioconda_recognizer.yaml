@@ -26,9 +26,9 @@ build:
   number: 0
   run_exports:
   - null
-  script: 'mkdir -p $PREFIX/bin &&  mkdir -p $PREFIX/share &&  cp recognizer.py resources/*.tsv
-    $PREFIX/share && chmod +x $PREFIX/share/recognizer.py && ln -s $PREFIX/share/recognizer.py
-    $PREFIX/bin/recognizer
+  script: 'mkdir -p $PREFIX/bin &&  mkdir -p $PREFIX/share/reCOGnizer &&  cp -r recognizer.py
+    resources/*.tsv recognizer_lib/ $PREFIX/share/reCOGnizer && chmod +x $PREFIX/share/reCOGnizer/recognizer.py
+    && ln -s $PREFIX/share/reCOGnizer/recognizer.py $PREFIX/bin/recognizer
 
     '
 extra:
@@ -36,7 +36,7 @@ extra:
   - iquasere
 package:
   name: recognizer
-  version: 1.12.2
+  version: 1.13.0
 requirements:
   run:
   - python
@@ -51,8 +51,8 @@ requirements:
   - xlsxwriter
   - requests
 source:
-  sha256: 1c9183d7a94830e8c48a156d5e48faa394fb80f858093459af2c0bbe1f2d36f8
-  url: https://github.com/iquasere/reCOGnizer/archive/1.12.2.tar.gz
+  sha256: 10656ef82d516d77381dfb16332acea49c46b98abd33b90b5b65aba409d6a226
+  url: https://github.com/iquasere/reCOGnizer/archive/1.13.0.tar.gz
 test:
   commands:
   - recognizer -v
