@@ -7,7 +7,7 @@ about:
   license_file: LICENSE
   summary: Transcription Factor Co-Occurrence using Market Basket analysis
 build:
-  number: 2
+  number: 3
   run_exports:
   - null
   script: -m pip install . -vv --no-deps --no-build-isolation
@@ -27,7 +27,7 @@ requirements:
   - setuptools
   - wheel
   - cython
-  - numpy
+  - numpy <2
   - pip
   run:
   - python
@@ -52,5 +52,9 @@ source:
   sha256: 5b718061660e0f9f94d86459eb742ca81de5851b0defd8b08c8a7a7e3370c253
   url: https://pypi.io/packages/source/T/TF-COMB/TF-COMB-1.1.tar.gz
 test:
+  commands:
+  - python -c "import numpy as np; from tfcomb.counting import rolling_mean; np.testing.assert_allclose(rolling_mean(np.array([1.,
+    2., 3.]), 3), [1.5, 2., 2.5])"
   imports:
   - tfcomb
+  - tfcomb.counting

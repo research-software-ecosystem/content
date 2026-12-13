@@ -1,0 +1,65 @@
+about:
+  description: 'HiRepEat detects LTR retrotransposons with FastLTR after iterative
+    FasTAN
+
+    tandem-repeat compression, clusters them by k-mer seeding and WFA
+
+    alignment, builds consensus sequences, classifies them with TEsorter,
+
+    and iteratively collapses detected elements to uncover nested insertions.
+
+    '
+  dev_url: https://github.com/AnantMaheshwari/HiRepEat
+  doc_url: https://github.com/AnantMaheshwari/HiRepEat/blob/v0.3.0/README.md
+  home: https://github.com/AnantMaheshwari/HiRepEat
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: 'Hierarchical Repeat Eater: de novo discovery, clustering and classification
+    of LTR retrotransposons.'
+build:
+  number: 0
+  run_exports:
+  - null
+  skip: true
+extra:
+  additional-platforms:
+  - linux-aarch64
+  recipe-maintainers:
+  - AnantMaheshwari
+package:
+  name: hirepeat
+  version: 0.3.0
+requirements:
+  build:
+  - null
+  - null
+  - make
+  host:
+  - zlib
+  run:
+  - python >=3.11
+  - biopython
+  - matplotlib-base
+  - networkx
+  - numpy
+  - scipy
+  - tesorter >=1.5.1,<2
+  - hmmer
+source:
+  sha256: 2d7e322b337376276d772a623adb9a4ef2ba2f842477f0daf45be0b4cee8335f
+  url: https://github.com/AnantMaheshwari/HiRepEat/archive/refs/tags/v0.3.0.tar.gz
+test:
+  commands:
+  - HiRepEat --help
+  - test -x ${PREFIX}/share/hirepeat/external/FASTAN/FasTAN
+  - test -x ${PREFIX}/share/hirepeat/external/FASTAN/FastLTR
+  - test -x ${PREFIX}/share/hirepeat/external/alntools/taco
+  - test -x ${PREFIX}/share/hirepeat/seq/extract_ltrs
+  - test -x ${PREFIX}/share/hirepeat/seq/aln_info
+  - FasTAN_out=$(${PREFIX}/share/hirepeat/external/FASTAN/FasTAN 2>&1 || true); echo
+    "$FasTAN_out" | grep -q "Usage"
+  - taco_out=$(${PREFIX}/share/hirepeat/external/alntools/taco 2>&1 || true); echo
+    "$taco_out" | grep -q "taco"
+  - PYTHONPATH=${PREFIX}/share/hirepeat python -c "from algorithms.c_libs import KmerLib,
+    WFALib, _ALGO_DIR; KmerLib(_ALGO_DIR / 'kmer_seed.so'); WFALib(_ALGO_DIR / 'wfa_align.so')"

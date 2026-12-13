@@ -1,0 +1,53 @@
+about:
+  dev_url: https://github.com/zrudnick/ribbon
+  home: https://github.com/zrudnick/ribbon
+  license: MIT
+  license_family: MIT
+  license_file:
+  - LICENSE
+  - licenses/
+  - subprojects/quill-10.0.1/LICENSE
+  - subprojects/unordered_dense-4.8.1/LICENSE
+  summary: Transcript assembly from full-length scRNA-seq.
+build:
+  number: 0
+  run_exports:
+  - null
+extra:
+  recipe-maintainers:
+  - zrudnick
+package:
+  name: ribbon
+  version: 0.1.1
+requirements:
+  build:
+  - null
+  - null
+  - null
+  - meson
+  - ninja
+  - pkg-config
+  host:
+  - htslib
+  - zlib
+  - bzip2
+  - xz
+  - libdeflate
+  run:
+  - zlib
+  - bzip2
+  - xz
+  - libdeflate
+source:
+- sha256: 957c8a6a5f9ce159ea9cd3613b74cd3c0b2da6b4d1d354c3fd5387077398e45c
+  url: https://github.com/zrudnick/ribbon/archive/refs/tags/v0.1.1.tar.gz
+- folder: subprojects/quill-10.0.1
+  sha256: ec7c0291d8b6533fc6e01d8e6694c5fcc3c803109b7397197c2c7ebd0107129f
+  url: https://github.com/odygrd/quill/archive/refs/tags/v10.0.1.tar.gz
+- folder: subprojects/unordered_dense-4.8.1
+  sha256: 9f7202ec6d8353932ef865d33f5872e4b7a1356e9032da7cd09c3a0c5bb2b7de
+  url: https://github.com/martinus/unordered_dense/archive/refs/tags/v4.8.1.tar.gz
+test:
+  commands:
+  - ribbon --help
+  - ribbon --version

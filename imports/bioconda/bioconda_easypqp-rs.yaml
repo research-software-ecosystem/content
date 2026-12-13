@@ -1,0 +1,59 @@
+about:
+  description: 'easypqp-rs is a Rust library for in-silico peptide library generation,
+    with
+
+    Python bindings (the `easypqp_rs` module) for integration with the Python
+
+    EasyPQP library. It also ships the `easypqp-insilico` command line tool.
+
+
+    The Python bindings are the optional dependency enabled by
+
+    `pip install easypqp[rust]`, providing fast in-silico library generation.
+
+    '
+  dev_url: https://github.com/singjc/easypqp-rs
+  doc_url: https://github.com/singjc/easypqp-rs
+  home: https://github.com/singjc/easypqp-rs
+  license: BSD-3-Clause
+  license_family: BSD
+  license_file:
+  - LICENSE
+  - THIRDPARTY.yml
+  summary: Rust in-silico peptide library generation for EasyPQP/OpenSWATH, with Python
+    bindings
+build:
+  number: 0
+  run_exports:
+  - null
+  skip: true
+extra:
+  additional-platforms:
+  - linux-aarch64
+  - osx-arm64
+  recipe-maintainers:
+  - bernt-matthias
+package:
+  name: easypqp-rs
+  version: 0.1.13
+requirements:
+  build:
+  - null
+  - null
+  - null
+  - cargo-bundle-licenses
+  host:
+  - python
+  - pip
+  - maturin >=1.0,<2.0
+  run:
+  - python
+source:
+  sha256: 861704511e405bcb0f45cf4a0653657cc01fb7e7a188c4e11666864b21e03f59
+  url: https://pypi.org/packages/source/e/easypqp-rs/easypqp_rs-0.1.13.tar.gz
+test:
+  commands:
+  - easypqp-insilico --version | grep -F '0.1.13'
+  - python -c "import easypqp_rs; assert callable(easypqp_rs.generate_insilico_library)"
+  imports:
+  - easypqp_rs

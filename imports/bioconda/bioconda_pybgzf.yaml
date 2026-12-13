@@ -10,10 +10,10 @@ about:
   - THIRDPARTY.yml
   summary: Streaming BGZF compression with on-the-fly tabix and CSI indexing.
 build:
-  number: 0
+  number: 2
+  python_version_independent: true
   run_exports:
   - null
-  skip: true
 extra:
   additional-platforms:
   - linux-aarch64
@@ -31,10 +31,11 @@ requirements:
   - cargo-bundle-licenses
   host:
   - python
+  - python-abi3
   - maturin >=1.15,<2
   - pip
   run:
-  - python
+  - python >=
   - typing-extensions >=4.12
 source:
   sha256: 3d7514c744934289397656d003d22d77b9ae144464d111907f1c18d91bcf3341
@@ -42,7 +43,10 @@ source:
 test:
   commands:
   - pip check
+  - python -c "import pybgzf._pybgzf as m; assert m.__file__.endswith('.abi3.so'),
+    m.__file__"
   imports:
   - pybgzf
   requires:
+  - python
   - pip

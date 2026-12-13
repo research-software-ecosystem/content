@@ -1,0 +1,46 @@
+about:
+  home: https://github.com/707728642li/KaKsTurbo
+  license: GPL-3.0-only
+  license_file:
+  - LICENSE
+  - THIRD_PARTY_NOTICES.md
+  - licenses/OpenBLAS-bundle/LICENSE.txt
+  - licenses/recovered-v1/gcc-runtime/RUNTIME.LIBRARY.EXCEPTION
+  summary: Fourteen-model codon averaging with resumable CPU/GPU execution and numerical
+    diagnostics
+build:
+  number: 0
+  run_exports:
+  - null
+  skip: true
+extra:
+  recipe-maintainers:
+  - 707728642li
+package:
+  name: kaksturbo
+  version: 1.1.0
+requirements:
+  build:
+  - null
+  - ''
+  - patchelf
+  host:
+  - python
+  - pip
+  - libopenblas-ilp64 0.3.31 pthreads_h3e26593_0
+  - libgfortran5 16.2.0 h6b99dfc_7
+  - libgcc-ng 16.2.0 h69a702a_7
+  run:
+  - python
+  - libopenblas-ilp64 0.3.31 pthreads_h3e26593_0
+  - libgfortran5 16.2.0 h6b99dfc_7
+  - libgcc-ng 16.2.0 h69a702a_7
+source:
+  sha256: 91031c4bdcdf1d3f58659012ebdb63becc7c92c7f1fab4971505ac91f6046f68
+  url: https://github.com/707728642li/KaKsTurbo/archive/refs/tags/v1.1.0.tar.gz
+test:
+  imports:
+  - kaksturbo
+  - kaksforge
+  source_files:
+  - examples/three_pair_smoke.axt

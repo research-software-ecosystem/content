@@ -25,7 +25,7 @@ extra:
   - hhuili
 package:
   name: teloxplorer
-  version: 0.5.0
+  version: 0.5.1
 requirements:
   build:
   - null
@@ -34,7 +34,7 @@ requirements:
   - make
   host:
   - cmake >=3.15
-  - python >=3.10,<3.14
+  - python
   - pip
   - scikit-build-core >=0.5.1
   - pybind11 >=2.10.0
@@ -43,8 +43,7 @@ requirements:
   - llvm-openmp
   - libgomp
   run:
-  - python >=3.10,<3.14
-  - click >=8.0
+  - python
   - numpy
   - pandas
   - pysam >=0.19.1
@@ -55,19 +54,20 @@ requirements:
   - telox-pyabpoa ==1.5.6.post1
   - natsort >=8.0.0
   - polyleven
-  - typer >=0.16.0
+  - typer >=0.29.0
   - minimap2
   - samtools
   - seqtk
   - llvm-openmp
   - libgomp
 source:
-  sha256: c5f16dfadc0c8bd86ba541dec47d555f6205053be391f33a7e030540bccc39f6
-  url: https://github.com/hhuili/TeloXplorer/archive/refs/tags/v0.5.0.tar.gz
+  sha256: 1ebb914143a738c2ed0ccc8860c8f0dfc895f8dbd09f4ee30564898de86fb33c
+  url: https://github.com/hhuili/TeloXplorer/archive/refs/tags/v0.5.1.tar.gz
 test:
   commands:
   - telox --version
   - telox --help
+  - telox asm --help
   - telogrep --help
   - command -v minimap2
   - python -c "import telox.telox_tvr as t; assert t.pyabpoa.__name__ == 'telox_pyabpoa'"

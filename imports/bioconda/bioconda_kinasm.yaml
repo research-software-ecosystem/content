@@ -1,0 +1,68 @@
+about:
+  doc_url: https://kinasm.readthedocs.io
+  home: https://github.com/hchenglab-bioinfo/kinasm
+  license: MIT AND BSD-3-Clause AND CC0-1.0
+  license_file:
+  - LICENSE
+  - external/minimap2/LICENSE.txt
+  - external/WFA2-lib/LICENSE
+  - external/htslib/LICENSE
+  - external/htslib/htscodecs/LICENSE.md
+  summary: Merge the hifiasm graphs of related genomes, such as a family trio or several
+    samples of one individual, and fill the gaps in their contigs
+build:
+  number: 0
+  run_exports:
+  - null
+  script: 'set -euo pipefail
+
+    export KINASM_JOBS=1
+
+    cmake -S . -B build -G "Unix Makefiles" ${CMAKE_ARGS} -DCMAKE_BUILD_TYPE=Release
+    -DKINASM_ENABLE_NATIVE=OFF -DKINASM_ENABLE_CURL=OFF
+
+    cmake --build build --target kinasm --parallel "${CPU_COUNT}"
+
+    install -Dm755 build/kinasm "${PREFIX}/bin/kinasm"
+
+    install -Dm644 completion/kinasm.bash "${PREFIX}/share/bash-completion/completions/kinasm"
+
+    install -Dm644 completion/conda_activate.sh "${PREFIX}/etc/conda/activate.d/kinasm.sh"
+
+    '
+  skip: true
+extra:
+  recipe-maintainers:
+  - duzezhen
+package:
+  name: kinasm
+  version: 0.3.1
+requirements:
+  build:
+  - null
+  - null
+  - null
+  - cmake >=3.20
+  - make
+  - pkg-config
+  host:
+  - zlib
+  - bzip2
+  - xz
+source:
+  sha256: ce26c84b4f98e2abb03b0d9ae5e006f362e3f3d00a1980ab94f256f09cc1a8c6
+  url: https://github.com/hchenglab-bioinfo/kinasm/releases/download/v0.3.1/kinasm-v0.3.1-src.tar.gz
+test:
+  commands:
+  - export LC_ALL=C
+  - kinasm -v | grep -Fx '0.3.1'
+  - printf 'H\tVN:Z:1.0\nS\tn1\tACGT\n' > tiny.gfa
+  - printf '>n1\nACGT\n' > expected.fa
+  - kinasm gfa2fa -g tiny.gfa -t 1 -o plain.fa
+  - cmp expected.fa plain.fa
+  - kinasm split -g tiny.gfa -n smoke -p parts -t 1
+  - kinasm gfa2fa -g parts.comp0.gfa.gz -t 1 | cmp expected.fa -
+  - kinasm gfa2fa -g parts.comp0.gfa.gz -t 1 -o round.fa.gz
+  - gzip -dc round.fa.gz | cmp expected.fa -
+  - bash -ec 'exe=$(command -v kinasm); export CONDA_PREFIX="${exe%/bin/kinasm}";
+    . "$CONDA_PREFIX/etc/conda/activate.d/kinasm.sh"; complete -p kinasm'

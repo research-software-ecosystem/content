@@ -1,0 +1,38 @@
+about:
+  home: https://github.com/fedarko/wotplot
+  license: BSD-3-Clause
+  license_family: BSD
+  license_file: LICENSE
+  summary: Small Python library for creating and visualizing dot plot matrices
+build:
+  noarch: python
+  number: 0
+  run_exports:
+  - ''
+  script: ' -m pip install . -vv --no-deps --no-build-isolation'
+extra:
+  recipe-maintainers:
+  - fedarko
+package:
+  name: wotplot
+  version: 0.5.1
+requirements:
+  host:
+  - python >=3.6
+  - pip
+  - setuptools
+  - numpy
+  run:
+  - python >=3.6
+  - scipy >=0.9
+  - matplotlib-base
+  - pydivsufsort
+source:
+  sha256: 97b3242c533b6088dbfde57135925d2074a17134b0929edec5328f3e7200667d
+  url: https://pypi.io/packages/source/w/wotplot/wotplot-0.5.1.tar.gz
+test:
+  commands:
+  - python -c "import wotplot as wp; import numpy as np; assert np.array_equal(wp.DotPlotMatrix('ACGT',
+    'AT', 1).mat.toarray(), np.array([[-1, 0, 0, 1], [1,0,0,-1]]))"
+  imports:
+  - wotplot

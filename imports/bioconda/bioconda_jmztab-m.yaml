@@ -10,42 +10,49 @@ about:
     \ such as R. Act as an output\nformat of (web-) services that report MS-based\
     \ results and thus can \nproduce standardized result pages. Be able to link to\
     \ the external \nexperimental evidence e.g. by referencing back to mzML files.\n"
-  home: https://github.com/lifs-tools/jmztab-m
+  home: https://github.com/lifs-tools/jmzTab-m
   license: Apache License 2.0
   license_family: APACHE
   summary: This project is the reference reader, writer and validator implementation
     for mzTab for metabolomics 2.0+.
 build:
   noarch: generic
-  number: 1
+  number: 0
+  run_exports:
+  - null
 extra:
   identifiers:
   - biotools:jmztab-m
   - doi:10.5281/zenodo.3662402
-  notes: 'jmzTab-M is Java program that comes with a custom wrapper shell script.
+  notes: 'jmzTab-M is a Java program; the "jmztab-m" command on $PATH wraps the shaded
 
-    This shell wrapper is called "opsin" and is on $PATH by default. By default
+    cli jar. JVM memory defaults to "-Xms512m -Xmx1g"; override that via the
 
-    "-Xms512m -Xmx1g" is set in the wrapper. If you want to overwrite it you can
+    JAVA_OPTS environment variable, e.g. JAVA_OPTS="-Xmx4g" jmztab-m --help.
 
-    specify these values directly after your binaries. If you have _JAVA_OPTIONS
+    If _JAVA_OPTIONS is set globally it takes precedence. All CLI options are
 
-    set globally this will take precedence.
-
-    For example run it with "jmztab-m -Xms512m -Xmx1g"
+    listed by "jmztab-m --help".
 
     '
+  recipe-maintainers:
+  - hechth
+  - nilshoffmann
 package:
   name: jmztab-m
-  version: 1.0.6
+  version: 1.0.8
 requirements:
+  build:
+  - bash
+  - git
+  - maven
+  - openjdk >=24
   run:
-  - openjdk >=11
-  - python
+  - openjdk >=24
 source:
-  sha256: a46b1205ed082a9f8f566c196baf566fb432a7fc99b64fceb0e5ffd714c90e9b
-  url: https://search.maven.org/remotecontent?filepath=de/isas/mztab/jmztabm-cli/1.0.6/jmztabm-cli-1.0.6.jar
+  sha256: c79220bcc064ddab49f5b4964b5a155bb7d72474da0097866045bf550f13535d
+  url: https://github.com/lifs-tools/jmzTab-m/archive/refs/tags/release-1.0.8.tar.gz
 test:
   commands:
-  - jmztab-m
-  - jmztab-m -Xms512m -Xmx1g
+  - jmztab-m --help
+  - JAVA_OPTS="-Xms512m -Xmx1g" jmztab-m --help

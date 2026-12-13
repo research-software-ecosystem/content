@@ -1,0 +1,90 @@
+about:
+  description: 'SUMMIT estimates SNP heritability and genetic correlation from GWAS
+    summary
+
+    statistics with genome-wide LD scores computed from reference genotypes. It also
+
+    fits partitioned and batch analyses, cohorts with related individuals, admixed
+
+    cohorts (SUMMIT-MIX), gene-environment interaction models (SUMMIT-GxE), PCGC for
+
+    binary traits, quantitative epistasis and GxE polygenic scores.
+
+    '
+  dev_url: https://github.com/sriramlab/SUMMIT
+  doc_url: https://github.com/sriramlab/SUMMIT/wiki
+  home: https://github.com/sriramlab/SUMMIT
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: Heritability, genetic correlation and gene-environment interaction from
+    GWAS summary statistics and LD scores.
+build:
+  number: 0
+  run_exports:
+  - null
+  script_env:
+  - SUMMIT_SOURCE_COMMIT=cdd08116b18176f9109883577ce3030477d1bcb9
+  - SUMMIT_SOURCE_TREE_SHA256=5583d78c5f45559730fdedd5bbdf94ad1cbbf3d859aded4d8e9a5098d670ad0b
+  skip: true
+extra:
+  additional-platforms:
+  - osx-arm64
+  identifiers:
+  - doi:10.1101/gr.279207.124
+  recipe-maintainers:
+  - bronsonj98
+package:
+  name: summit
+  version: 1.0.1
+requirements:
+  build:
+  - null
+  - null
+  - cmake >=3.21
+  - ninja
+  - llvm-openmp
+  host:
+  - python
+  - pip
+  - scikit-build-core >=0.5
+  - nanobind >=2.2
+  - openblas >=0.3.31
+  - libopenblas >=0.3.31
+  - libblas * *openblas
+  - libcblas * *openblas
+  - llvm-openmp
+  run:
+  - python
+  - numpy >=1.25
+  - pandas >=2.0,<4
+  - scipy >=1.11
+  - tqdm >=4.64
+  - bed-reader >=1.0
+  - psutil
+  - threadpoolctl >=3.2
+  - pgenlib >=0.94,<1
+  - libopenblas >=0.3.31
+  - libblas * *openblas
+  - libcblas * *openblas
+source:
+  sha256: 3572522d1fa07498a34619b317ea4f5786896bddc861ac4145a40384f2f325ad
+  url: https://github.com/sriramlab/SUMMIT/archive/refs/tags/v1.0.1.tar.gz
+test:
+  commands:
+  - pip check
+  - summit --version | grep -qx "summit 1.0.1"
+  - summit --help > /dev/null
+  - summit pgs --help > /dev/null
+  - summit reference --help > /dev/null
+  - summit admixed-ld --help > /dev/null
+  - python -c "from summit import gxeldcore as g; b = g.build_info(); assert (b.get('source_commit'),
+    b.get('source_tree_sha256')) == ('cdd08116b18176f9109883577ce3030477d1bcb9', '5583d78c5f45559730fdedd5bbdf94ad1cbbf3d859aded4d8e9a5098d670ad0b'),
+    b"
+  imports:
+  - summit
+  - summit.gwldcore
+  - summit.winldcore
+  - summit.gxeldcore
+  requires:
+  - pip

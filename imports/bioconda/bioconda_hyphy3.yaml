@@ -1,0 +1,77 @@
+about:
+  description: 'HyPhy 3 is a ground-up C++ rewrite of HyPhy providing site- and
+
+    branch-level selection analyses (FEL, MEME, BUSTED, aBSREL, RELAX, FUBAR,
+
+    PRIME, SLAC, dFEL, Contrast-FEL), recombination screening (GARD),
+
+    mutational fitness forecasting (FORECAST), co-selection networks
+
+    (OHMiC), joint alignment, and a unified `hyphy3`
+
+    dispatcher. This package contains the command-line binaries (installed
+
+    as `hyphy3-*` symlinks to the `hyphy3` driver); the `hyphy3` Python API
+
+    (nanobind bindings, including the differentiable-likelihood/autograd
+
+    interface) is provided by the separate `python-hyphy3` package.
+
+    '
+  dev_url: https://github.com/veg/hyphy-3
+  doc_url: https://hyphy.org
+  home: https://hyphy.org
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: Next-generation high-performance comparative sequence analysis and phylogenetics.
+build:
+  number: 0
+  run_exports:
+  - null
+extra:
+  additional-platforms:
+  - linux-aarch64
+  - osx-arm64
+  recipe-maintainers:
+  - d-callan
+package:
+  name: hyphy3
+  version: 0.2.0
+requirements:
+  build:
+  - ninja
+  - cmake
+  - null
+  - null
+  host:
+  - eigen
+  - llvm-openmp
+  - libgomp
+  run:
+  - libgomp
+source:
+- sha256: 618b06856f136ade94fc35867ff3a770cfc65ba0d84bf989ff11a8626872e674
+  url: https://github.com/veg/hyphy-3/archive/refs/tags/v0.2.0.tar.gz
+test:
+  commands:
+  - hyphy3 --help
+  - hyphy3-fel --help
+  - hyphy3-meme --help
+  - hyphy3-busted --help
+  - hyphy3-absrel --help
+  - hyphy3-relax --help
+  - hyphy3-fubar --help
+  - hyphy3-prime --help
+  - hyphy3-forecast --help
+  - hyphy3-gard --help
+  - hyphy3-slac --help
+  - hyphy3-dfel --help
+  - hyphy3-contrast-fel --help
+  - hyphy3-mss --help
+  - hyphy3-ohmic --help
+  - hyphy3-tree --help
+  - hyphy3-joint-align --help
+  - hyphy3-characterize --help
+  - hyphy3-walrus --help
+  - hyphy3-expcm --help
