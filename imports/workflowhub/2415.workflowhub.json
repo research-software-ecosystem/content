@@ -1,0 +1,37 @@
+{
+    "content_blobs": [],
+    "create_time": "2026-11-30",
+    "creators": [
+        "Helge Hecht",
+        "RECETOX, ELIXIR Metabolomics Community"
+    ],
+    "description": "# ELIXIR RCI-M Suspect Screening \u2013 Application Workflow\r\n\r\n## Overview\r\nThis Galaxy workflow performs **suspect screening of mass spectrometry (MS) data** using an input ion list. It processes mzML files, extracts chromatographic features, aligns them across samples, and matches detected ions against a provided suspect screening table.\r\n\r\nThe workflow is built using **recetox-aplcms tools** and a final **MS Target Screening** step.\r\n\r\n---\r\n\r\n## Inputs\r\n\r\n### 1. mzML Files (Required)\r\n- Format: `mzML` (list/collection)\r\n- Source:\r\n  - MetaboLights datasets (MTBLS)\r\n  - Converted vendor files via:\r\n    - `msconvert`\r\n    - `ThermoRawFileConverter`\r\n- Notes:\r\n  - Ensure files are compliant with modern mzML standards\r\n  - Validate using **OpenMS FileInfo** tool\r\n\r\n### 2. Suspect Screening Table (Required)\r\n- Format: Tabular\r\n- Required columns:\r\n  - `name`\r\n  - `mz`\r\n- Recommended:\r\n  - `rt` (retention time)\r\n\r\n---\r\n\r\n## Workflow Steps\r\n\r\n### 1. Noise Removal (recetox-aplcms)\r\n- Tool: `recetox_aplcms_remove_noise`\r\n- Purpose:\r\n  - Extract EICs (Extracted Ion Chromatograms)\r\n  - Remove noisy or inconsistent signals\r\n\r\n### 2. Feature Detection\r\n- Tool: `recetox_aplcms_generate_feature_table`\r\n- Purpose:\r\n  - Detect chromatographic peaks\r\n  - Generate feature tables per sample\r\n\r\n### 3. Clustering\r\n- Tool: `recetox_aplcms_compute_clusters`\r\n- Purpose:\r\n  - Group ions across samples using:\r\n    - m/z similarity\r\n    - retention time similarity\r\n\r\n### 4. Feature Alignment\r\n- Tool: `recetox_aplcms_align_features`\r\n- Purpose:\r\n  - Refine clustering using kernel density estimation\r\n  - Generate aligned feature tables\r\n\r\n### 5. Suspect Screening\r\n- Tool: `target_screen`\r\n- Purpose:\r\n  - Match observed features against suspect list\r\n  - Uses tolerance settings for:\r\n    - m/z (ppm)\r\n    - retention time (rt)\r\n\r\n---\r\n\r\n## Outputs\r\n\r\n- **Hits Table (`tabular`)**\r\n  - Matched suspect compounds\r\n\r\n- **Intermediate Outputs (parquet)**\r\n  - Feature tables\r\n  - Clustered features\r\n  - Alignment metadata\r\n  - Intensity and RT matrices\r\n\r\n---\r\n\r\n## Parameters of Interest\r\n\r\n| Step | Parameter | Default | Description |\r\n|------|----------|--------|-------------|\r\n| Noise removal | mz_tol | 5 ppm | Mass tolerance |\r\n| Clustering | mz_tol_relative_ppm | 5 ppm | Clustering tolerance |\r\n| Clustering | rt_tol | 10 sec | RT grouping threshold |\r\n| Screening | ppm | 10 ppm | Matching tolerance |\r\n| Screening | rt | 100 sec | RT tolerance |\r\n\r\n---\r\n\r\n## Best Practices & Notes\r\n\r\n- Validate mzML files before running the workflow\r\n- Ensure suspect list formatting is correct\r\n- Include retention time (`rt`) when possible for improved specificity\r\n- Be cautious with older datasets from MetaboLights\r\n- Hide intermediate datasets if storage is limited\r\n\r\n---\r\n\r\n## Dependencies\r\n\r\n- Galaxy platform\r\n- Tools from recetox:\r\n  - `recetox_aplcms_remove_noise`\r\n  - `recetox_aplcms_generate_feature_table`\r\n  - `recetox_aplcms_compute_clusters`\r\n  - `recetox_aplcms_align_features`\r\n- `target_screen` tool\r\n\r\n---\r\n\r\n## License\r\n\r\nMIT License\r\n\r\n---\r\n\r\n## Author\r\n\r\nHelge Hecht  \r\nORCID: 0000-0001-6744-996X\r\n\r\n---\r\n\r\n## Troubleshooting\r\n\r\n- **Issue: No hits found**\r\n  - Check ppm/rt tolerances\r\n  - Verify suspect list accuracy\r\n- **Issue: Workflow fails at input**\r\n  - Validate mzML formatting\r\n- **Issue: Poor alignment**\r\n  - Adjust RT tolerance\r\n  - Ensure good chromatographic quality\r\n\r\n---\r\n\r\n## Citation\r\n\r\nIf you use this workflow, please cite relevant tools and workflows from the RECETOX Galaxy Toolset and associated publications.\r\n\r\nThe work was supported by the ESFRI Research Infrastructure ELIXIR programme 2024\u20132028, Commissioned Service Project Plan (COS) and its WP5 (Next level of reproducible, comparable and integrable Metabolomics) \u2013 funded by the European Union\u2019s Horizon Europe Programme under grant agreement number 101131096.\r\n\r\n",
+    "discussion_links": [],
+    "doi": "10.48546/workflowhub.workflow.2415.1",
+    "edam_operation": [
+        "http://edamontology.org/operation_3215"
+    ],
+    "edam_topic": [
+        "http://edamontology.org/topic_3172"
+    ],
+    "id": "2415",
+    "latest_version": "1",
+    "license": "MIT",
+    "link": "https://workflowhub.eu/workflows/2415?version=1",
+    "mapped_tools": [],
+    "name": "ELIXIR RCI-M Suspect Screening - Application",
+    "number_of_steps": 5,
+    "projects": [],
+    "source": "WorkflowHub",
+    "tags": [],
+    "tools": [
+        "recetox_aplcms_align_features",
+        "recetox_aplcms_compute_clusters",
+        "recetox_aplcms_generate_feature_table",
+        "recetox_aplcms_remove_noise",
+        "target_screen"
+    ],
+    "update_time": "2026-12-11",
+    "versions": "1",
+    "workflow_class": "Galaxy"
+}
