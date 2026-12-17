@@ -1,78 +1,242 @@
 {
-    "additionDate": "2026-12-17T10:21:41.731418Z",
-    "biotoolsCURIE": "biotools:getbamdepth",
-    "biotoolsID": "getbamdepth",
-    "description": "This tool calculates the average depth of coverage for regions in a BED file. The depth can come from a BAM or CRAM file using samtools, or from a pre-calculated depth file. For each region, it also counts the bases that meet the depth thresholds you choose.",
-    "documentation": [
-        {
-            "type": [
-                "User manual"
-            ],
-            "url": "https://getbamdepth.readthedocs.io/"
-        }
-    ],
-    "editPermission": {
-        "type": "private"
+  "additionDate": "2026-12-17T10:21:41.731418Z",
+  "biotoolsCURIE": "biotools:getbamdepth",
+  "biotoolsID": "getbamdepth",
+  "cost": "Free of charge",
+  "credit": [
+    {
+      "name": "Anand Maurya",
+      "typeEntity": "Person",
+      "typeRole": [
+        "Developer",
+        "Maintainer",
+        "Documentor",
+        "Primary contact"
+      ],
+      "url": "https://anandmaurya.com/"
+    }
+  ],
+  "description": "getBamDepth is a command-line tool for sequencing depth and coverage analysis of genomic regions. It accepts BED-defined intervals and indexed BAM/CRAM files or precomputed samtools depth files. It reports mean read depth, base counts and percentages meeting user-defined coverage thresholds in TSV format. It is suitable for coverage assessment and quality control in whole-genome, whole-exome and targeted sequencing workflows.",
+  "documentation": [
+    {
+      "type": [
+        "User manual"
+      ],
+      "url": "https://getbamdepth.readthedocs.io/"
     },
-    "function": [
+    {
+      "type": [
+        "Installation instructions"
+      ],
+      "url": "https://getbamdepth.readthedocs.io/en/latest/installation/"
+    },
+    {
+      "type": [
+        "Command-line options"
+      ],
+      "url": "https://getbamdepth.readthedocs.io/en/latest/usage/"
+    },
+    {
+      "note": "Input file formats and command-line parameters.",
+      "type": [
+        "General"
+      ],
+      "url": "https://getbamdepth.readthedocs.io/en/latest/inputs/"
+    },
+    {
+      "note": "Output columns, coverage metrics and worked example.",
+      "type": [
+        "General"
+      ],
+      "url": "https://getbamdepth.readthedocs.io/en/latest/output/"
+    },
+    {
+      "type": [
+        "Release notes"
+      ],
+      "url": "https://github.com/maurya-anand/getBamDepth/releases"
+    }
+  ],
+  "download": [
+    {
+      "type": "Downloads page",
+      "url": "https://github.com/maurya-anand/getBamDepth/releases"
+    }
+  ],
+  "editPermission": {
+    "type": "private"
+  },
+  "function": [
+    {
+      "cmd": "getBamDepth --bed targets.bed --bam sample.bam --thresholds 10,20,30 --output coverage.tsv",
+      "input": [
         {
-            "input": [
-                {
-                    "data": {
-                        "term": "Alignment",
-                        "uri": "http://edamontology.org/data_1916"
-                    }
-                }
-            ],
-            "operation": [
-                {
-                    "term": "Calculation",
-                    "uri": "http://edamontology.org/operation_3438"
-                }
-            ],
-            "output": [
-                {
-                    "data": {
-                        "term": "Sequence attribute",
-                        "uri": "http://edamontology.org/data_2534"
-                    }
-                }
-            ]
-        }
-    ],
-    "homepage": "https://getbamdepth.readthedocs.io/",
-    "language": [
-        "Perl"
-    ],
-    "lastUpdate": "2026-12-17T10:35:01.064619Z",
-    "license": "MIT",
-    "maturity": "Mature",
-    "name": "getBamDepth",
-    "operatingSystem": [
-        "Linux",
-        "Mac"
-    ],
-    "owner": "maurya-anand",
-    "publication": [
-        {
-            "doi": "10.5281/zenodo.20460474"
-        }
-    ],
-    "topic": [
-        {
-            "term": "Biosciences",
-            "uri": "http://edamontology.org/topic_4019"
+          "data": {
+            "term": "Sequence coordinates",
+            "uri": "http://edamontology.org/data_2012"
+          },
+          "format": [
+            {
+              "term": "BED",
+              "uri": "http://edamontology.org/format_3003"
+            }
+          ]
         },
         {
-            "term": "Computer science",
-            "uri": "http://edamontology.org/topic_3316"
+          "data": {
+            "term": "Nucleic acid sequence alignment",
+            "uri": "http://edamontology.org/data_1383"
+          },
+          "format": [
+            {
+              "term": "BAM",
+              "uri": "http://edamontology.org/format_2572"
+            },
+            {
+              "term": "CRAM",
+              "uri": "http://edamontology.org/format_3462"
+            }
+          ]
+        }
+      ],
+      "note": "Calculates per-region sequencing depth and coverage statistics from an indexed BAM or CRAM file using samtools depth.",
+      "operation": [
+        {
+          "term": "Read depth analysis",
+          "uri": "http://edamontology.org/operation_3230"
+        }
+      ],
+      "output": [
+        {
+          "data": {
+            "term": "Quality control report",
+            "uri": "http://edamontology.org/data_3914"
+          },
+          "format": [
+            {
+              "term": "TSV",
+              "uri": "http://edamontology.org/format_3475"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cmd": "getBamDepth --bed targets.bed --depth sample.depth --thresholds 10,20,30 --output coverage.tsv",
+      "input": [
+        {
+          "data": {
+            "term": "Sequence coordinates",
+            "uri": "http://edamontology.org/data_2012"
+          },
+          "format": [
+            {
+              "term": "BED",
+              "uri": "http://edamontology.org/format_3003"
+            }
+          ]
         },
         {
-            "term": "Informatics",
-            "uri": "http://edamontology.org/topic_0605"
+          "data": {
+            "term": "Sequence attribute",
+            "uri": "http://edamontology.org/data_2534"
+          },
+          "format": [
+            {
+              "term": "TSV",
+              "uri": "http://edamontology.org/format_3475"
+            }
+          ]
         }
-    ],
-    "version": [
-        "2.0.0"
-    ]
+      ],
+      "note": "Calculates coverage statistics from a precomputed, position-sorted depth file containing chromosome, position and read depth.",
+      "operation": [
+        {
+          "term": "Read depth analysis",
+          "uri": "http://edamontology.org/operation_3230"
+        }
+      ],
+      "output": [
+        {
+          "data": {
+            "term": "Quality control report",
+            "uri": "http://edamontology.org/data_3914"
+          },
+          "format": [
+            {
+              "term": "TSV",
+              "uri": "http://edamontology.org/format_3475"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "homepage": "https://getbamdepth.readthedocs.io/",
+  "language": [
+    "Perl"
+  ],
+  "lastUpdate": "2026-12-17T11:18:46.469272Z",
+  "license": "MIT",
+  "link": [
+    {
+      "type": [
+        "Repository"
+      ],
+      "url": "https://github.com/maurya-anand/getBamDepth"
+    },
+    {
+      "type": [
+        "Issue tracker"
+      ],
+      "url": "https://github.com/maurya-anand/getBamDepth/issues"
+    }
+  ],
+  "maturity": "Mature",
+  "name": "getBamDepth",
+  "operatingSystem": [
+    "Mac",
+    "Linux"
+  ],
+  "owner": "maurya-anand",
+  "publication": [
+    {
+      "doi": "10.5281/zenodo.20460474",
+      "note": "Archived software release and recommended citation.",
+      "type": [
+        "Primary"
+      ],
+      "version": "2.0.0"
+    }
+  ],
+  "relation": [
+    {
+      "biotoolsID": "samtools",
+      "type": "uses"
+    }
+  ],
+  "toolType": [
+    "Command-line tool"
+  ],
+  "topic": [
+    {
+      "term": "Exome sequencing",
+      "uri": "http://edamontology.org/topic_3676"
+    },
+    {
+      "term": "Whole genome sequencing",
+      "uri": "http://edamontology.org/topic_3673"
+    },
+    {
+      "term": "Genomics",
+      "uri": "http://edamontology.org/topic_0622"
+    },
+    {
+      "term": "Sequence analysis",
+      "uri": "http://edamontology.org/topic_0080"
+    }
+  ],
+  "version": [
+    "2.0.0"
+  ]
 }
