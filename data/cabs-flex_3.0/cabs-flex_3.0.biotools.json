@@ -1,0 +1,237 @@
+{
+    "additionDate": "2026-12-18T13:25:25.927326Z",
+    "biotoolsCURIE": "biotools:cabs-flex_3.0",
+    "biotoolsID": "cabs-flex_3.0",
+    "credit": [
+        {
+            "name": "Aleksander Kuriata",
+            "orcidid": "https://orcid.org/0009-0007-9314-5872",
+            "typeEntity": "Person",
+            "typeRole": [
+                "Contributor"
+            ]
+        },
+        {
+            "name": "Karol Wróblewski",
+            "orcidid": "https://orcid.org/0000-0001-5182-1376",
+            "typeEntity": "Person",
+            "typeRole": [
+                "Contributor"
+            ]
+        },
+        {
+            "name": "Sebastian Kmiecik",
+            "orcidid": "https://orcid.org/0000-0001-7623-0935",
+            "typeEntity": "Person",
+            "typeRole": [
+                "Contributor"
+            ]
+        },
+        {
+            "name": "Mateusz Zalewski",
+            "typeEntity": "Person",
+            "typeRole": [
+                "Contributor"
+            ]
+        },
+        {
+            "name": "Laboratory of Computational Biology, University of Warsaw",
+            "typeEntity": "Institute",
+            "typeRole": [
+                "Developer"
+            ],
+            "url": "https://lcbio.pl/"
+        }
+    ],
+    "description": "CABS-flex 3.0 is a web server for simulating protein flexibility and predicting the structures of linear and cyclic peptides. It combines coarse-grained Monte Carlo simulations with all-atom reconstruction. Users can explore conformational ensembles, identify flexible regions and examine residue fluctuations (RMSF) and contact maps. Protein simulations can incorporate distance restraints derived from AlphaFold pLDDT scores. For command-line workflows, see the separate CABS-flex standalone 3 package.",
+    "documentation": [
+        {
+            "type": [
+                "Training material"
+            ],
+            "url": "https://lcbio.pl/cabsflex3/gallery"
+        },
+        {
+            "type": [
+                "Training material",
+                "User manual"
+            ],
+            "url": "https://lcbio.pl/cabsflex3/howto"
+        }
+    ],
+    "editPermission": {
+        "type": "private"
+    },
+    "function": [
+        {
+            "input": [
+                {
+                    "data": {
+                        "term": "Protein sequence",
+                        "uri": "http://edamontology.org/data_2976"
+                    }
+                }
+            ],
+            "note": "Predict three-dimensional structures of linear and cyclic peptides from sequence, optionally using secondary structure information.",
+            "operation": [
+                {
+                    "term": "Protein structure prediction",
+                    "uri": "http://edamontology.org/operation_0474"
+                }
+            ],
+            "output": [
+                {
+                    "data": {
+                        "term": "Protein structure",
+                        "uri": "http://edamontology.org/data_1460"
+                    },
+                    "format": [
+                        {
+                            "term": "PDB",
+                            "uri": "http://edamontology.org/format_1476"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "input": [
+                {
+                    "data": {
+                        "term": "Protein structure",
+                        "uri": "http://edamontology.org/data_1460"
+                    },
+                    "format": [
+                        {
+                            "term": "PDB",
+                            "uri": "http://edamontology.org/format_1476"
+                        },
+                        {
+                            "term": "mmCIF",
+                            "uri": "http://edamontology.org/format_1477"
+                        }
+                    ]
+                }
+            ],
+            "note": "Simulate protein flexibility from a PDB ID or an uploaded structure. Inspect representative models, per-residue RMSF profiles and residue contact maps.",
+            "operation": [
+                {
+                    "term": "Contact map calculation",
+                    "uri": "http://edamontology.org/operation_0392"
+                },
+                {
+                    "term": "Protein modelling",
+                    "uri": "http://edamontology.org/operation_0477"
+                },
+                {
+                    "term": "Protein structure analysis",
+                    "uri": "http://edamontology.org/operation_2406"
+                }
+            ],
+            "output": [
+                {
+                    "data": {
+                        "term": "Protein contact map",
+                        "uri": "http://edamontology.org/data_1547"
+                    }
+                },
+                {
+                    "data": {
+                        "term": "Protein structure",
+                        "uri": "http://edamontology.org/data_1460"
+                    },
+                    "format": [
+                        {
+                            "term": "PDB",
+                            "uri": "http://edamontology.org/format_1476"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "homepage": "https://lcbio.pl/cabsflex3/",
+    "lastUpdate": "2026-12-18T13:25:59.379098Z",
+    "link": [
+        {
+            "note": "CABS-flex standalone 3 is a separate command-line package.",
+            "type": [
+                "Other"
+            ],
+            "url": "https://cabsflex.lcbio.pl/"
+        },
+        {
+            "type": [
+                "Helpdesk"
+            ],
+            "url": "https://lcbio.pl/cabsflex3/contact"
+        }
+    ],
+    "name": "CABS-flex web server",
+    "owner": "sebastian3",
+    "publication": [
+        {
+            "doi": "10.1093/nar/gkaf412",
+            "metadata": {
+                "abstract": "Simulating protein structure flexibility using classical methods is computationally demanding, especially for large proteins. To address this challenge, we have been developing the CABS-flex method, which enables fast simulations of protein structural flexibility by combining a coarse-grained simulation approach with all-atom detail. Previously available as the CABS-flex 2.0 web server, the method has now undergone a major upgrade with the release of CABS-flex 3.0. Key improvements include the introduction of intuitive flexibility modes that simplify the control of distance restraints and allow users to reflect known or expected dynamic regions; improved all-atom reconstruction for higher-quality model generation; a new feature for de novo peptide structure prediction, supporting both linear and cyclic peptides along with their conformational flexibility; and new tools for result analysis and visualization, facilitating deeper insights into structural flexibility. Additionally, AlphaFold pLDDT-derived restraints can be used as optional input for guiding simulations. The method accepts input as either a PDB/mmCIF structure or a sequence (for peptide modeling). Advanced options allow users to incorporate experimental or computational restraints. The CABS-flex 3.0 web server is available at https://lcbio.pl/cabsflex3. This website is free and open to all users, with no login requirement.",
+                "authors": [
+                    {
+                        "name": "Kmiecik S"
+                    },
+                    {
+                        "name": "Kuriata A"
+                    },
+                    {
+                        "name": "Wróblewski K"
+                    },
+                    {
+                        "name": "Zalewski M"
+                    }
+                ],
+                "citationCount": 33,
+                "date": "2025-07-01T00:00:00Z",
+                "journal": "Nucleic acids research",
+                "title": "CABS-flex 3.0: an online tool for simulating protein structural flexibility and peptide modeling."
+            },
+            "pmcid": "PMC12230700",
+            "pmid": "40366023",
+            "type": [
+                "Primary"
+            ]
+        }
+    ],
+    "relation": [
+        {
+            "biotoolsID": "cabs-flex_2.0",
+            "type": "isNewVersionOf"
+        }
+    ],
+    "toolType": [
+        "Web application"
+    ],
+    "topic": [
+        {
+            "term": "Biomolecular simulation",
+            "uri": "http://edamontology.org/topic_3892"
+        },
+        {
+            "term": "Molecular modelling",
+            "uri": "http://edamontology.org/topic_2275"
+        },
+        {
+            "term": "Protein structure analysis",
+            "uri": "http://edamontology.org/topic_2814"
+        },
+        {
+            "term": "Proteins",
+            "uri": "http://edamontology.org/topic_0078"
+        },
+        {
+            "term": "Structure prediction",
+            "uri": "http://edamontology.org/topic_0082"
+        }
+    ],
+    "version": [
+        "3.0"
+    ]
+}
