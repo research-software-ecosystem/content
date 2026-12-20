@@ -1,0 +1,39 @@
+about:
+  dev_url: https://github.com/duceppemo/nanoTimeSort
+  doc_url: https://github.com/duceppemo/nanoTimeSort/wiki
+  home: https://github.com/duceppemo/nanoTimeSort
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: Bin Oxford Nanopore reads by cumulative sequencing time intervals (Guppy
+    and Dorado compatible)
+build:
+  entry_points:
+  - nanotimesort = nanotimesort.cli:main
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+  script: -m pip install . -vv --no-deps --no-build-isolation
+extra:
+  recipe-maintainers:
+  - duceppemo
+package:
+  name: nanotimesort
+  version: 1.1.1
+requirements:
+  host:
+  - python >=3.8
+  - setuptools
+  - pip
+  run:
+  - python >=3.8
+source:
+  sha256: 0968450ed27e1166802677e9d35ecda12274cb0f4be48ce284de062b6e238fee
+  url: https://pypi.org/packages/source/n/nanotimesort/nanotimesort-1.1.1.tar.gz
+test:
+  commands:
+  - nanotimesort --version
+  - nanotimesort --help
+  imports:
+  - nanotimesort

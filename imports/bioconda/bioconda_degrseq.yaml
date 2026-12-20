@@ -1,0 +1,74 @@
+about:
+  description: 'Reimplements the custom steps of nanoPARE (Schon et al. 2018). end-counts
+
+    counts RNA 5'' ends and cap-signature reads (untemplated G) per nucleotide
+
+    from alignments; scale-factor and kde-peaks subtract the RNA-seq signal,
+
+    smooth it and call 5'' end features; cap-class splits features into capped
+
+    (transcription start sites) and noncapped (decay or cleavage products);
+
+    srna-shuffle and cleavage-stats test predicted small RNA target sites
+
+    against shuffled small RNAs and report significant cleavage sites. The
+
+    custom steps of the rnadegradome pipeline.
+
+    '
+  dev_url: https://github.com/IceGreb/degrseq
+  doc_url: https://github.com/IceGreb/degrseq/tree/main/specs
+  home: https://github.com/IceGreb/degrseq
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: RNA 5' end counting, cap classification and small RNA cleavage detection
+    (rnadegradome pipeline)
+build:
+  entry_points:
+  - degrseq = degrseq.cli:main
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+  script: -m pip install . --no-deps --no-build-isolation --no-cache-dir -vvv
+extra:
+  recipe-maintainers:
+  - IceGreb
+package:
+  name: degrseq
+  version: 0.1.0
+requirements:
+  host:
+  - python 3.12.*
+  - pip
+  - hatchling >=1.27
+  run:
+  - python >=3.12
+  - numpy >=1.26,<3
+  - pysam >=0.22,<0.24
+  - scipy >=1.11,<2
+source:
+  sha256: ce0e92fccec14e3ad10393fffc2d370de829f4754763f740c235daa025b1655c
+  url: https://pypi.org/packages/source/d/degrseq/degrseq-0.1.0.tar.gz
+test:
+  commands:
+  - pip check
+  - degrseq --version | grep -Fx "0.1.0"
+  - degrseq --help
+  - degrseq cap-class --help
+  - degrseq cleavage-stats --help
+  - degrseq end-counts --help
+  - degrseq kde-peaks --help
+  - degrseq scale-factor --help
+  - degrseq srna-shuffle --help
+  - printf '>miR173\nUUCGCUUGCAGAGAGAAAUCAC\n' > srna.fa
+  - degrseq srna-shuffle --fasta srna.fa --n_shuffles 5 --seed 1 --prefix srna
+  - python -c "seqs = open('srna.shuffled.fa').read().split()[1::2]; assert len(seqs)
+    == 5 and all(sorted(q) == sorted('UUCGCUUGCAGAGAGAAAUCAC') for q in seqs)"
+  imports:
+  - degrseq
+  - degrseq.cli
+  requires:
+  - python 3.12.*
+  - pip

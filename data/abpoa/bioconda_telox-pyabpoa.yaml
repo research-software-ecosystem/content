@@ -24,7 +24,7 @@ extra:
   - hhuili
 package:
   name: telox-pyabpoa
-  version: 1.5.6.post1
+  version: 1.5.7
 requirements:
   build:
   - null
@@ -32,17 +32,18 @@ requirements:
   host:
   - python
   - pip
-  - setuptools
+  - setuptools >=77
   - cython
   - zlib
   run:
   - python
 source:
-  sha256: f8a96a6562b6a5e4026b1281a124ba79edfdb06a74184af7ebec6cd34e0aefef
-  url: https://github.com/hhuili/abPOA/releases/download/v1.5.6.post1/telox_pyabpoa-1.5.6.post1.tar.gz
+  sha256: 31409e958d15c700721c7d07c2e7bbed8d710a6feb3266f5aaff7b7dc6ad0f36
+  url: https://github.com/hhuili/abPOA/releases/download/telox-pyabpoa-v1.5.7/telox_pyabpoa-1.5.7.tar.gz
 test:
   commands:
-  - python -c "import telox_pyabpoa as p; a = p.msa_aligner(is_ascii=True); r = a.msa(['A@%Z',
-    'A@%Z'], out_cons=True, out_msa=False); assert r.cons_seq == ['A@%Z']"
+  - python -c "import telox_pyabpoa as p; s = ''.join(map(chr, range(128))); assert
+    all(p.msa_aligner(is_ascii=True, cons_algrm=mode).msa([s, s], True, True).cons_seq
+    == [s] for mode in ('HB', 'MF'))"
   imports:
   - telox_pyabpoa

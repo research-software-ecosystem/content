@@ -1,32 +1,41 @@
 about:
   home: https://github.com/Lattice-Automation/seqfold
   license: MIT
-  license_file: LICENSE
+  license_file:
+  - LICENSE
+  - THIRDPARTY.yml
   summary: Predict the minimum free energy and structure of nucleic acids.
 build:
-  noarch: python
   number: 0
   run_exports:
   - null
-  script: -m pip install . -vv --no-deps --no-build-isolation
+  script:
+  - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
+  - -m pip install . -vv --no-deps --no-build-isolation
 extra:
+  additional-platforms:
+  - linux-aarch64
+  - osx-arm64
   recipe-maintainers:
   - jonas-fuchs
 package:
   name: seqfold
-  version: 0.9.0
+  version: 0.10.2
 requirements:
+  build:
+  - null
+  - null
+  - null
+  - cargo-bundle-licenses
   host:
-  - python >=3.5
+  - python
   - pip
-  - setuptools >=61.0
+  - maturin >=1.0,<2.0
   run:
-  - python >=3.5
+  - python
 source:
-  patches:
-  - requirements.patch
-  sha256: 81d44a673c2dd18754276aaabaae8cfcad0c5eb3f33879cd134343369ffdcdb5
-  url: https://pypi.io/packages/source/s/seqfold/seqfold-0.9.0.tar.gz
+  sha256: 45e090094ff240371301bde9926b781fcef6ce7e8a9da98df5580918a51b83af
+  url: https://pypi.io/packages/source/s/seqfold/seqfold-0.10.2.tar.gz
 test:
   commands:
   - pip check

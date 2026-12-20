@@ -1,0 +1,43 @@
+about:
+  dev_url: https://github.com/Minotau-R/ariadnePy
+  home: https://github.com/Minotau-R/ariadnePy
+  license: Artistic-2.0
+  license_file: LICENSE
+  summary: Python interface to the ariadne multi-omic knowledge graph
+build:
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+  script: ' -m pip install --no-deps --no-build-isolation -vvv .'
+extra:
+  recipe-maintainers:
+  - AditiAdhikari05
+package:
+  name: ariadnepy
+  version: 0.2.1
+requirements:
+  host:
+  - python >=3.10
+  - pip
+  - hatchling
+  run:
+  - python >=3.10
+  - python-igraph >=0.11
+  - pandas >=2.0
+  - requests >=2.28
+  - platformdirs >=3.0
+  - pyarrow >=14.0
+  - pyreadr >=0.5
+  - scipy >=1.10
+  - matplotlib-base >=3.7
+source:
+  sha256: 8278d34da7fc927fb35206978e7dc1a7236687e5b608008ccbd9f44aae64ddcb
+  url: https://pypi.io/packages/source/a/ariadnepy/ariadnepy-0.2.1.tar.gz
+test:
+  commands:
+  - pip check
+  imports:
+  - ariadnepy
+  requires:
+  - pip

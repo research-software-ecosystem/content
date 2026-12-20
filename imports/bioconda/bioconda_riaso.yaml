@@ -29,6 +29,8 @@ build:
   - CARGO_HOME
   skip: true
 extra:
+  additional-platforms:
+  - osx-arm64
   notes: 'bin/riaso invokes the upstream launcher under share/riaso. The launcher
 
     sets FONTCONFIG_FILE to the bundled configuration so plots use the
@@ -47,9 +49,14 @@ requirements:
   - pkg-config
   - binutils
   - python >=3.11
+  - delocate >=0.13
   host:
   - hdf5 =1.14.6
   - libcurl =8.13.0
+  - libblas * *_openblas
+  - libcblas * *_openblas
+  - liblapack * *_openblas
+  - libopenblas * pthreads*
   - arpack
   - fontconfig
   - freetype

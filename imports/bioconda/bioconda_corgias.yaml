@@ -1,0 +1,46 @@
+about:
+  dev_url: https://github.com/ynishimuraLv/corgias
+  doc_url: https://github.com/ynishimuraLv/corgias
+  home: https://github.com/ynishimuraLv/corgias
+  license: GPL-3.0-only
+  license_file: LICENSE
+  summary: Phylogenetic profiling tool for identifying co- and anti-correlated orthologs
+    in large-scale prokaryotic genome datasets
+build:
+  entry_points:
+  - corgias = corgias.main:main
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+  script: -m pip install . -vv --no-deps --no-build-isolation
+extra:
+  identifiers:
+  - doi:10.1093/nargab/lqaf182
+  recipe-maintainers:
+  - ynishimuraLv
+package:
+  name: corgias
+  version: 1.2.0
+requirements:
+  host:
+  - python >=3.10,<3.13
+  - pip
+  - hatchling
+  run:
+  - python >=3.10,<3.13
+  - ete3
+  - pastml
+  - polars >=1.26.0,<2
+  - pyarrow >=19.0.1
+  - scipy >=1.7.0
+  - statsmodels >=0.14.4
+  - tqdm >=4.0.0
+source:
+  sha256: da1f0930c8f571cbac1bdb3c6681a2e327dc0328a89a6b5a398da2b02a15a413
+  url: https://pypi.org/packages/source/c/corgias/corgias-1.2.0.tar.gz
+test:
+  commands:
+  - corgias --help
+  imports:
+  - corgias

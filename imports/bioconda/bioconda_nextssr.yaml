@@ -1,0 +1,52 @@
+about:
+  description: 'nextSSR is a standalone, ultra-fast microsatellite identification
+    engine and automated
+
+    PCR primer design platform supporting Weber (1990) motif classifications, Sequence
+    Ontology
+
+    (SO:0000289) GFF3 exports, and W3C RO-Crate (JSON-LD) FAIR provenance metadata.
+
+    '
+  dev_url: https://github.com/LaBiOmicS/nextSSR
+  doc_url: https://github.com/LaBiOmicS/nextSSR#readme
+  home: https://github.com/LaBiOmicS/nextSSR
+  license: MIT
+  license_file: LICENSE
+  summary: Next-generation High-Performance & FAIR-compliant Simple Sequence Repeat
+    (SSR) platform
+build:
+  entry_points:
+  - nextssr = nextssr.cli:main
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+extra:
+  recipe-maintainers:
+  - LaBiOmicS
+package:
+  name: nextssr
+  version: 0.1.1
+requirements:
+  host:
+  - python >=3.9
+  - setuptools >=61.0
+  - pip
+  run:
+  - python >=3.9
+  - click >=8.0.0
+  - rich >=12.0.0
+  - pyyaml >=6.0
+  - pydantic >=2.0.0
+  - biopython >=1.80
+source:
+  sha256: 03795fef4f8d86ec82d10388b40deccfad76a5a4f651a934c27b882d0f54258f
+  url: https://pypi.io/packages/source/n/nextssr/nextssr-0.1.1.tar.gz
+test:
+  commands:
+  - nextssr --help
+  - nextssr init-config
+  imports:
+  - nextssr
+  - nextssr.outputs

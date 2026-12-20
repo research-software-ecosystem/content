@@ -1,0 +1,73 @@
+about:
+  description: 'SPACCa (Snakemake Pipeline for the Analyses of ChIP-seq data in Cancer
+
+    samples) bundles three workflows: DNA mapping (SPACCa_DNAmapping),
+
+    ChIP-seq downstream analyses including peak calling, GC-bias correction,
+
+    copy-number estimation (CopywriteR) and SNP/InDel calling
+
+    (SPACCa_ChIPanalyses), and a CRAM-to-BAM converter (SPACCa_cramToBam).
+
+    '
+  dev_url: https://github.com/sebastian-gregoricchio/SPACCa
+  doc_url: https://github.com/sebastian-gregoricchio/SPACCa/wiki
+  home: https://github.com/sebastian-gregoricchio/SPACCa
+  license: GPL-3.0-or-later
+  license_family: GPL3
+  license_file: LICENSE
+  summary: Snakemake Pipeline for the Analyses of ChIP-seq data in Cancer samples
+build:
+  noarch: generic
+  number: 0
+  run_exports:
+  - null
+  script: 'mkdir -p "${PREFIX}/share/spacca"
+
+    cp -r workflow config resources "${PREFIX}/share/spacca/"
+
+    '
+extra:
+  identifiers:
+  - doi:10.5281/zenodo.15309654
+  recipe-maintainers:
+  - sebastian-gregoricchio
+package:
+  name: spacca
+  version: 0.1.4
+requirements:
+  run:
+  - snakemake-minimal >=7.24.0
+  - python >=3.8
+  - numpy >=1.22
+  - pandas
+  - cutadapt
+  - fastqc
+  - multiqc >=1.23
+  - phantompeakqualtools
+  - bwa
+  - bwa-mem2
+  - samtools
+  - gatk4
+  - mawk
+  - macs2
+  - macs3
+  - deeptools >=3.5.4
+  - bedtools
+  - ucsc-bedgraphtobigwig
+  - ucsc-fatotwobit
+  - htslib
+  - snpsift
+  - r-base >=4.2
+  - r-dplyr
+  - r-ggplot2
+  - r-spp
+  - bioconductor-copywriter
+  - bioconductor-biocparallel
+  - jq
+source:
+  sha256: 756c38a8b53627428a7088472ba791a95360ba1412869db0a7409f2b80634047
+  url: https://github.com/sebastian-gregoricchio/SPACCa/archive/refs/tags/0.1.4.tar.gz
+test:
+  commands:
+  - snakemake --version

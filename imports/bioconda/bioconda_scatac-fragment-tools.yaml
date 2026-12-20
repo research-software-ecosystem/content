@@ -1,45 +1,52 @@
 about:
-  doc_url: https://aertslab.github.io/scatac_fragment_tools/
-  home: https://github.com/aertslab/scatac_fragment_tools/
+  dev_url: https://github.com/aertslab/scatac_fragment_tools
+  doc_url: https://aertslab.github.io/scatac_fragment_tools
+  home: https://github.com/aertslab/scatac_fragment_tools
   license: MIT
+  license_family: MIT
+  license_file: LICENSE
   summary: Tools for working with scATAC-seq fragment files.
 build:
+  entry_points:
+  - scatac_fragment_tools = scatac_fragment_tools.cli.main:main
   number: 0
   run_exports: null
-  script: ' -m pip install . --no-deps -vv'
+  skip: true
 extra:
+  additional-platforms:
+  - linux-aarch64
+  - osx-arm64
   recipe-maintainers:
   - nilchia
+  skip-lints:
+  - compiler_needs_stdlib_c
 package:
   name: scatac-fragment-tools
-  version: 0.1.4
+  version: 0.1.5
 requirements:
   build:
   - null
   - null
   - cargo-bundle-licenses
-  - clangdev
   host:
-  - python
+  - python >=3.10,<3.14.0a0
   - pip
-  - maturin >=1,<2
+  - maturin >=1.11,<2
   run:
-  - python >=3.8
-  - numpy <2
+  - python >=3.10,<3.14.0a0
+  - numpy
   - pybigwig
-  - pybigtools >=0.2.0
-  - polars >=1.0.0
+  - pybigtools >=0.2.4
+  - polars >=1.32.0
   - pyarrow
   - numba
   - rich-argparse
   - joblib
 source:
-  sha256: a3cc59d03118dabc2fd6b60fc7b54aa76a6a19b3581afeaf94c319f85418add6
-  url: https://pypi.io/packages/source/s/scatac-fragment-tools/scatac_fragment_tools-0.1.4.tar.gz
+  sha256: 60fdd64549e3f718c9588b51ada766dce56598ceb0140cdc908efb24d984e4dc
+  url: https://pypi.org/packages/source/s/scatac-fragment-tools/scatac_fragment_tools-0.1.5.tar.gz
 test:
   commands:
-  - pip check
+  - scatac_fragment_tools --help
   imports:
   - scatac_fragment_tools
-  requires:
-  - pip

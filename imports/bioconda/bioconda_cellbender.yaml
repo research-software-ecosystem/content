@@ -11,7 +11,7 @@ build:
   entry_points:
   - cellbender = cellbender.base_cli:main
   noarch: python
-  number: 0
+  number: 1
   run_exports:
   - null
   script: -m pip install . --no-deps --no-build-isolation --no-cache-dir -vvv
@@ -47,10 +47,11 @@ requirements:
   - psutil
   - dill >0.3.1
 source:
-  sha256: 4e25735f04047fffee68e7082c0471f89ffe0ac28a9f2a90481098503e07b40a
-  url: https://github.com/broadinstitute/CellBender/archive/v0.4.0.tar.gz
+  sha256: 91a6449d66c4dcff4368a52153d3d093a44c724abe69bc16dc4519bbfcafeaed
+  url: https://pypi.org/packages/source/c/cellbender/cellbender-0.4.0.tar.gz
 test:
   commands:
   - cellbender --help
+  - cellbender --version | grep -Fx "0.4.0"
   imports:
   - cellbender

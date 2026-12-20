@@ -28,16 +28,18 @@ extra:
   - mbeavitt
 package:
   name: trash-py
-  version: 2.7.5
+  version: 3.0.0
 requirements:
   build:
   - null
   - null
   host:
+  - python
   - python >=3.11
   - pip
-  - setuptools >=68
+  - setuptools >=77.0.3
   run:
+  - python
   - python >=3.11
   - biopython >=1.83
   - numpy >=1.26
@@ -47,11 +49,12 @@ requirements:
   - clustalo
   - mafft
 source:
-  sha256: 63492380978aff06eafa4de9c7f3265c33ce0d7758708240f580bba593f46b1a
-  url: https://github.com/mbeavitt/trash-py/archive/refs/tags/v2.7.5.tar.gz
+  sha256: 901f13486397084e65e9c255d0c89b089bc3f841c0f4382f1367c36b1b5532b2
+  url: https://github.com/mbeavitt/trash-py/archive/refs/tags/v3.0.0.tar.gz
 test:
   commands:
   - trash-py --help
+  - python -c "from matplotlib.figure import Figure; Figure().savefig('test.png')"
   imports:
   - trash_py
   - trash_py._ext

@@ -3,6 +3,7 @@ about:
   home: https://github.com/BGI-Qingdao/Circle-Map-cpp
   license: GPL-3.0-only
   license_family: GPL3
+  license_file: LICENSE
   summary: Circle-Map-cpp is the C++ version of Circle-Map.
 build:
   number: 0
@@ -14,13 +15,15 @@ extra:
   - osx-arm64
   recipe-maintainers:
   - cchd0001
+  - SeqCrafter
 package:
   name: circle-map-cpp
-  version: 1.0.0
+  version: 1.1.0
 requirements:
   build:
   - make
   - pkg-config
+  - null
   - null
   - null
   host:
@@ -32,12 +35,13 @@ requirements:
   - pysam >=0.20.0
   - htslib
   - bedtools
+  - megadepth
 source:
   patches:
-  - 0001-master.patch
   - 0002-Makefile.patch
-  sha256: 7752d4bb32434ead3f9fcecfc9369cbaa2bd735e25dd0955940d97125b6fec37
-  url: https://github.com/BGI-Qingdao/Circle-Map-cpp/archive/refs/tags/v1.0.0.tar.gz
+  sha256: e368445a182b35445a055bc7ea07fb5f78fda1ba03c14b4b207d1450fd7110c4
+  url: https://github.com/BGI-Qingdao/Circle-Map-cpp/archive/refs/tags/v1.1.0.tar.gz
 test:
   commands:
   - circle_map++
+  - megadepth --help

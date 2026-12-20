@@ -1,0 +1,42 @@
+about:
+  home: https://github.com/ytabatabaee/QR-STAR
+  license: GPL-3.0-only
+  license_file: LICENSE
+  summary: 'QR-STAR: rooting species trees under the multi-species coalescent'
+build:
+  entry_points:
+  - qrstar = qrstar.cli:run
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+  script: -m pip install . -vv --no-deps --no-build-isolation
+extra:
+  recipe-maintainers:
+  - ytabatabaee
+package:
+  name: qrstar
+  version: 1.2.9
+requirements:
+  host:
+  - python >=3.9,<3.12
+  - setuptools >=64
+  - wheel
+  - pip
+  run:
+  - python >=3.9,<3.12
+  - dendropy >=4
+  - numpy
+  - table-five
+source:
+  sha256: a5d59ef030833c87b2de63faddc50e1d30ad3ff195733f1bf2797fee211df8a7
+  url: https://pypi.org/packages/source/q/qrstar/qrstar-1.2.9.tar.gz
+test:
+  commands:
+  - pip check
+  - qrstar --help
+  imports:
+  - qrstar
+  requires:
+  - pip
+  - python

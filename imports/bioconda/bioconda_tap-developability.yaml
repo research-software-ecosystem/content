@@ -1,0 +1,69 @@
+about:
+  description: 'TAP, the Therapeutic Antibody Profiler, models an antibody''s variable
+
+    domains with ABodyBuilder2 and compares its total CDR length, patches of
+
+    surface hydrophobicity and of positive and negative charge, and structural
+
+    Fv charge symmetry with those of clinical-stage therapeutics, to flag
+
+    developability risks.  The ABodyBuilder2 model weights are downloaded from
+
+    Zenodo on first use.
+
+    '
+  dev_url: https://github.com/oxpig/TAP
+  doc_url: https://github.com/oxpig/TAP#readme
+  home: https://opig.stats.ox.ac.uk/webapps/sabdab-sabpred/sabpred/tap
+  license: BSD-3-Clause
+  license_family: BSD
+  license_file: LICENCE
+  summary: The Therapeutic Antibody Profiler, for assessing antibody developability
+build:
+  entry_points:
+  - TAP = tap_developability.cli:main
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+  script: -m pip install . -vv --no-deps --no-build-isolation
+extra:
+  identifiers:
+  - doi:10.1073/pnas.1810576116
+  recipe-maintainers:
+  - benjaminhwilliams
+  - chris-r-taylor
+package:
+  name: tap-developability
+  version: 2.0.1
+requirements:
+  host:
+  - python 3.11
+  - pip
+  - uv-build >=0.12.0,<0.13.0
+  run:
+  - python >=3.11
+  - antibody-utils >=0.1.1
+  - anarcii >=2
+  - biopython >=1.83
+  - freesasa
+  - immunebuilder >=1.2
+  - numpy
+  - openmm
+  - pdbfixer
+  - scipy
+  - anarci
+  - dssp >=4.6.1
+source:
+  sha256: 305b74a56f76e49763dc040b4c6b467210f56cf316ca2ea49684b9ce94f827c3
+  url: https://pypi.org/packages/source/t/tap-developability/tap_developability-2.0.1.tar.gz
+test:
+  commands:
+  - pip check
+  - TAP --help > /dev/null
+  - mkdssp --version > /dev/null
+  imports:
+  - tap_developability
+  requires:
+  - python 3.11
+  - pip
