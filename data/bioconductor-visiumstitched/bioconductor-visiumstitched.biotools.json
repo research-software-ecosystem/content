@@ -1,75 +1,116 @@
 {
-    "additionDate": "2026-08-30T02:55:05.716245Z",
-    "biotoolsCURIE": "biotools:bioconductor-visiumstitched",
-    "biotoolsID": "bioconductor-visiumstitched",
-    "collectionID": [
-        "BioConductor"
-    ],
-    "credit": [
-        {
-            "name": "Leonardo Collado-Torres",
-            "typeEntity": "Person",
-            "typeRole": [
-                "Contributor"
-            ]
-        },
-        {
-            "name": "Nicholas J. Eagles",
-            "typeEntity": "Person",
-            "typeRole": [
-                "Developer",
-                "Maintainer"
-            ]
-        }
-    ],
-    "description": "This package provides helper functions for working with multiple Visium capture areas that overlap each other. This package was developed along with the companion example use case data available from https://github.com/LieberInstitute/visiumStitched_brain. visiumStitched prepares SpaceRanger (10x Genomics) output files so you can stitch the images from groups of capture areas together with Fiji. Then visiumStitched builds a SpatialExperiment object with the stitched data and makes an artificial hexagonal grid enabling the seamless use of spatial clustering methods that rely on such grid to identify neighboring spots, such as PRECAST and BayesSpace. The SpatialExperiment objects created by visiumStitched are compatible with spatialLIBD, which can be used to build interactive websites for stitched SpatialExperiment objects. visiumStitched also enables casting SpatialExperiment objects as Seurat objects.",
-    "documentation": [
-        {
-            "type": [
-                "User manual"
-            ],
-            "url": "https://bioconductor.org/packages/visiumStitched"
-        }
-    ],
-    "download": [
-        {
-            "type": "Source code",
-            "url": "https://github.com/LieberInstitute/visiumStitched"
-        },
-        {
-            "type": "Source code",
-            "url": "https://research.libd.org/visiumStitched/"
-        }
-    ],
-    "editPermission": {
-        "type": "private"
+  "additionDate": "2026-08-30T02:55:05.716245Z",
+  "biotoolsCURIE": "biotools:bioconductor-visiumstitched",
+  "biotoolsID": "bioconductor-visiumstitched",
+  "collectionID": [
+    "BioConductor"
+  ],
+  "credit": [
+    {
+      "name": "Leonardo Collado-Torres",
+      "typeEntity": "Person",
+      "typeRole": [
+        "Contributor"
+      ]
     },
-    "homepage": "https://bioconductor.org/packages/visiumStitched",
-    "language": [
-        "R"
-    ],
-    "lastUpdate": "2026-11-29T02:49:59.807880Z",
-    "license": "Artistic-2.0",
-    "name": "visiumStitched",
-    "operatingSystem": [
-        "Linux",
-        "Mac",
-        "Windows"
-    ],
-    "owner": "gh2biotools",
-    "publication": [
-        {
-            "doi": "10.1186/s12864-024-10991-y"
-        },
-        {
-            "doi": "10.18129/B9.bioc.visiumStitched"
-        }
-    ],
-    "toolType": [
-        "Command-line tool",
-        "Library"
-    ],
-    "version": [
-        "1.6.1"
-    ]
+    {
+      "name": "Nicholas J. Eagles",
+      "typeEntity": "Person",
+      "typeRole": [
+        "Developer",
+        "Maintainer"
+      ]
+    }
+  ],
+  "description": "This package provides helper functions for working with multiple Visium capture areas that overlap each other. This package was developed along with the companion example use case data available from https://github.com/LieberInstitute/visiumStitched_brain. visiumStitched prepares SpaceRanger (10x Genomics) output files so you can stitch the images from groups of capture areas together with Fiji. Then visiumStitched builds a SpatialExperiment object with the stitched data and makes an artificial hexagonal grid enabling the seamless use of spatial clustering methods that rely on such grid to identify neighboring spots, such as PRECAST and BayesSpace. The SpatialExperiment objects created by visiumStitched are compatible with spatialLIBD, which can be used to build interactive websites for stitched SpatialExperiment objects. visiumStitched also enables casting SpatialExperiment objects as Seurat objects.",
+  "documentation": [
+    {
+      "type": [
+        "User manual"
+      ],
+      "url": "https://bioconductor.org/packages/visiumStitched"
+    }
+  ],
+  "download": [
+    {
+      "type": "Source code",
+      "url": "https://github.com/LieberInstitute/visiumStitched"
+    },
+    {
+      "type": "Source code",
+      "url": "https://research.libd.org/visiumStitched/"
+    }
+  ],
+  "editPermission": {
+    "type": "private"
+  },
+  "homepage": "https://bioconductor.org/packages/visiumStitched",
+  "language": [
+    "R"
+  ],
+  "lastUpdate": "2026-12-20T01:18:10.528099Z",
+  "license": "Artistic-2.0",
+  "name": "visiumStitched",
+  "operatingSystem": [
+    "Linux",
+    "Mac",
+    "Windows"
+  ],
+  "owner": "gh2biotools",
+  "publication": [
+    {
+      "doi": "10.1186/s12864-024-10991-y",
+      "metadata": {
+        "abstract": "<h4>Background</h4>Visium is a widely-used spatially-resolved transcriptomics assay available from 10x Genomics. Standard Visium capture areas (6.5mm by 6.5mm) limit the survey of larger tissue structures, but combining overlapping images and associated gene expression data allow for more complex study designs. Current software can handle nested or partial image overlaps, but is designed for merging up to two capture areas, and cannot account for some technical scenarios related to capture area alignment.<h4>Results</h4>We generated Visium data from a postmortem human tissue sample such that two capture areas were partially overlapping and a third one was adjacent. We developed the R/Bioconductor package visiumStitched, which facilitates stitching the images together with Fiji (ImageJ), and constructing SpatialExperiment R objects with the stitched images and gene expression data. visiumStitched constructs an artificial hexagonal array grid which allows seamless downstream analyses such as spatially-aware clustering without discarding data from overlapping spots. Data stitched with visiumStitched can then be interactively visualized with spatialLIBD.<h4>Conclusions</h4>visiumStitched provides a simple, but flexible framework to handle various multi-capture area study design scenarios. Specifically, it resolves a data processing step without disrupting analysis workflows and without discarding data from overlapping spots. visiumStitched relies on affine transformations by Fiji, which have limitations and are less accurate when aligning against an atlas or other situations. visiumStitched provides an easy-to-use solution which expands possibilities for designing multi-capture area study designs.",
+        "authors": [
+          {
+            "name": "Eagles NJ"
+          },
+          {
+            "name": "Bach SV"
+          },
+          {
+            "name": "Tippani M"
+          },
+          {
+            "name": "Ravichandran P"
+          },
+          {
+            "name": "Du Y"
+          },
+          {
+            "name": "Miller RA"
+          },
+          {
+            "name": "Hyde TM"
+          },
+          {
+            "name": "Page SC"
+          },
+          {
+            "name": "Martinowich K"
+          },
+          {
+            "name": "Collado-Torres L"
+          }
+        ],
+        "citationCount": 6,
+        "date": "2024-11-01T00:00:00Z",
+        "journal": "BMC genomics",
+        "title": "Integrating gene expression and imaging data across Visium capture areas with visiumStitched."
+      },
+      "pmcid": "PMC11559125",
+      "pmid": "39533203"
+    },
+    {
+      "doi": "10.18129/B9.bioc.visiumStitched"
+    }
+  ],
+  "toolType": [
+    "Library",
+    "Command-line tool"
+  ],
+  "version": [
+    "1.6.1"
+  ]
 }
