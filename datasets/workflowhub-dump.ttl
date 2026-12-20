@@ -4376,14 +4376,14 @@ This pipeline uses code and infrastructure developed and maintained by the [nf-c
     ns1:url <https://workflowhub.eu/workflows/1060?version=3> ;
     ns1:version "3" .
 
-<https://workflowhub.eu/workflows/1061?version=4> a ns1:ComputationalWorkflow ;
+<https://workflowhub.eu/workflows/1061?version=5> a ns1:ComputationalWorkflow ;
     dcterms:conformsTo <https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE> ;
     ns1:citation "" ;
     ns1:creator "Bérénice Batut",
         "Engy Nasr",
         "Paul Zierep" ;
-    ns1:dateCreated "2026-10-24" ;
-    ns1:dateModified "2026-10-24" ;
+    ns1:dateCreated "2026-12-17" ;
+    ns1:dateModified "2026-12-17" ;
     ns1:description "Microbiome - QC and Contamination Filtering" ;
     ns1:hasPart "bamtools",
         "fastp",
@@ -4396,17 +4396,17 @@ This pipeline uses code and infrastructure developed and maintained by the [nf-c
     ns1:identifier "1061" ;
     ns1:license "MIT" ;
     ns1:name "nanopore-pre-processing/main" ;
-    ns1:url <https://workflowhub.eu/workflows/1061?version=4> ;
-    ns1:version "4" .
+    ns1:url <https://workflowhub.eu/workflows/1061?version=5> ;
+    ns1:version "5" .
 
-<https://workflowhub.eu/workflows/1062?version=3> a ns1:ComputationalWorkflow ;
+<https://workflowhub.eu/workflows/1062?version=4> a ns1:ComputationalWorkflow ;
     dcterms:conformsTo <https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE> ;
     ns1:citation "" ;
     ns1:creator "Bérénice Batut",
         "Engy Nasr",
         "Paul Zierep" ;
-    ns1:dateCreated "2026-11-04" ;
-    ns1:dateModified "2026-11-04" ;
+    ns1:dateCreated "2026-12-17" ;
+    ns1:dateModified "2026-12-17" ;
     ns1:description "Nanopore datasets analysis - Phylogenetic Identification - antibiotic resistance genes detection and contigs building" ;
     ns1:hasPart "abricate",
         "bandage",
@@ -4415,8 +4415,8 @@ This pipeline uses code and infrastructure developed and maintained by the [nf-c
     ns1:identifier "1062" ;
     ns1:license "MIT" ;
     ns1:name "gene-based-pathogen-identification/main" ;
-    ns1:url <https://workflowhub.eu/workflows/1062?version=3> ;
-    ns1:version "3" .
+    ns1:url <https://workflowhub.eu/workflows/1062?version=4> ;
+    ns1:version "4" .
 
 <https://workflowhub.eu/workflows/1063?version=7> a ns1:ComputationalWorkflow ;
     dcterms:conformsTo <https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE> ;
@@ -6089,7 +6089,6 @@ The workflow will get the data and process it to generate genome profiling (geno
 **Use this workflow for ONT-based assemblies where the WGS accurate reads are Illumina PE**""" ;
     ns1:featureList <http://edamontology.org/operation_0525> ;
     ns1:hasPart "bedtools",
-        "blobtoolkit",
         "busco",
         "bwa-mem2",
         "diamond",
@@ -6121,24 +6120,22 @@ The workflow will get the data and process it to generate genome profiling (geno
     ns1:creator "Diego De Panis",
         "ERGA" ;
     ns1:dateCreated "2024-11-04" ;
-    ns1:dateModified "2026-06-15" ;
-    ns1:description """**Assembly Evaluation for ERGA-BGE Reports**\r
+    ns1:dateModified "2026-12-17" ;
+    ns1:description """The workflow requires the following:\r
 \r
-_One Assembly, HiFi WGS reads + HiC reads_\r
+- Species name (only needed if the FCS-GX contamination screen is switched on)\r
+- Species Taxonomy ID number (only needed for the contamination blob plots)\r
+- BUSCO Lineage\r
+- Expected ploidy\r
+- NCBI Genome assembly accession codes for Hap1/Pri and Hap2/Alt (or the assemblies already in your history)\r
+- WGS accurate reads accession code(s) (or the reads already in your history) and the k-mer length\r
+- NCBI HiC reads accession code(s) (or the HiC reads already in your history)\r
 \r
-The workflow requires the following:\r
-* Species Taxonomy ID number\r
-* NCBI Genome assembly accession code\r
-* BUSCO Lineage\r
-* WGS accurate reads accession code\r
-* NCBI HiC reads accession code\r
+Optional switches: Smudgeplot, FCS-GX contamination screen, contamination blob plots and HiC heatmaps (the HiC mapping quality threshold can also be set).\r
 \r
-The workflow will get the data and process it to generate genome profiling (genomescope, smudgeplot -optional-), assembly stats (gfastats), merqury stats (QV, completeness), BUSCO, snailplot, contamination blobplot, and HiC heatmap.\r
-\r
-**Use this workflow for HiFi- or ONT-based assemblies**""" ;
+The workflow will get the data (from NCBI or from your history) and process it to generate, for the Hap1/Pri and Hap2/Alt assemblies: genome profiling (GenomeScope, Smudgeplot -optional-), assembly stats (gfastats), Merqury stats (QV, completeness), BUSCO, snail plot, contamination blob plot (BlobToolKit, plus FCS-GX -optional-), and HiC heatmaps (25, 50 and 100 kb bins) with the chromap mapping summaries.""" ;
     ns1:featureList <http://edamontology.org/operation_0525> ;
     ns1:hasPart "bedtools",
-        "blobtoolkit",
         "busco",
         "diamond",
         "genomescope_2.0",
@@ -6148,7 +6145,7 @@ The workflow will get the data and process it to generate genome profiling (geno
         "meryl",
         "minimap2",
         "ncbi_datasets",
-        "rseqc",
+        "ncbi_fcs",
         "smudgeplots",
         "sra-tools" ;
     ns1:identifier "1104" ;
@@ -6156,7 +6153,7 @@ The workflow will get the data and process it to generate genome profiling (geno
         "genomics",
         "qc" ;
     ns1:license "MIT" ;
-    ns1:name "Galaxy Workflow ERGA-BGE Genome Report ASM analyses (one-asm Long Reads + HiC)" ;
+    ns1:name "ERGA-BGE Genome Report ASM analyses workflow (hap1/hap2 or pri/alt assemblies)" ;
     ns1:url <https://workflowhub.eu/workflows/1104?version=2> ;
     ns1:version "2" .
 
@@ -12385,14 +12382,14 @@ The authors provided their benchmarking procedure, multi-omics  mix  (momix), as
     ns1:url <https://workflowhub.eu/workflows/126?version=1> ;
     ns1:version "1" .
 
-<https://workflowhub.eu/workflows/1270?version=5> a ns1:ComputationalWorkflow ;
+<https://workflowhub.eu/workflows/1270?version=6> a ns1:ComputationalWorkflow ;
     dcterms:conformsTo <https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE> ;
     ns1:citation "" ;
     ns1:creator "EMBL's European Bioinformatics Institute",
         "Paul Zierep",
         "Rand Zoabi" ;
-    ns1:dateCreated "2026-11-10" ;
-    ns1:dateModified "2026-11-10" ;
+    ns1:dateCreated "2026-12-16" ;
+    ns1:dateModified "2026-12-16" ;
     ns1:description "Classification and visualization of SSU, LSU sequences." ;
     ns1:hasPart "bedtools",
         "biomformat",
@@ -12406,17 +12403,17 @@ The authors provided their benchmarking procedure, multi-omics  mix  (momix), as
     ns1:identifier "1270" ;
     ns1:license "Apache-2.0" ;
     ns1:name "mgnify-amplicon-pipeline-v5-rrna-prediction/main" ;
-    ns1:url <https://workflowhub.eu/workflows/1270?version=5> ;
-    ns1:version "5" .
+    ns1:url <https://workflowhub.eu/workflows/1270?version=6> ;
+    ns1:version "6" .
 
-<https://workflowhub.eu/workflows/1271?version=14> a ns1:ComputationalWorkflow ;
+<https://workflowhub.eu/workflows/1271?version=15> a ns1:ComputationalWorkflow ;
     dcterms:conformsTo <https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE> ;
     ns1:citation "" ;
     ns1:creator "MGnify - EMBL",
         "Paul Zierep",
         "Rand Zoabi" ;
-    ns1:dateCreated "2026-12-09" ;
-    ns1:dateModified "2026-12-09" ;
+    ns1:dateCreated "2026-12-16" ;
+    ns1:dateModified "2026-12-16" ;
     ns1:description "Quality control subworkflow for single-end reads." ;
     ns1:hasPart "fastqc",
         "fastx-toolkit",
@@ -12426,8 +12423,8 @@ The authors provided their benchmarking procedure, multi-omics  mix  (momix), as
     ns1:identifier "1271" ;
     ns1:license "Apache-2.0" ;
     ns1:name "mgnify-amplicon-pipeline-v5-quality-control-single-end/main" ;
-    ns1:url <https://workflowhub.eu/workflows/1271?version=14> ;
-    ns1:version "14" .
+    ns1:url <https://workflowhub.eu/workflows/1271?version=15> ;
+    ns1:version "15" .
 
 <https://workflowhub.eu/workflows/1272?version=14> a ns1:ComputationalWorkflow ;
     dcterms:conformsTo <https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE> ;
@@ -12443,7 +12440,6 @@ The authors provided their benchmarking procedure, multi-omics  mix  (momix), as
         "fastx-toolkit",
         "multiqc",
         "prinseq",
-        "seqprep",
         "trimmomatic" ;
     ns1:identifier "1272" ;
     ns1:license "Apache-2.0" ;
@@ -12451,14 +12447,14 @@ The authors provided their benchmarking procedure, multi-omics  mix  (momix), as
     ns1:url <https://workflowhub.eu/workflows/1272?version=14> ;
     ns1:version "14" .
 
-<https://workflowhub.eu/workflows/1273?version=5> a ns1:ComputationalWorkflow ;
+<https://workflowhub.eu/workflows/1273?version=6> a ns1:ComputationalWorkflow ;
     dcterms:conformsTo <https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE> ;
     ns1:citation "" ;
     ns1:creator "EMBL's European Bioinformatics Institute",
         "Paul Zierep",
         "Rand Zoabi" ;
-    ns1:dateCreated "2026-11-10" ;
-    ns1:dateModified "2026-11-10" ;
+    ns1:dateCreated "2026-12-16" ;
+    ns1:dateModified "2026-12-16" ;
     ns1:description "Classification and visualization of ITS regions." ;
     ns1:hasPart "bedtools",
         "biomformat",
@@ -12468,8 +12464,8 @@ The authors provided their benchmarking procedure, multi-omics  mix  (momix), as
     ns1:identifier "1273" ;
     ns1:license "Apache-2.0" ;
     ns1:name "mgnify-amplicon-pipeline-v5-its/main" ;
-    ns1:url <https://workflowhub.eu/workflows/1273?version=5> ;
-    ns1:version "5" .
+    ns1:url <https://workflowhub.eu/workflows/1273?version=6> ;
+    ns1:version "6" .
 
 <https://workflowhub.eu/workflows/1274?version=16> a ns1:ComputationalWorkflow ;
     dcterms:conformsTo <https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE> ;
@@ -20633,8 +20629,7 @@ This workflows is part of the tutorial [Metatranscriptomics analysis using micro
 **Tutorial Contributor(s)**: [Christine Oger](https://training.galaxyproject.org/training-material/hall-of-fame/ogerdfx/), [Bérénice Batut](https://training.galaxyproject.org/training-material/hall-of-fame/bebatut/), [Helena Rasche](https://training.galaxyproject.org/training-material/hall-of-fame/hexylena/), [Saskia Hiltemann](https://training.galaxyproject.org/training-material/hall-of-fame/shiltemann/), [Paul Zierep](https://training.galaxyproject.org/training-material/hall-of-fame/paulzierep/), [Björn Grüning](https://training.galaxyproject.org/training-material/hall-of-fame/bgruening/)
 
 [![gtn star logo followed by the word workflows](https://training.galaxyproject.org/training-material/assets/branding/gtn-workflows.png)](https://training.galaxyproject.org/training-material/)""" ;
-    ns1:hasPart "combine_metaphlan_and_humann",
-        "humann",
+    ns1:hasPart "humann",
         "humann2" ;
     ns1:identifier "1447" ;
     ns1:keywords "asaim",
@@ -28244,24 +28239,29 @@ This workflows is part of the tutorial [Making sense of a newly assembled genome
     ns1:url <https://workflowhub.eu/workflows/1638?version=1> ;
     ns1:version "1" .
 
-<https://workflowhub.eu/workflows/1639?version=1> a ns1:ComputationalWorkflow ;
+<https://workflowhub.eu/workflows/1639?version=2> a ns1:ComputationalWorkflow ;
     dcterms:conformsTo <https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE> ;
     ns1:citation "" ;
-    ns1:dateCreated "2025-06-02" ;
-    ns1:dateModified "2025-06-02" ;
-    ns1:description """Microbial Variant Calling
-
-## Associated Tutorial
+    ns1:dateCreated "2026-12-14" ;
+    ns1:dateModified "2026-12-14" ;
+    ns1:description """## Associated Tutorial
 
 This workflows is part of the tutorial [Microbial Variant Calling](https://training.galaxyproject.org/training-material/topics/variant-analysis/tutorials/microbial-variants/tutorial.html), available in the [GTN](https://training.galaxyproject.org)
 
 ## Features
 
-* Includes [Galaxy Workflow Tests](https://training.galaxyproject.org/training-material/faqs/gtn/workflow_run_test.html)
+* Includes [Galaxy Workflow Tests](https://training.galaxyproject.org/training-material/faqs/gtn/gtn_workflow_testing.html)
+* Includes a [Galaxy Workflow Report](https://training.galaxyproject.org/training-material/faqs/galaxy/workflows_report_view.html)
 
 ## Thanks to...
 
+**Workflow Author(s)**: Tristan Reynolds
+
 **Tutorial Author(s)**: [Anna Syme](https://training.galaxyproject.org/training-material/hall-of-fame/annasyme/), [Simon Gladman](https://training.galaxyproject.org/training-material/hall-of-fame/slugger70/), [Torsten Seemann](https://training.galaxyproject.org/training-material/hall-of-fame/tseemann/)
+
+**Tutorial Contributor(s)**: [Tristan Reynolds](https://training.galaxyproject.org/training-material/hall-of-fame/tflowers15/), [Jennifer Hillman-Jackson](https://training.galaxyproject.org/training-material/hall-of-fame/jennaj/), [Helena Rasche](https://training.galaxyproject.org/training-material/hall-of-fame/hexylena/), [Björn Grüning](https://training.galaxyproject.org/training-material/hall-of-fame/bgruening/), [Saskia Hiltemann](https://training.galaxyproject.org/training-material/hall-of-fame/shiltemann/), [Bérénice Batut](https://training.galaxyproject.org/training-material/hall-of-fame/bebatut/), [Anthony Bretaudeau](https://training.galaxyproject.org/training-material/hall-of-fame/abretaud/), [Nicola Soranzo](https://training.galaxyproject.org/training-material/hall-of-fame/nsoranzo/), [Simon Gladman](https://training.galaxyproject.org/training-material/hall-of-fame/slugger70/), [Peter van Heusden](https://training.galaxyproject.org/training-material/hall-of-fame/pvanheus/), [Niall Beard](https://training.galaxyproject.org/training-material/hall-of-fame/njall/), [Maria Doyle](https://training.galaxyproject.org/training-material/hall-of-fame/mblue9/)
+
+**Funder(s)**: [The University of Melbourne](https://training.galaxyproject.org/training-material/hall-of-fame/unimelb/), [Melbourne Bioinformatics](https://training.galaxyproject.org/training-material/hall-of-fame/melbournebioinformatics/), [Australian BioCommons](https://training.galaxyproject.org/training-material/hall-of-fame/AustralianBioCommons/)
 
 [![gtn star logo followed by the word workflows](https://training.galaxyproject.org/training-material/assets/branding/gtn-workflows.png)](https://training.galaxyproject.org/training-material/)""" ;
     ns1:hasPart "jbrowse",
@@ -28272,8 +28272,8 @@ This workflows is part of the tutorial [Microbial Variant Calling](https://train
         "variant-analysis" ;
     ns1:license "CC-BY-4.0" ;
     ns1:name "Microbial Variant Calling" ;
-    ns1:url <https://workflowhub.eu/workflows/1639?version=1> ;
-    ns1:version "1" .
+    ns1:url <https://workflowhub.eu/workflows/1639?version=2> ;
+    ns1:version "2" .
 
 <https://workflowhub.eu/workflows/1640?version=1> a ns1:ComputationalWorkflow ;
     dcterms:conformsTo <https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE> ;
@@ -28335,7 +28335,6 @@ This workflows is part of the tutorial [ERGA post-assembly QC](https://training.
 
 [![gtn star logo followed by the word workflows](https://training.galaxyproject.org/training-material/assets/branding/gtn-workflows.png)](https://training.galaxyproject.org/training-material/)""" ;
     ns1:hasPart "bandage",
-        "blobtoolkit",
         "busco",
         "bwa-mem2",
         "diamond",
@@ -28956,27 +28955,29 @@ This workflows is part of the tutorial [Virtual screening of the SARS-CoV-2 main
     ns1:url <https://workflowhub.eu/workflows/1658?version=1> ;
     ns1:version "1" .
 
-<https://workflowhub.eu/workflows/1659?version=1> a ns1:ComputationalWorkflow ;
+<https://workflowhub.eu/workflows/1659?version=2> a ns1:ComputationalWorkflow ;
     dcterms:conformsTo <https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE> ;
     ns1:citation "" ;
-    ns1:dateCreated "2025-06-02" ;
-    ns1:dateModified "2025-06-02" ;
-    ns1:description """Calling variants in non-diploid systems
-
-## Associated Tutorial
+    ns1:dateCreated "2026-12-14" ;
+    ns1:dateModified "2026-12-14" ;
+    ns1:description """## Associated Tutorial
 
 This workflows is part of the tutorial [Calling variants in non-diploid systems](https://training.galaxyproject.org/training-material/topics/variant-analysis/tutorials/non-dip/tutorial.html), available in the [GTN](https://training.galaxyproject.org)
 
 ## Features
 
-* Includes [Galaxy Workflow Tests](https://training.galaxyproject.org/training-material/faqs/gtn/workflow_run_test.html)
+* Includes [Galaxy Workflow Tests](https://training.galaxyproject.org/training-material/faqs/gtn/gtn_workflow_testing.html)
 * Includes a [Galaxy Workflow Report](https://training.galaxyproject.org/training-material/faqs/galaxy/workflows_report_view.html)
 
 ## Thanks to...
 
-**Workflow Author(s)**: Anton Nekrutenko, Alex Ostrovsky
+**Workflow Author(s)**: Tristan Reynolds, Anton Nekrutenko, Alex Ostrovsky
 
 **Tutorial Author(s)**: [Anton Nekrutenko](https://training.galaxyproject.org/training-material/hall-of-fame/nekrut/), [Alex Ostrovsky](https://training.galaxyproject.org/training-material/hall-of-fame/astrovsky01/)
+
+**Tutorial Contributor(s)**: [Tristan Reynolds](https://training.galaxyproject.org/training-material/hall-of-fame/tflowers15/), [Björn Grüning](https://training.galaxyproject.org/training-material/hall-of-fame/bgruening/), [Saskia Hiltemann](https://training.galaxyproject.org/training-material/hall-of-fame/shiltemann/), [Bérénice Batut](https://training.galaxyproject.org/training-material/hall-of-fame/bebatut/), [Nicola Soranzo](https://training.galaxyproject.org/training-material/hall-of-fame/nsoranzo/), [Gildas Le Corguillé](https://training.galaxyproject.org/training-material/hall-of-fame/lecorguille/), [Alex Ostrovsky](https://training.galaxyproject.org/training-material/hall-of-fame/astrovsky01/), [Mélanie Pétéra](https://training.galaxyproject.org/training-material/hall-of-fame/melpetera/), [Nate Coraor](https://training.galaxyproject.org/training-material/hall-of-fame/natefoo/), [Anton Nekrutenko](https://training.galaxyproject.org/training-material/hall-of-fame/nekrut/), [William Durand](https://training.galaxyproject.org/training-material/hall-of-fame/willdurand/), [Vijay](https://training.galaxyproject.org/training-material/hall-of-fame/nvk747/), [Niall Beard](https://training.galaxyproject.org/training-material/hall-of-fame/njall/), [Helena Rasche](https://training.galaxyproject.org/training-material/hall-of-fame/hexylena/)
+
+**Funder(s)**: [The University of Melbourne](https://training.galaxyproject.org/training-material/hall-of-fame/unimelb/), [Melbourne Bioinformatics](https://training.galaxyproject.org/training-material/hall-of-fame/melbournebioinformatics/), [Australian BioCommons](https://training.galaxyproject.org/training-material/hall-of-fame/AustralianBioCommons/)
 
 [![gtn star logo followed by the word workflows](https://training.galaxyproject.org/training-material/assets/branding/gtn-workflows.png)](https://training.galaxyproject.org/training-material/)""" ;
     ns1:hasPart "bamtools",
@@ -28988,10 +28989,10 @@ This workflows is part of the tutorial [Calling variants in non-diploid systems]
     ns1:keywords "galaxy",
         "gtn",
         "variant-analysis" ;
-    ns1:license "AGPL-3.0-or-later" ;
+    ns1:license "CC-BY-4.0" ;
     ns1:name "Calling variants in non-diploid systems" ;
-    ns1:url <https://workflowhub.eu/workflows/1659?version=1> ;
-    ns1:version "1" .
+    ns1:url <https://workflowhub.eu/workflows/1659?version=2> ;
+    ns1:version "2" .
 
 <https://workflowhub.eu/workflows/1660?version=1> a ns1:ComputationalWorkflow ;
     dcterms:conformsTo <https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE> ;
@@ -30776,7 +30777,7 @@ This workflows is part of the tutorial [Regional GAM](https://training.galaxypro
     dcterms:conformsTo <https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE> ;
     ns1:citation "" ;
     ns1:dateCreated "2026-12-07" ;
-    ns1:dateModified "2026-12-07" ;
+    ns1:dateModified "2026-12-14" ;
     ns1:description """Reference-based RNA-Seq data analysis
 
 ## Associated Tutorial
@@ -36484,7 +36485,6 @@ This workflows is part of the tutorial [MGnify v5.0 Amplicon Pipeline](https://t
         "fastx-toolkit",
         "multiqc",
         "prinseq",
-        "seqprep",
         "trimmomatic" ;
     ns1:identifier "1854" ;
     ns1:keywords "amplicon",
@@ -41437,7 +41437,6 @@ This workflows is part of the tutorial [Hybrid genome assembly - Nanopore and Il
 
 [![gtn star logo followed by the word workflows](https://training.galaxyproject.org/training-material/assets/branding/gtn-workflows.png)](https://training.galaxyproject.org/training-material/)""" ;
     ns1:hasPart "busco",
-        "flye",
         "multiqc",
         "pilon",
         "quast",
@@ -41937,37 +41936,37 @@ Please visit the [GitHub repository](https://github.com/Sydney-Informatics-Hub/s
     ns1:url <https://workflowhub.eu/workflows/2024?version=10> ;
     ns1:version "10" .
 
-<https://workflowhub.eu/workflows/2025?version=7> a ns1:ComputationalWorkflow ;
+<https://workflowhub.eu/workflows/2025?version=8> a ns1:ComputationalWorkflow ;
     dcterms:conformsTo <https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE> ;
     ns1:citation "" ;
     ns1:creator "Bérénice Batut",
         "Paul Zierep" ;
-    ns1:dateCreated "2026-10-24" ;
-    ns1:dateModified "2026-10-24" ;
+    ns1:dateCreated "2026-12-17" ;
+    ns1:dateModified "2026-12-17" ;
     ns1:description "This workflow performs quality control and trimming on paired-end Illumina fastq(.gz) files using fastp and aggregates the quality control reports with MultiQC" ;
     ns1:hasPart "fastp",
         "multiqc" ;
     ns1:identifier "2025" ;
     ns1:license "MIT" ;
     ns1:name "short-read-qc-trimming/main" ;
-    ns1:url <https://workflowhub.eu/workflows/2025?version=7> ;
-    ns1:version "7" .
+    ns1:url <https://workflowhub.eu/workflows/2025?version=8> ;
+    ns1:version "8" .
 
-<https://workflowhub.eu/workflows/2026?version=7> a ns1:ComputationalWorkflow ;
+<https://workflowhub.eu/workflows/2026?version=8> a ns1:ComputationalWorkflow ;
     dcterms:conformsTo <https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE> ;
     ns1:citation "" ;
     ns1:creator "Bérénice Batut",
         "Paul Zierep" ;
-    ns1:dateCreated "2026-10-24" ;
-    ns1:dateModified "2026-10-24" ;
+    ns1:dateCreated "2026-12-17" ;
+    ns1:dateModified "2026-12-17" ;
     ns1:description "This workflow takes paired-end Illumina fastq(.gz) files and runs Bowtie to map the reads against a reference genome (human, by default) and keep only the reads that do not align. MultiQC is used to aggregate the mapping reports." ;
     ns1:hasPart "bowtie2",
         "multiqc" ;
     ns1:identifier "2026" ;
     ns1:license "MIT" ;
     ns1:name "host-contamination-removal-short-reads/main" ;
-    ns1:url <https://workflowhub.eu/workflows/2026?version=7> ;
-    ns1:version "7" .
+    ns1:url <https://workflowhub.eu/workflows/2026?version=8> ;
+    ns1:version "8" .
 
 <https://workflowhub.eu/workflows/2027?version=6> a ns1:ComputationalWorkflow ;
     dcterms:conformsTo <https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE> ;
@@ -53369,7 +53368,6 @@ Please cite this pipeline using the following DOI: [10.48546/workflowhub.workflo
     ns1:dateModified "2026-10-21" ;
     ns1:description "Post-curation processing workflow for VGP assemblies. Takes a curated AGP file and combined haplotype FASTA, splits by haplotype, applies curation, assigns chromosome names, renames and reorients hap2 to match hap1, then generates QC outputs including Compleasm, Pretext maps, telomere analysis, and coverage tracks." ;
     ns1:hasPart "cutadapt",
-        "gfastats",
         "jbrowse_2" ;
     ns1:identifier "2180" ;
     ns1:license "MIT" ;
@@ -61451,7 +61449,6 @@ This workflows is part of the tutorial [Comparing ligand-binding site prediction
 **Tutorial Author(s)**: [Amirhossein Naghsh Nilchi](https://training.galaxyproject.org/training-material/hall-of-fame/Nilchia/), [Omid Mokhtari](https://training.galaxyproject.org/training-material/hall-of-fame/amisteromid/)
 
 [![gtn star logo followed by the word workflows](https://training.galaxyproject.org/training-material/assets/branding/gtn-workflows.png)](https://training.galaxyproject.org/training-material/)""" ;
-    ns1:hasPart "simorgh" ;
     ns1:identifier "2319" ;
     ns1:keywords "galaxy",
         "gtn" ;
@@ -69922,6 +69919,675 @@ nf-core/spatialaxe team. Its license text is the same as this repository's\r
     ns1:license "MIT" ;
     ns1:name "nf-xenium" ;
     ns1:url <https://workflowhub.eu/workflows/2420?version=1> ;
+    ns1:version "1" .
+
+<https://workflowhub.eu/workflows/2421?version=1> a ns1:ComputationalWorkflow ;
+    dcterms:conformsTo <https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE> ;
+    ns1:citation "" ;
+    ns1:creator "Christian Dominguez Dalmases" ;
+    ns1:dateCreated "2026-12-15" ;
+    ns1:dateModified "2026-12-15" ;
+    ns1:description """Screens a ligand library against a protein sequence with Boltz-2, which co-folds each protein-ligand pair and predicts binding affinity, then ranks the ligands into a shortlist.
+
+A Horus workflow: one `workflow.yaml` that runs with the open-source [horus-runtime](https://github.com/temple-compute/horus-runtime) on a laptop or a Slurm cluster, or from the browser on [Horus](https://os.templecompute.com/library/boltz-2-virtual-screening-ed4294).
+
+Source, example inputs and README: https://github.com/temple-compute/pantheon/tree/main/workflows/drug-discovery/w01-boltz2-virtual-screening""" ;
+    ns1:identifier "2421" ;
+    ns1:keywords "binding affinity",
+        "boltz-2",
+        "drug discovery",
+        "horus",
+        "virtual screening" ;
+    ns1:license "MIT" ;
+    ns1:name "Boltz-2 Virtual Screening" ;
+    ns1:url <https://workflowhub.eu/workflows/2421?version=1> ;
+    ns1:version "1" .
+
+<https://workflowhub.eu/workflows/2422?version=1> a ns1:ComputationalWorkflow ;
+    dcterms:conformsTo <https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE> ;
+    ns1:citation "" ;
+    ns1:creator "Christian Dominguez Dalmases" ;
+    ns1:dateCreated "2026-12-15" ;
+    ns1:dateModified "2026-12-15" ;
+    ns1:description """Finds cryptic binding pockets in a protein (uploaded or fetched by PDB ID) across a generated conformational ensemble with Lacuna, ranked in an interactive report.
+
+A Horus workflow: one `workflow.yaml` that runs with the open-source [horus-runtime](https://github.com/temple-compute/horus-runtime) on a laptop or a Slurm cluster, or from the browser on [Horus](https://os.templecompute.com/library/lacuna-cryptic-pocket-discovery-2500e2).
+
+Source, example inputs and README: https://github.com/temple-compute/pantheon/tree/main/workflows/drug-discovery/w06-lacuna-cryptic-pocket-discovery""" ;
+    ns1:identifier "2422" ;
+    ns1:keywords "binding sites",
+        "cryptic pockets",
+        "drug discovery",
+        "horus",
+        "lacuna" ;
+    ns1:license "MIT" ;
+    ns1:name "Lacuna Cryptic Pocket Discovery" ;
+    ns1:url <https://workflowhub.eu/workflows/2422?version=1> ;
+    ns1:version "1" .
+
+<https://workflowhub.eu/workflows/2423?version=1> a ns1:ComputationalWorkflow ;
+    dcterms:conformsTo <https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE> ;
+    ns1:citation "" ;
+    ns1:creator "Christian Dominguez Dalmases" ;
+    ns1:dateCreated "2026-12-15" ;
+    ns1:dateModified "2026-12-15" ;
+    ns1:description """Finds cryptic pockets in a protein with Lacuna, boxes the pocket you pick and docks a ligand library into it with AutoDock Vina, one parallel job per ligand.
+
+A Horus workflow: one `workflow.yaml` that runs with the open-source [horus-runtime](https://github.com/temple-compute/horus-runtime) on a laptop or a Slurm cluster, or from the browser on [Horus](https://os.templecompute.com/library/lacuna-autodock-vina-docking-e3d0a1).
+
+Source, example inputs and README: https://github.com/temple-compute/pantheon/tree/main/workflows/drug-discovery/w07-lacuna-vina-docking""" ;
+    ns1:identifier "2423" ;
+    ns1:keywords "autodock vina",
+        "docking",
+        "drug discovery",
+        "horus",
+        "lacuna" ;
+    ns1:license "MIT" ;
+    ns1:name "Lacuna + AutoDock Vina Docking" ;
+    ns1:url <https://workflowhub.eu/workflows/2423?version=1> ;
+    ns1:version "1" .
+
+<https://workflowhub.eu/workflows/2424?version=1> a ns1:ComputationalWorkflow ;
+    dcterms:conformsTo <https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE> ;
+    ns1:applicationSubCategory <http://edamontology.org/topic_3337>,
+        <http://edamontology.org/topic_3379> ;
+    ns1:citation "" ;
+    ns1:creator "Christian Coffman",
+        "Saonli Basu, Kody DeGolier, Kelly A Duffy, Michael Anderson, Hai Long Tran, Eric Feczko" ;
+    ns1:dateCreated "2026-12-15" ;
+    ns1:dateModified "2026-12-15" ;
+    ns1:description """<p align="center">\r
+  <i>  A quality control pipeline for genomics data developed by the Masonic Institute of the Developing Brain at the University of Minnesota.</a></i>\r
+  <br/>\r
+</p>\r
+\r
+![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)\r
+![R](https://img.shields.io/badge/r-%23276DC3.svg?style=for-the-badge&logo=r&logoColor=white)\r
+![Shell Script](https://img.shields.io/badge/shell_script-%23121011.svg?style=for-the-badge&logo=gnu-bash&logoColor=white)\r
+[![Documentation](https://img.shields.io/badge/docs-readthedocs-blue?style=for-the-badge&logo=readthedocs)](https://gdcgenomicsqc.readthedocs.io/en/latest/)\r
+[![CI](https://img.shields.io/github/actions/workflow/status/UMN-GDC/GDCGenomicsQC/ci.yml?branch=main&style=for-the-badge&logo=githubactions)](https://github.com/UMN-GDC/GDCGenomicsQC/actions/workflows/ci.yml)\r
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)\r
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24493478.svg?style=for-the-badge)](https://doi.org/10.5281/zenodo.24493478)\r
+[![Release](https://img.shields.io/github/v/release/UMN-GDC/GDCGenomicsQC?style=for-the-badge&logo=github)](https://github.com/UMN-GDC/GDCGenomicsQC/releases)\r
+[![RRID](https://img.shields.io/badge/RRID-SCR_029468-blue?style=for-the-badge)](https://scicrunch.org/resources/data/record/nlx_154697-1/SCR_029468/view)\r
+[![bio.tools](https://img.shields.io/badge/bio.tools-GDCGenomicsQC-blue?style=for-the-badge)](https://bio.tools/gdcgenomicsqc)\r
+\r
+A quality control pipeline for genomics data developed by the Masonic Institute of the Developing Brain at the University of Minnesota. The pipeline is built utilizing [Plink](https://www.cog-genomics.org/plink/), [Liftover](https://genome.ucsc.edu/cgi-bin/hgLiftOver), [R-language](https://www.r-project.org/), [Python](https://www.python.org/), and [bash](https://www.gnu.org/software/bash/), and  housed in a [Docker image](https://hub.docker.com/_/docker). The steps in the pipeline are detailed [here](https://gdcgenomicsqc.readthedocs.io/en/latest/)\r
+\r
+## Quick Start\r
+\r
+Choose the installation method that matches your environment:\r
+\r
+<details>\r
+<summary><b>HPC with Module (MSI/UMN) - Recommended</b></summary>\r
+\r
+```bash\r
+# Load the module\r
+module use /projects/standard/gdc/public/envs/GDCGenomicsQC/envs\r
+module load gdcgenomicsqc\r
+\r
+# Set up Snakemake (if not already available)\r
+conda config --add envs_dirs /projects/standard/gdc/public/envs\r
+conda activate snakemake\r
+\r
+# Clone and run\r
+git clone https://github.com/UMN-GDC/GDCGenomicsQC.git\r
+cd GDCGenomicsQC/workflow\r
+snakemake --profile ../profiles/sandbox --configfile /path/to/your/config.yaml\r
+```\r
+</details>\r
+\r
+<details>\r
+<summary><b>HPC without Module</b></summary>\r
+\r
+```bash\r
+# Clone the repository\r
+git clone https://github.com/UMN-GDC/GDCGenomicsQC.git\r
+cd GDCGenomicsQC\r
+\r
+# Set up Snakemake environment\r
+conda env create -n snakemake -f envs/snakemake.yml\r
+conda activate snakemake\r
+\r
+# Run with HPC profile\r
+cd workflow\r
+snakemake --profile ../profiles/hpc --configfile /path/to/your/config.yaml\r
+```\r
+</details>\r
+\r
+<details>\r
+<summary><b>Interactive/Local</b></summary>\r
+\r
+```bash\r
+# Clone the repository\r
+git clone https://github.com/UMN-GDC/GDCGenomicsQC.git\r
+cd GDCGenomicsQC\r
+\r
+# Set up Snakemake environment\r
+conda env create -n snakemake -f envs/snakemake.yml\r
+conda activate snakemake\r
+\r
+# Run interactively\r
+cd workflow\r
+snakemake --cores=4 --use-conda --configfile /path/to/your/config.yaml\r
+```\r
+</details>\r
+\r
+<details>\r
+<summary><b>Singularity/Apptainer Only</b></summary>\r
+\r
+```bash\r
+# Install Snakemake via pip\r
+pip install snakemake snakemake-executor-plugin-slurm\r
+\r
+# Clone the repository\r
+git clone https://github.com/UMN-GDC/GDCGenomicsQC.git\r
+cd GDCGenomicsQC\r
+\r
+# Run with Singularity\r
+cd workflow\r
+snakemake --use-singularity --profile ../profiles/hpc --configfile /path/to/your/config.yaml\r
+```\r
+</details>\r
+\r
+---\r
+\r
+## Features\r
+- State-of-the-art genomics quality control pipeline\r
+    - Assesses relatedness\r
+    - Assess global and local ancestry\r
+    - Controls for relatedness and genetic ancestry in QC steps\r
+    - SNP-heritability methods for multiple ancestries\r
+    - PRS methods for multiple ancestries\r
+    - Easy extensibility, reproducibility, and modularity\r
+\r
+- Workflow management with [Snakemake](https://snakemake.github.io/)\r
+    - Smart execution of workflow steps\r
+        - Specify desired output and Snakemake will back-construct necessary steps to create it\r
+    - Controlled conda environments automatically handled \r
+    - Controlled containers automatically handled (under construction)\r
+    - Workflow handling on local computers and with SLURM scheduling\r
+    - Automated report generation\r
+\r
+\r
+# Usage \r
+Requirements:\r
+- Access to HPC computing resources with SLURM scheduler (though it can still run in any terminal , just --executor slurm won't function).\r
+- Snakemake\r
+    - Can be installed with `conda env create -n snakemake snakemake snakemake-executor-plugin-slurm conda`\r
+	- If you are running on MSI at UMN this environment already exists and you won't need to reinstall it \r
+	- You can simply add the list of GDC conda envs by running `conda config --add envs_dirs /projects/standard/gdc/public/envs`\r
+    - this installs the conda environment called snakemake\r
+    - Activate conda env: `conda activate snakemake`\r
+\r
+## Installation\r
+\r
+```shell\r
+git clone https://github.com/UMN-GDC/GDCGenomicsQC.git\r
+cd GDCGenomicsQC\r
+conda env create -n snakemake snakemake snakemake-executor-plugin-slurm\r
+```\r
+\r
+## Using Snakemake workflows\r
+- update config files as necessary (located at `config/config.yaml`)\r
+    - Update Inputs and outputs and methods details as desired\r
+    - updated SLURM group name for accounting purposes\r
+- Validate your configuration against the schema:\r
+  ```bash\r
+  snakemake --validate --configfile config/config.yaml\r
+  ```\r
+- Snakemake expects you to execute from `GDCGenomicsQC/workflow` \r
+- Run the desired workflow (by default looks in `config/config.yaml`) using the `--configfile=<path/to/confi.yaml/` flag\r
+\r
+To have SLURM dispatch it without dependency on your terminal being open these snakemake calls can be called in a SLURM script.\r
+ An example is stored at workflow/example.SLURM\r
+\r
+### Running on a New HPC (No Module Available)\r
+\r
+If you're on an HPC system that doesn't have the GDCGenomicsQC module installed, you'll need to set it up manually:\r
+\r
+#### 1. Clone the Repository\r
+```bash\r
+git clone https://github.com/UMN-GDC/GDCGenomicsQC.git\r
+cd GDCGenomicsQC\r
+```\r
+\r
+#### 2. Set Up Snakemake Environment\r
+```bash\r
+# Option A: Create a conda/mamba environment\r
+conda env create -n snakemake snakemake snakemake-executor-plugin-slurm\r
+conda activate snakemake\r
+\r
+# Option B: Use existing snakemake if available\r
+module load snakemake\r
+```\r
+\r
+#### 3. Configure and Run\r
+\r
+**Option A: Standard HPC profile (requires internet):**\r
+```bash\r
+cd GDCGenomicsQC/workflow\r
+snakemake --profile ../profiles/hpc --configfile /path/to/your/config.yaml\r
+```\r
+\r
+**Option B: Sandbox profile (if pre-cached images available):**\r
+```bash\r
+cd GDCGenomicsQC/workflow\r
+snakemake --profile ../profiles/sandbox --configfile /path/to/your/config.yaml\r
+```\r
+\r
+**Option C: Interactive profile (for testing):**\r
+```bash\r
+cd GDCGenomicsQC/workflow\r
+snakemake --profile ../profiles/interactive --configfile /path/to/your/config.yaml\r
+```\r
+\r
+#### Requesting Module Installation\r
+\r
+If you'd like the module installed system-wide, contact your HPC administrators with:\r
+- The path to the repository: `/path/to/GDCGenomicsQC`\r
+- The module location: `/path/to/GDCGenomicsQC/envs/gdcgenomicsqc`\r
+- The wrapper script: `/path/to/GDCGenomicsQC/envs/bin/gdcgenomicsqc`\r
+\r
+## Detailed usage \r
+After cloning this repository the steps to run this pipeline are as follows:\r
+1.	To run pipeline with SLURM scheduler (reccomended): `snakemake --profile=../profiles/hpc`\r
+2.	To run pipeline interactively: `snakemake --profile=../profiles/interactive`\r
+\r
+These profiles specify using the singularity images (`--use-singularity`), but if desired you can run them with the `--use-conda` flag, which will construct and cache the conda envs locally. Just note that this does not work well with SLURM schedulers (`--executor slurm`), but will work fine when running interactively.\r
+\r
+### Sandbox Profile (Offline/Isolated Environment)\r
+\r
+The `sandbox` profile is designed for environments with limited or no internet access. It uses a pre-cached set of Singularity images stored in a shared location.\r
+\r
+#### Installation\r
+\r
+1. **First-time setup** (requires internet to cache images):\r
+   ```bash\r
+   cd GDCGenomicsQC/workflow\r
+   snakemake --profile ../profiles/sandbox -n\r
+   ```\r
+\r
+   This will pull all required Singularity images to the cache at `/scratch.global/GDC/singularityimages/`.\r
+\r
+2. **Configure module** (optional, for easier access):\r
+   ```bash\r
+   # If using the module file from the repo:\r
+   module use /path/to/GDCGenomicsQC/envs\r
+   module load gdcgenomicsqc\r
+   ```\r
+\r
+#### Running with Sandbox Profile\r
+\r
+**Using the module (recommended):**\r
+```bash\r
+module use /path/to/GDCGenomicsQC/envs\r
+module load gdcgenomicsqc\r
+\r
+# Verify environment is set up\r
+echo $SINGULARITY_CACHEDIR\r
+echo $SNAKEMAKE_SINGULARITY_PREFIX\r
+\r
+# Run from any directory - --directory is set automatically\r
+gdcgenomicsqc --configfile /path/to/your/config.yaml\r
+```\r
+\r
+**Without module:**\r
+```bash\r
+cd GDCGenomicsQC/workflow\r
+snakemake --profile ../profiles/sandbox --configfile /path/to/your/config.yaml\r
+```\r
+\r
+#### Comparison: Sandbox vs HPC/Interactive vs New HPC\r
+\r
+| Feature | Sandbox | HPC | New HPC (No Module) | Interactive |\r
+|---------|---------|-----|---------------------|-------------|\r
+| Container cache | Pre-cached at `/scratch.global/GDC/singularityimages` | Downloads on demand | Downloads on demand | Downloads on demand |\r
+| Internet required | No (after initial setup) | Yes | Yes | Yes |\r
+| Profile location | `profiles/sandbox` | `profiles/hpc` | `profiles/hpc` or `profiles/sandbox` | `profiles/interactive` |\r
+| Use case | Offline/air-gapped systems | Standard HPC runs | Fresh HPC without module | Local testing |\r
+| Module available | Yes (`gdcgenomicsqc`) | Yes (system) | No - manual setup required | No |\r
+| Setup required | Clone repo, run once to cache | Clone repo | Clone + create conda env | Clone + create conda env |\r
+\r
+**Setup time comparison:**\r
+- **Sandbox**: ~5 min initial setup + first run to cache (internet required), then offline\r
+- **HPC (with module)**: ~2 min to load module\r
+- **New HPC (no module)**: ~10-15 min (clone + conda setup)\r
+- **Interactive**: ~10-15 min (clone + conda setup)\r
+\r
+**Switching between profiles:**\r
+```bash\r
+# Use sandbox (offline)\r
+snakemake --profile ../profiles/sandbox ...\r
+\r
+# Use HPC (standard)\r
+snakemake --profile ../profiles/hpc ...\r
+\r
+# Use interactive (local)\r
+snakemake --profile ../profiles/interactive ...\r
+```\r
+ - `--configfile </path/to/configfile>` path to .yaml configuring your desired run\r
+ - to execute it somewhere else add these flags `--directory /path/to/GDCGenomicsQC/workflow --snakefile /path/to/GDCGenomicsQC/workflow/Snakefile`\r
+ - For older versions of snakemake (if you dindn't install conda env create snakame as specified above) run with a slurm scheduler by appending `--cluster "sbatch --parsable"`\r
+ - `--jobs` maximum number of slurm jobs to submit at once. If this is smaller that 22, note that steps that run per autosomal chromosome will be submitted sequentially in phases\r
+ - `<Rule Name>` if you only want to run specific aspects of the pipeline you can specify the rule you want to run through\r
+    - Initial_QC\r
+    - PCA\r
+    - RFMIX\r
+ - `--report --report-stylesheet /path/to/GDCGenomicsQC/report/stylesheet.css` tells snakemake to create a summary .html report at `GDCGenomicsQC/workflow/report.html`\r
+\r
+### Recommended calls\r
+\r
+An example batch job is included at `workflow/example.SLURM` for easier adaptation to your workflow. If available, we reccomend letting SLURM handle the disbatching and generating a report.\r
+\r
+```bash\r
+snakemake --profile=../profiles/hpc \\\r
+    --report --report-stylesheet /path/to/GDCGenomicsQC/report/stylesheet.css \\\r
+    --configfile </path/to/config.yaml> --directory </path/to/GDCGenomicsQC/workflow> --snakefile </path/to/GDCGenomicsQC/workflow/Snakefile>\r
+```\r
+\r
+For local execution\r
+```bash\r
+snakemake --cores=4 --use-conda \\\r
+    --configfile </path/to/config.yaml> --directory </path/to/GDCGenomicsQC/workflow> --snakefile </path/to/GDCGenomicsQC/workflow/Snakefile>\r
+```\r
+\r
+\r
+For running upt a to a certain point (i.e. PCA)\r
+```bash\r
+snakemake --cores=4 --use-conda \\\r
+    --configfile </path/to/config.yaml> --directory </path/to/GDCGenomicsQC/workflow> --snakefile </path/to/GDCGenomicsQC/workflow/Snakefile> \\\r
+    PCA\r
+```\r
+\r
+As of recent Snakemake bug report this has been incorporated into the `hpc` profile and might be removed in future versions\r
+```bash\r
+snakemake --executor=slurm --use-singularity --local-storage $(pwd)/.snakemake/storage\r
+```\r
+\r
+\r
+## Configuration\r
+Details for each specific project are configured in a .yaml file. An example is provided in `GDCGenomicsQC/config/config.yaml`\r
+\r
+### Core Parameters\r
+```yaml\r
+INPUT_FILE: "/path/to/input/vcf"\r
+OUT_DIR: "/path/to/output"    # Must be full absolute path; no ~ or $HOME\r
+REF: "/path/to/reference"\r
+vcf_template: "/path/to/vcf_template_chr{chr}.vcf.gz"\r
+local-storage-prefix: "/path/to/.snakemake/storage"\r
+```\r
+\r
+### QC Options\r
+```yaml\r
+relatedness:\r
+    method: "0"  # 0=assume unrelated, 1=KING, 2=PRIMUS\r
+\r
+SEX_CHECK: false\r
+GRM: true  # Generate genetic relationship matrix\r
+\r
+thin: true  # Thin input data\r
+```\r
+\r
+### Data Subsetting\r
+\r
+You can subset samples and variants at the very start of the pipeline:\r
+\r
+```yaml\r
+keep_samples: "/path/to/sample_iids.txt"    # One IID per line — only these samples kept\r
+keep_variants: "/path/to/variant_ids.txt"   # One variant ID per line — only these variants kept\r
+```\r
+\r
+Samples and variants listed in these files are kept throughout the pipeline. Applied on top of ancestry-specific keep files (intersection).\r
+\r
+### Ancestry Estimation\r
+```yaml\r
+ancestry:\r
+    threshold: 0.8        # Minimum ancestry proportion\r
+    model: "pca"          # Options: pca, umap, vae, rfmix\r
+    pca_estimation: "projection"  # "projection" (default, PCA on ref only) or "joint" (merged ref+study PCA)\r
+\r
+    # Optional: bypass ancestry prediction entirely with your own labels\r
+    ancestry_file: "/path/to/ancestry_labels.tsv"   # Tab-separated, two columns: IID, ancestry_label\r
+    ancestry_file_sep: "\\t"                          # Column separator (default: tab)\r
+    ancestry_file_col: null                          # Column name or 0-based index for labels\r
+\r
+internalPCA:\r
+    plot: true\r
+    color_by: null  # Column to color by (e.g., "ancestry", "sex")\r
+    phenotype_file: null\r
+```\r
+\r
+### Local Ancestry (RFMIX or Gnomix)\r
+```yaml\r
+localAncestry:\r
+  method: "rfmix"  # "rfmix" (default) or "gnomix"\r
+  RFMIX: true      # Legacy flag; implied by method: "rfmix"\r
+  test: true\r
+  thin_subjects: 0.1\r
+  figures: "figures"\r
+```\r
+\r
+### Phenotype Simulation\r
+```yaml\r
+phenotypeSimulation:\r
+    enabled: true\r
+    ancestries: ["AFR", "EUR"]\r
+    simulations:\r
+        - name: "sim1"\r
+          corr_matrix: [[1.0, 0.8], [0.8, 1.0]]\r
+          n_sims: 10\r
+          heritability: 0.4\r
+          maf: 0.05\r
+          seed: 42\r
+          skip_thinning: true\r
+```\r
+\r
+### SNP Heritability\r
+```yaml\r
+snpHerit:\r
+    pheno: null  # Path to phenotype file (required)\r
+    covar: null  # Path to covariate file(s), comma-separated for multiple files (required)\r
+    out: phenoEsts\r
+    method: "AdjHE"  # AdjHE, GCTA, PredLMM, SWD, COMBAT\r
+    random_groups: false\r
+    npc: [10]\r
+    loop_covs: false\r
+    mpheno: 1  # Column name(s), index, or "ALL" (case-insensitive) for all phenotypes\r
+    qcovar: null  # null = all covariate columns (auto-detect); [] = no covariates; list = exactly those\r
+    covar_discrete: null  # null = all covariate columns (auto-detect); [] = no covariates; list = exactly those\r
+    na_values: null  # Extra missing-value codes, e.g. [999, 777] (ABCD sentinels)\r
+```\r
+\r
+### VCF Conversion\r
+```yaml\r
+InitialQC:\r
+    info_r2_min: null  # Minimum R2 from INFO field\r
+    filter_pass: true  # Only keep FILTER==PASS\r
+    qual_min: null     # Minimum QUAL value\r
+```\r
+\r
+### Environment\r
+```yaml\r
+conda-frontend: mamba\r
+```\r
+\r
+## Available Rules\r
+The pipeline includes the following rules:\r
+\r
+| Rule | Description |\r
+|------|-------------|\r
+| `InitialQC` | Convert VCF to PLINK format with filtering |\r
+| `Initial_QC` | Initial quality control (MAF, missingness) |\r
+| `Standard_QC` | Standard QC (HWE, inversion regions, sex check) |\r
+| `Relatedness` | Check and filter related samples |\r
+| `PCAreference` | PCA on reference panel and sample projection |\r
+| `UMAP` | UMAP dimensionality reduction |\r
+| `popVAE` | popVAE variational autoencoder latent space (only with `ancestry.model: "vae"`) |\r
+| `estimateAncestry` | Estimate global ancestry using PC/UMAP/VAE |\r
+| `classifyAncestry` | Classify ancestry with multiple models |\r
+| `Phase` | Phase genotypes with SHAPEIT4 |\r
+| `RFMIX` | Local ancestry inference with RFMIX |\r
+| `run_simulatePhenotype` | Simulate phenotypes (per-ancestry per-simulation outputs) |\r
+| `run_snpHeritSimulated` | Estimate SNP heritability on simulated data |\r
+| `snpHerit` | Estimate SNP heritability on real phenotype data |\r
+\r
+![GDC_pipeline_overview](https://github.com/UMN-GDC/GDCGenomicsQC/assets/140092486/e7f11909-9ab8-4def-90e5-c5f67c28a4bb)\r
+\r
+# Output\r
+The output directory is organized as follows\r
+- Genomic data derivatives are prefixed with the number in which they are ran\r
+	- So far this includes 01-globalAncestry, 02-localAncestry\r
+- Unnumbered directories include\r
+	- simulations - simulated phenotypes where the subdirectories describe the combination of ancestires included in each given simulation\r
+	- data subsets such as `full` and identified ancestry subsets. for thousand genome reference panel this includes `AFR`, `AMR`, `EAS`, `EUR`, `SAS`\r
+    - Each of these direcotries contain QC output assumning each is a homogeneous group.\r
+    	- initialFilter_<chr> - are filtered for MAF, and variant missingness\r
+        - initialFilter - Are fully combined genomes additionally with sample missingness filter\r
+        - standardFilter - additionally filters for inversion regions, hardy-weinberg equilibrium, and check's sex (if specified in the config)\r
+        - standardFilter.LDpruned - additionally is filtered for linkage diseqilibrium and the specified level (default is 500 10 0.1)\r
+  - 01-globalAncestry\r
+    - ref.<eigenvec, eigenval> - PCA information on the reference panel\r
+    - <ref, sample>RefPCscores.sscore - projection of sample and reference on the reference PCs\r
+    - umap_<sample, ref>.csv - the UMAP embeddings of the sample and reference\r
+    - classificationProbabilities.tsv - classification probability for each ancestry\r
+    - ancestry_classifications.tsv - predicted ancestry labels and confidence per model\r
+    - keep_<ANC>.txt - per-ancestry sample lists (FID IID format, for plink2 --keep)\r
+    - sample_coords.tsv - sample coordinates in latent space\r
+    - ref_coords.tsv - reference coordinates in latent space\r
+    - classificationProbability_stacked_<model>.svg - ridge plot of ancestry proportions\r
+ - 02-localAncestry\r
+    - chr<chr>.lai.<fb, msp, rfmix.Q, sis> - rfmix output specifying posterior probability, most probable LAI label, and chromosome aggregated admixing proportion\r
+    - chr<chr>phased.vcf.gz - the Shapeit4 phased haplotypes\r
+ - 03-snpHeritability - SNP heritability estimates\r
+\r
+## Create DAG\r
+```bash\r
+# snakemake run_pca --dag --configfile ../config/abcd_config.yaml 2>/dev/null | dot -Tpng > /scratch.global/coffm049/GDCGenomicsQC/dag_run_pca.png\r
+# snakemake run_pca --rulegraph --configfile ../config/abcd_config.yaml 2>/dev/null | dot -Tpng > /scratch.global/coffm049/GDCGenomicsQC/dag_run_pca.png\r
+snakemake run_pca --dag mermaid-js --configfile ../config/abcd_config.yaml 2>/dev/null > ../docs/dag_pca.mmd\r
+snakemake run_pca --rulegraph mermaid-js --configfile ../config/abcd_config.yaml 2>/dev/null > ../docs/rulegraph_pca.mmd\r
+snakemake run_initialQC --dag mermaid-js --configfile ../config/abcd_config.yaml 2>/dev/null > ../docs/dag_initialQC.mmd\r
+snakemake run_initialQC --rulegraph mermaid-js --configfile ../config/abcd_config.yaml 2>/dev/null > ../docs/rulegraph_initialQC.mmd\r
+\r
+```\r
+\r
+## Contributing\r
+\r
+GDCGenomicsQC is built and maintained by a small team – we'd love your help to fix bugs and add features!\r
+\r
+Before submitting a pull request _please_ discuss with the core team by creating or commenting in an issue on [GitHub](https://www.github.com/coffm049/GDCGenomics/issues) – we'd also love to hear from you in the [discussions](https://www.github.com/coffm049/GDCGenomics/discussions). This way we can ensure that an approach is agreed on before code is written. This will result in a much higher likelihood of your code being accepted.\r
+\r
+If you’re looking for ways to get started, here's a list of ways to help us improve:\r
+\r
+- Issues with [`good first issue`](https://github.com/outline/outline/labels/good%20first%20issue) label\r
+- Developer happiness and documentation\r
+- Bugs and other issues listed on GitHub\r
+\r
+## Tests\r
+This is still under construction\r
+\r
+## Development & CI/CD\r
+\r
+### Branch Strategy\r
+```\r
+feature/* → PR → development  → [CI passes] → Owner merges → main → [Release tag] → Release\r
+```\r
+\r
+### CI Pipeline (GitHub Actions)\r
+| Job | Trigger | Description |\r
+|-----|---------|-------------|\r
+| `lint-and-validate` | All pushes/PRs | YAML lint, Python lint (ruff), Snakefile fmt, Snakemake dry-run |\r
+| `test-on-development` | Push to `development` | Extended dry-run with toy data |\r
+| `promote-to-main` | Push to `development` | Manual approval gate (environment: production) |\r
+| `release` | Push tag `v*` | GitHub Release + changelog |\r
+| `deploy-docs` | Push to `main` | Sphinx → GitHub Pages |\r
+\r
+### Local Pre-Commit Checks\r
+```bash\r
+# Install tools (in predlmm-ace or snakemake env)\r
+pip install ruff snakefmt yamllint\r
+\r
+# Run all checks\r
+yamllint -c .yamllint.yml .\r
+ruff check workflow/scripts/\r
+snakefmt --check workflow/scripts/\r
+snakefmt --check workflow/Snakefile workflow/rules/ --exclude workflow/rules/Crossmap.smk\r
+snakemake --dry-run --snakefile workflow/Snakefile --configfile config/sandboxToy.yaml --use-conda --conda-frontend mamba\r
+```\r
+\r
+> **Note**: `workflow/rules/Crossmap.smk` is excluded from `snakefmt --check` due to shell block indentation patterns that `shfmt` cannot parse consistently.\r
+\r
+### Release Process\r
+1. Update `CHANGELOG.md`\r
+2. Tag release: `git tag -a v1.2.3 -m "Release v1.2.3" && git push origin v1.2.3`\r
+3. GitHub Actions creates Release + deploys docs\r
+4. Create Zenodo record from GitHub release (for DOI)\r
+\r
+### Contributing\r
+See [CONTRIBUTING.md](04-projects/pipeline/GDCGenomicsQC/CONTRIBUTING.md) for guidelines.\r
+\r
+# License\r
+\r
+[MIT licensed](license.md).\r
+""" ;
+    ns1:featureList <http://edamontology.org/operation_3218>,
+        <http://edamontology.org/operation_3432>,
+        <http://edamontology.org/operation_3465> ;
+    ns1:identifier "2424" ;
+    ns1:keywords "genomics",
+        "gwas",
+        "heritability" ;
+    ns1:license "MIT" ;
+    ns1:name "GDCGenomicsQC" ;
+    ns1:url <https://workflowhub.eu/workflows/2424?version=1> ;
+    ns1:version "1" .
+
+<https://workflowhub.eu/workflows/2425?version=1> a ns1:ComputationalWorkflow ;
+    dcterms:conformsTo <https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE> ;
+    ns1:applicationSubCategory <http://edamontology.org/topic_0091> ;
+    ns1:citation "" ;
+    ns1:creator "Diego De Panis",
+        "ERGA" ;
+    ns1:dateCreated "2026-12-16" ;
+    ns1:dateModified "2026-12-17" ;
+    ns1:description """This Galaxy workflow generates all required results, incorporates all necessary information, and produces an ERGA Assembly Report (EAR).\r
+\r
+**Please visit the [ERGA Assembly Report (EAR) repo wiki](https://github.com/ERGA-consortium/EARs/wiki)**\r
+\r
+\r
+\r
+""" ;
+    ns1:featureList <http://edamontology.org/operation_0525> ;
+    ns1:hasPart "busco",
+        "merqury",
+        "meryl",
+        "ncbi_fcs",
+        "smudgeplots" ;
+    ns1:identifier "2425" ;
+    ns1:keywords "name:erga" ;
+    ns1:license "MIT" ;
+    ns1:name "ERGA Assembly Report (EAR) workflow (for hap1/hap2 or pri/alt assemblies)" ;
+    ns1:url <https://workflowhub.eu/workflows/2425?version=1> ;
+    ns1:version "1" .
+
+<https://workflowhub.eu/workflows/2426?version=1> a ns1:ComputationalWorkflow ;
+    dcterms:conformsTo <https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE> ;
+    ns1:citation "10.48546/workflowhub.workflow.2426.1" ;
+    ns1:creator "Yi-Lin Chiu",
+        "Yi-Ying Wu" ;
+    ns1:dateCreated "2026-12-19" ;
+    ns1:dateModified "2026-12-19" ;
+    ns1:description "Measure changes in microRNA arm usage after omitting individual isomiRs. Compare abundance and within-arm fraction shortlists against complete scans using public counts and synthetic standards. This version stratifies the 12 overlapping thyroid and ENCODE settings by observed candidates omitted and tests an expanded miRNA panel in the same three thyroid patients. Try the miR-99b example with python -B audit18/top4.py audit18/example/trials.tsv --out top4.tsv. To reproduce the study, install the Python dependencies in software/study/requirements.txt and run python -B reproduce18.py --out replay in a fresh directory. Optional routes start from public source inputs and FASTQ files. The archive excludes primary reads and restricted study data. The MIT license applies to the original project code. See README.md for source attribution and third-party terms." ;
+    ns1:identifier "2426" ;
+    ns1:keywords "isomir",
+        "microrna",
+        "reproducibility",
+        "sensitivity analysis",
+        "small rna sequencing" ;
+    ns1:license "MIT" ;
+    ns1:name "miRArmAudit nonclinical study workflows and analysis checkpoints" ;
+    ns1:url <https://workflowhub.eu/workflows/2426?version=1> ;
     ns1:version "1" .
 
 <https://workflowhub.eu/workflows/242?version=1> a ns1:ComputationalWorkflow ;
@@ -87431,8 +88097,7 @@ The documentation in this repository is based on Australian BioCommons guideline
     ns1:dateCreated "2026-07-07" ;
     ns1:dateModified "2026-12-04" ;
     ns1:description "Racon polish with long reads, x4" ;
-    ns1:hasPart "minimap2",
-        "racon" ;
+    ns1:hasPart "minimap2" ;
     ns1:identifier "563" ;
     ns1:license "MIT" ;
     ns1:name "polish-with-long-reads/main" ;
@@ -88499,7 +89164,6 @@ If differential binding analysis is selected it is required additionally:\r
     ns1:description "The workflow takes a trimmed long reads collection, and Forward/Reverse HiC reads to run Hifiasm in HiC phasing mode. It produces both Pri/Alt and Hap1/Hap2 assemblies, and runs all the QC analysis (gfastats, BUSCO, and Merqury). The default Hifiasm purge level is aggressive (l3)." ;
     ns1:featureList <http://edamontology.org/operation_0525> ;
     ns1:hasPart "busco",
-        "gfastats",
         "merqury" ;
     ns1:identifier "605" ;
     ns1:keywords "assembly+qc",
@@ -88522,7 +89186,6 @@ If differential binding analysis is selected it is required additionally:\r
     ns1:description "The workflow takes a trimmed HiFi reads collection, Hap1/Hap2 contigs, and the values for transition parameter and max coverage depth (calculated from WF1) to run Purge_Dups. It produces purged Hap1 and Hap2 contigs assemblies, and runs all the QC analysis (gfastats, BUSCO, and Merqury)." ;
     ns1:featureList <http://edamontology.org/operation_0525> ;
     ns1:hasPart "busco",
-        "gfastats",
         "merqury",
         "minimap2",
         "purge_dups" ;
@@ -88575,7 +89238,6 @@ The input VCF is expected to encode somatic status, somatic p-value and germline
         <http://edamontology.org/operation_3216> ;
     ns1:hasPart "busco",
         "bwa-mem2",
-        "gfastats",
         "merqury" ;
     ns1:identifier "608" ;
     ns1:keywords "assembly+qc",
@@ -90281,7 +90943,6 @@ Generate phased assembly based on PacBio Hifi Reads using HiC data from the same
 7. QC: Size plot for both assemblies""" ;
     ns1:hasPart "compleasm",
         "cutadapt",
-        "gfastats",
         "merqury",
         "multiqc" ;
     ns1:identifier "641" ;
@@ -93002,7 +93663,6 @@ python extract_kraken_reads.py -k classifications.myco.tsv -1 reads_1.depleted.f
     ns1:description "The workflow takes a trimmed Illumina WGS paired-end reads collection, Collapsed contigs, and the values for transition parameter and max coverage depth (calculated from WF1) to run Purge_Dups. It produces purged Collapsed contigs assemblies, and runs all the QC analysis (gfastats, BUSCO, and Merqury). " ;
     ns1:featureList <http://edamontology.org/operation_0525> ;
     ns1:hasPart "busco",
-        "gfastats",
         "merqury",
         "minimap2",
         "purge_dups" ;
@@ -93028,7 +93688,6 @@ python extract_kraken_reads.py -k classifications.myco.tsv -1 reads_1.depleted.f
         <http://edamontology.org/operation_3216> ;
     ns1:hasPart "busco",
         "bwa-mem2",
-        "gfastats",
         "merqury" ;
     ns1:identifier "702" ;
     ns1:keywords "erga",
@@ -93894,8 +94553,7 @@ This application used [dislib-0.9.0](https://github.com/bsc-wdc/dislib/tree/rele
     ns1:dateCreated "2026-10-21" ;
     ns1:dateModified "2026-10-21" ;
     ns1:description "Assemble long reads with Flye, then view assembly statistics and assembly graph" ;
-    ns1:hasPart "flye",
-        "quast" ;
+    ns1:hasPart "quast" ;
     ns1:identifier "750" ;
     ns1:license "MIT" ;
     ns1:name "assembly-with-flye/main" ;
@@ -94958,8 +95616,6 @@ using any combination of read filtering, assembly, long and short read polishing
     ns1:featureList <http://edamontology.org/operation_0525> ;
     ns1:hasPart "busco",
         "bwa-mem2",
-        "flye",
-        "gfastats",
         "hypo",
         "merqury",
         "minimap2" ;
@@ -94985,11 +95641,9 @@ using any combination of read filtering, assembly, long and short read polishing
     ns1:featureList <http://edamontology.org/operation_0525> ;
     ns1:hasPart "busco",
         "bwa-mem2",
-        "gfastats",
         "hypo",
         "merqury",
-        "minimap2",
-        "nextdenovo" ;
+        "minimap2" ;
     ns1:identifier "789" ;
     ns1:keywords "name:assembly+qc",
         "name:erga",
@@ -100726,13 +101380,13 @@ You can cite the `nf-core` publication as follows:
     ns1:url <https://workflowhub.eu/workflows/963?version=21> ;
     ns1:version "21" .
 
-<https://workflowhub.eu/workflows/964?version=34> a ns1:ComputationalWorkflow ;
+<https://workflowhub.eu/workflows/964?version=35> a ns1:ComputationalWorkflow ;
     dcterms:conformsTo <https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE> ;
     ns1:citation "" ;
     ns1:creator "Alexander Peltzer",
         "Daniel Straub" ;
-    ns1:dateCreated "2026-11-03" ;
-    ns1:dateModified "2026-11-09" ;
+    ns1:dateCreated "2026-12-16" ;
+    ns1:dateModified "2026-12-16" ;
     ns1:description """<h1>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/nf-core-ampliseq_logo_dark.png">
@@ -100747,7 +101401,7 @@ You can cite the `nf-core` publication as follows:
 [![Cite with Zenodo](http://img.shields.io/badge/DOI-10.5281/zenodo.1493841-1073c8?labelColor=000000)](https://doi.org/10.5281/zenodo.1493841)[![Cite Publication](https://img.shields.io/badge/Cite%20Us!-Cite%20Publication-important?labelColor=000000)](https://doi.org/10.3389/fmicb.2020.550420)
 
 [![Nextflow](https://img.shields.io/badge/version-%E2%89%A526.04.0-green?style=flat&logo=nextflow&logoColor=white&color=%230DC09D&link=https%3A%2F%2Fnextflow.io)](https://www.nextflow.io/)
-[![nf-core template version](https://img.shields.io/badge/nf--core_template-4.1.0-green?style=flat&logo=nfcore&logoColor=white&color=%2324B064&link=https%3A%2F%2Fnf-co.re)](https://github.com/nf-core/tools/releases/tag/4.1.0)
+[![nf-core template version](https://img.shields.io/badge/nf--core_template-4.2.2-green?style=flat&logo=nfcore&logoColor=white&color=%2324B064&link=https%3A%2F%2Fnf-co.re)](https://github.com/nf-core/tools/releases/tag/4.2.2)
 [![run with conda](http://img.shields.io/badge/run%20with-conda-3EB049?labelColor=000000&logo=anaconda)](https://docs.conda.io/en/latest/)
 [![run with docker](https://img.shields.io/badge/run%20with-docker-0db7ed?labelColor=000000&logo=docker)](https://www.docker.com/)
 [![run with singularity](https://img.shields.io/badge/run%20with-singularity-1d355c.svg?labelColor=000000)](https://sylabs.io/docs/)
@@ -100787,7 +101441,7 @@ Depending on the sequencing technology and parameters, the pipeline performs the
 - Optional extraction of the ITS region ([ITSx](https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12073) or [ITSxRust](https://doi.org/10.64898/2026.02.25.707950))
 - Phylogenetic placement ([EPA-NG](https://github.com/Pbdas/epa-ng))
 - Taxonomical classification using DADA2; alternatives are [SINTAX](https://doi.org/10.1101/074161), [VSEARCH/LCA](https://peerj.com/articles/2584/), [Kraken2](https://doi.org/10.1186/s13059-019-1891-0), and [QIIME2](https://www.nature.com/articles/s41587-019-0209-9); multi-region data (e.g. 5R) is analysed with [Sidle](https://doi.org/10.1101/2021.03.23.436606)
-- Optional consolidation of the taxonomies from several reference databases and classifiers into one
+- Optional, experimental consolidation of the taxonomies from several reference databases and classifiers into one
 - Excludes unwanted taxa, produces absolute and relative feature/taxa count tables and plots, plots alpha rarefaction curves, computes alpha and beta diversity indices and plots thereof ([QIIME2](https://www.nature.com/articles/s41587-019-0209-9))
 - Optional differential abundance analysis ([ANCOM](https://pubmed.ncbi.nlm.nih.gov/26028277/), [ANCOM-BC](https://pubmed.ncbi.nlm.nih.gov/32665548/) and [ANCOM-BC2](https://pubmed.ncbi.nlm.nih.gov/38158428/), QIIME2)
 - Optional functional prediction ([PICRUSt2](https://pubmed.ncbi.nlm.nih.gov/32483366/))
@@ -100842,7 +101496,7 @@ nf-core/ampliseq was originally written by Daniel Straub ([@d4straub](https://gi
 
 We thank the following people for their extensive assistance in the development of this pipeline (in alphabetical order):
 
-[Adam Bennett](https://github.com/a4000), [Diego Brambilla](https://github.com/DiegoBrambilla), [Emelie Nilsson](https://github.com/emnilsson), [Jeanette Tångrot](https://github.com/jtangrot), [Lokeshwaran Manoharan](https://github.com/lokeshbio), [Marissa Dubbelaar](https://github.com/marissaDubbelaar), [Sabrina Krakau](https://github.com/skrakau), [Sam Minot](https://github.com/sminot), [Till Englert](https://github.com/tillenglert)
+[Aaron O'Brien](https://github.com/ayobi), [Adam Bennett](https://github.com/a4000), [Diego Brambilla](https://github.com/DiegoBrambilla), [Emelie Nilsson](https://github.com/emnilsson), [Jeanette Tångrot](https://github.com/jtangrot), [Joachim Fritscher](https://github.com/4less), [John Sundh](https://github.com/johnne), [Lokeshwaran Manoharan](https://github.com/lokeshbio), [Maria Antonia Saracco](https://github.com/antoniasaracco), [Marissa Dubbelaar](https://github.com/marissaDubbelaar), [Matthew Marshall](https://github.com/MatthewJM96), [Maxime U Garcia](https://github.com/maxulysse), [Pieter Provoost](https://github.com/pieterprovoost), [Sabrina Krakau](https://github.com/skrakau), [Sam Minot](https://github.com/sminot), [Sateesh Peri](https://github.com/sateeshperi), [stev004](https://github.com/stev004), [Thomas Weber](https://github.com/weber8thomas), [Thom Griffioen](https://github.com/ebete), [Till Englert](https://github.com/tillenglert), [Tom Brekke](https://github.com/tom-brekke), [Zack Mudge](https://github.com/zmudge3)
 
 ## Contributions and Support
 
@@ -100891,8 +101545,8 @@ You can cite the `nf-core` publication as follows:
         "taxonomic-profiling" ;
     ns1:license "MIT" ;
     ns1:name "nf-core/ampliseq" ;
-    ns1:url <https://workflowhub.eu/workflows/964?version=34> ;
-    ns1:version "34" .
+    ns1:url <https://workflowhub.eu/workflows/964?version=35> ;
+    ns1:version "35" .
 
 <https://workflowhub.eu/workflows/965?version=1> a ns1:ComputationalWorkflow ;
     dcterms:conformsTo <https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE> ;
