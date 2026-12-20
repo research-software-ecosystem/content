@@ -1,0 +1,175 @@
+{
+    "accessibility": "Open access",
+    "additionDate": "2026-12-20T11:24:05.683332Z",
+    "biotoolsCURIE": "biotools:FastaToPDB_Docking",
+    "biotoolsID": "FastaToPDB_Docking",
+    "collectionID": [
+        "FastaToPDB"
+    ],
+    "cost": "Free of charge",
+    "credit": [
+        {
+            "email": "protein@fastatopdb.com",
+            "name": "FastaToPDB",
+            "typeEntity": "Project",
+            "typeRole": [
+                "Support"
+            ]
+        },
+        {
+            "name": "Aleksandar Starcevic",
+            "orcidid": "https://orcid.org/0009-0006-4417-3255",
+            "typeEntity": "Person",
+            "typeRole": [
+                "Developer"
+            ]
+        }
+    ],
+    "description": "Finds bound-ligand pockets in a receptor structure and builds AutoDock Vina boxes, per site or over the whole protein for blind docking, then docks a ligand given as SMILES or name with AutoDock Vina 1.2.7, or exports the Vina config to run locally.",
+    "documentation": [
+        {
+            "note": "How to make an AutoDock Vina config file from a PDB structure",
+            "type": [
+                "Training material"
+            ],
+            "url": "https://fastatopdb.com/guides/autodock-vina-config-from-pdb"
+        },
+        {
+            "note": "How to prepare a protein structure for docking",
+            "type": [
+                "Training material"
+            ],
+            "url": "https://fastatopdb.com/guides/prepare-protein-structure-for-docking"
+        },
+        {
+            "note": "Methods, parameters, sources and known errors for every tool on the site",
+            "type": [
+                "General"
+            ],
+            "url": "https://fastatopdb.com/methods"
+        }
+    ],
+    "editPermission": {
+        "type": "private"
+    },
+    "function": [
+        {
+            "input": [
+                {
+                    "data": {
+                        "term": "Protein structure",
+                        "uri": "http://edamontology.org/data_1460"
+                    },
+                    "format": [
+                        {
+                            "term": "PDB",
+                            "uri": "http://edamontology.org/format_1476"
+                        }
+                    ]
+                },
+                {
+                    "data": {
+                        "term": "SMILES string",
+                        "uri": "http://edamontology.org/data_2301"
+                    },
+                    "format": [
+                        {
+                            "term": "SMILES",
+                            "uri": "http://edamontology.org/format_1196"
+                        }
+                    ]
+                }
+            ],
+            "note": "The pocket and box are worked out in the browser. Dock sends the receptor and ligand to a rented machine running AutoDock Vina 1.2.7 on two cores, one job at a time, with a time limit that a large flexible ligand can exceed; the job is deleted an hour after it finishes. For thousands of ligands, run Vina on your own hardware.",
+            "operation": [
+                {
+                    "term": "Ligand-binding site prediction",
+                    "uri": "http://edamontology.org/operation_3897"
+                },
+                {
+                    "term": "Protein-ligand docking",
+                    "uri": "http://edamontology.org/operation_0482"
+                }
+            ],
+            "output": [
+                {
+                    "data": {
+                        "term": "Protein-ligand complex",
+                        "uri": "http://edamontology.org/data_1461"
+                    },
+                    "format": [
+                        {
+                            "term": "Textual format",
+                            "uri": "http://edamontology.org/format_2330"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "homepage": "https://fastatopdb.com/docking",
+    "language": [
+        "JavaScript",
+        "TypeScript"
+    ],
+    "lastUpdate": "2026-12-20T11:29:14.020590Z",
+    "license": "Freeware",
+    "maturity": "Emerging",
+    "name": "FastaToPDB Docking",
+    "owner": "AleksandarStarcevic",
+    "publication": [
+        {
+            "doi": "10.1021/acs.jcim.1c00203",
+            "metadata": {
+                "abstract": "AutoDock Vina is arguably one of the fastest and most widely used open-source programs for molecular docking. However, compared to other programs in the AutoDock Suite, it lacks support for modeling specific features such as macrocycles or explicit water molecules. Here, we describe the implementation of this functionality in AutoDock Vina 1.2.0. Additionally, AutoDock Vina 1.2.0 supports the AutoDock4.2 scoring function, simultaneous docking of multiple ligands, and a batch mode for docking a large number of ligands. Furthermore, we implemented Python bindings to facilitate scripting and the development of docking workflows. This work is an effort toward the unification of the features of the AutoDock4 and AutoDock Vina programs. The source code is available at https://github.com/ccsb-scripps/AutoDock-Vina.",
+                "authors": [
+                    {
+                        "name": "Eberhardt J"
+                    },
+                    {
+                        "name": "Forli S"
+                    },
+                    {
+                        "name": "Santos-Martins D"
+                    },
+                    {
+                        "name": "Tillack AF"
+                    }
+                ],
+                "citationCount": 5780,
+                "date": "2021-08-01T00:00:00Z",
+                "journal": "Journal of chemical information and modeling",
+                "title": "AutoDock Vina 1.2.0: New Docking Methods, Expanded Force Field, and Python Bindings."
+            },
+            "note": "AutoDock Vina 1.2.0",
+            "pmcid": "PMC10683950",
+            "pmid": "34278794",
+            "type": [
+                "Method"
+            ]
+        }
+    ],
+    "relation": [
+        {
+            "biotoolsID": "autodock_vina",
+            "type": "uses"
+        },
+        {
+            "biotoolsID": "fastatopdb",
+            "type": "includedIn"
+        }
+    ],
+    "toolType": [
+        "Web application"
+    ],
+    "topic": [
+        {
+            "term": "Drug discovery",
+            "uri": "http://edamontology.org/topic_3336"
+        },
+        {
+            "term": "Protein binding sites",
+            "uri": "http://edamontology.org/topic_3534"
+        }
+    ]
+}
