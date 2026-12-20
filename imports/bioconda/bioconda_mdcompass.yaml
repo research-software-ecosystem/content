@@ -1,0 +1,74 @@
+about:
+  description: 'COMPASS analyzes communication networks in protein-protein and
+
+    protein-nucleic acid complexes using molecular dynamics trajectories,
+
+    inter-residue descriptors, principal component analysis, and graph analysis.
+
+    The package is named mdcompass, as on PyPI, because the name compass was
+
+    already taken. The command and the Python module are compass.
+
+    '
+  dev_url: https://gitlab.inria.fr/delta/compass
+  doc_url: https://github.com/yasamankarami/compass/wiki
+  home: https://github.com/yasamankarami/compass
+  license: BSD-3-Clause
+  license_family: BSD
+  license_file: LICENSE
+  summary: Communication pathway analysis within protein-nucleic acid complexes from
+    MD simulations
+build:
+  entry_points:
+  - compass = compass.runner:runner
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+  script: -m pip install . --no-deps --no-build-isolation --no-cache-dir -vvv
+extra:
+  identifiers:
+  - doi:10.1021/acs.jctc.5c00445
+  recipe-maintainers:
+  - RubenChM
+package:
+  name: mdcompass
+  version: 1.1.3
+requirements:
+  host:
+  - python 3.10
+  - pip
+  - setuptools >=77
+  - setuptools-scm >=8
+  run:
+  - python >=3.10
+  - biopython >=1.79
+  - python-igraph >=0.9.8
+  - leidenalg >=0.8.10,<0.12.0
+  - matplotlib-base >=3.8.4
+  - mdtraj >=1.10.2
+  - networkx >=2.6.2
+  - numba >=0.60.0
+  - numpy >=1.23.0
+  - pandas >=2.2.2
+  - scikit-learn >=1.4.2
+  - scipy >=1.13.0
+  - seaborn-base >=0.12.0
+source:
+  sha256: 30864563281906d4345fc136824cfb4d15d778fa3140cae7dbf85e8588dbbadc
+  url: https://pypi.org/packages/source/m/mdcompass/mdcompass-1.1.3.tar.gz
+test:
+  commands:
+  - pip check
+  - compass --help
+  - compass --version | grep -qx "compass 1.1.3"
+  imports:
+  - compass
+  - compass.runner
+  - compass.descriptors.main
+  - compass.descriptors.pca
+  - compass.network.generals
+  requires:
+  - python 3.10
+  - pip
+  - netcdf4

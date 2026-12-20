@@ -1,0 +1,39 @@
+about:
+  dev_url: https://github.com/jsede/smart-align
+  doc_url: https://github.com/jsede/smart-align#readme
+  home: https://github.com/jsede/smart-align
+  license: GPL-3.0-or-later
+  license_family: GPL3
+  license_file: LICENSE
+  summary: Codon-aware, synteny-partitioned multiple sequence aligner for multi-gene
+    viral genomes.
+build:
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+  script: -m pip install . --no-deps --no-build-isolation --no-cache-dir -vvv
+extra:
+  recipe-maintainers:
+  - jsede
+package:
+  name: smart-align
+  version: 0.2.0
+requirements:
+  host:
+  - python >=3.10
+  - pip
+  - setuptools
+  run:
+  - python >=3.10
+  - mafft >=7.490
+source:
+  sha256: 8a0eecec7ed0e5ebf84539934cf27e726c2bae7b7c6982ef423869083643a79f
+  url: https://pypi.org/packages/source/s/smart-align/smart_align-0.2.0.tar.gz
+test:
+  commands:
+  - smart-align --help
+  - smart-align --version
+  - smart-align validate --help
+  imports:
+  - smart_align

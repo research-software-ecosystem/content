@@ -1,0 +1,57 @@
+about:
+  description: 'pHinder locates and characterizes the titratable networks of a protein
+
+    structure. From a PDB or mmCIF file it computes a Delaunay triangulation of
+
+    the selected residue set, derives a molecular surface, classifies each
+
+    sidechain as core, margin, or surface, and identifies networks of
+
+    interacting ionizable residues. Interfaces between chains can be classified
+
+    separately, and results are written as coordinate files, network
+
+    triangulations, and spreadsheets. A graphical interface is included
+
+    alongside the command-line tool.
+
+    '
+  dev_url: https://github.com/isomlab/pHinder
+  doc_url: https://github.com/isomlab/pHinder/blob/main/docs/getting_started.md
+  home: https://github.com/isomlab/pHinder
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: Ionizable-residue network and surface analysis for protein structures.
+build:
+  entry_points:
+  - phinder = pHinder.command_line:main
+  - phinder-gui = pHinder.gui.app:main
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+  script: -m pip install . -vv --no-deps --no-build-isolation
+extra:
+  recipe-maintainers:
+  - dangerisom
+package:
+  name: phinder
+  version: 7.0.2
+requirements:
+  host:
+  - python >=3.9
+  - pip
+  - setuptools >=64
+  run:
+  - python >=3.9
+  - numpy
+  - openpyxl
+source:
+  sha256: ffb613b84265840c19caa2596ea370327b8a8291f0d6cd80f340065748bcf517
+  url: https://github.com/isomlab/pHinder/archive/refs/tags/v7.0.2.tar.gz
+test:
+  commands:
+  - phinder --help
+  imports:
+  - pHinder

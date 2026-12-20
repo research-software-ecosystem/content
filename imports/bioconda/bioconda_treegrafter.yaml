@@ -1,0 +1,43 @@
+about:
+  home: https://pypi.org/project/treegrafter/
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Phylogenetic tree-based annotation of proteins
+build:
+  entry_points:
+  - treegrafter = treegrafter.cli:main
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+  script: ' -m pip install . --no-deps --no-build-isolation --no-cache-dir -vvv'
+extra:
+  identifiers:
+  - doi:10.1093/bioinformatics/bty625
+  recipe-maintainers:
+  - matthiasblum
+package:
+  name: treegrafter
+  version: 0.1.0
+requirements:
+  host:
+  - python >=3.12
+  - hatchling >=1.26
+  - pip
+  run:
+  - python >=3.12
+  - pyhmmer >=0.12
+  - pyepa-ng >=0.1
+  - biopython >=1.80
+source:
+  sha256: 8861fb657f413f02d90c941103af02be3bd5af53621a6736d1e18c6be5c6ced7
+  url: https://files.pythonhosted.org/packages/source/t/treegrafter/treegrafter-0.1.0.tar.gz
+test:
+  commands:
+  - pip check
+  - treegrafter --help
+  imports:
+  - treegrafter
+  requires:
+  - pip
+  - python

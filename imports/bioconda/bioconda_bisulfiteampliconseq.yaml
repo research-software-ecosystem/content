@@ -1,0 +1,51 @@
+about:
+  home: https://github.com/sandaruwanrat/BisulfiteAmpliconSeq
+  license: MIT
+  license_file: LICENSE
+  summary: Bisulfite amplicon sequencing analysis with methylpy
+build:
+  entry_points:
+  - BisulfiteAmpliconseq = BisulfiteAmpliconseq.BSA_seq:cli
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+  script: ' -m pip install . --no-deps --no-build-isolation -vv'
+extra:
+  recipe-maintainers:
+  - sandaruwanrat
+package:
+  name: bisulfiteampliconseq
+  version: 0.1.0
+requirements:
+  host:
+  - python 3.7.12
+  - pip
+  - setuptools >=61
+  - wheel
+  run:
+  - python 3.7.*
+  - methylpy 1.4.3
+  - cutadapt 1.18
+  - bowtie2 2.4.5
+  - samtools 1.6
+  - bedtools 2.31.1
+  - pysam 0.16.0
+  - numpy 1.21.6
+  - scipy 1.7.3
+  - pandas 1.3.5
+  - matplotlib-base 3.5.3
+  - seaborn-base 0.12.2
+  - statsmodels 0.13.2
+source:
+  sha256: 9eebd0fd45c26e5a27ee98a66035a63f34c323440ace9de0edb9246c99ee25fd
+  url: https://github.com/sandaruwanrat/BisulfiteAmpliconSeq/archive/refs/tags/v0.1.0.tar.gz
+test:
+  commands:
+  - BisulfiteAmpliconseq --help
+  - methylpy bam-quality-filter --help
+  - cutadapt --version
+  - bedtools --version
+  imports:
+  - BisulfiteAmpliconseq.BSA_seq
+  - BisulfiteAmpliconseq.bsa_runner

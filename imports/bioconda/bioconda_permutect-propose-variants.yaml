@@ -1,0 +1,52 @@
+about:
+  description: 'The Rust command-line tools of Permutect: propose_variants, which
+    proposes the candidate variants that Permutect
+
+    filters and writes Permutect''s training and test datasets; concordance, which
+    scores calls against a truth VCF;
+
+    and collect_str_slippage_counts, which counts the polymerase slippage that Permutect''s
+    slippage model learns from.
+
+    '
+  dev_url: https://github.com/broadinstitute/permutect
+  doc_url: https://github.com/broadinstitute/permutect/blob/main/README.md
+  home: https://github.com/broadinstitute/permutect
+  license: Apache-2.0
+  license_family: Apache
+  license_file:
+  - LICENSE
+  - THIRDPARTY.yml
+  summary: 'Permutect''s variant proposals: GATK Mutect2''s calling, ported to Rust,
+    with positional assembly'
+build:
+  number: 0
+  run_exports:
+  - null
+extra:
+  additional-platforms:
+  - osx-arm64
+package:
+  name: permutect-propose-variants
+  version: 1.0.0
+requirements:
+  build:
+  - null
+  - null
+  - null
+  - cargo-bundle-licenses
+  - libclang
+  - clangdev
+  - cmake
+  - make
+  - perl
+  - pkg-config
+source:
+  sha256: 443d9707672773b4d0adf0f92525511a1bb2e6ef0315a257dc63769c42141ccc
+  url: https://github.com/broadinstitute/permutect/archive/v1.0.0.tar.gz
+test:
+  commands:
+  - propose_variants --version
+  - propose_variants --help
+  - concordance --version
+  - collect_str_slippage_counts --version

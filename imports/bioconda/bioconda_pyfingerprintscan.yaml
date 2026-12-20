@@ -1,0 +1,42 @@
+about:
+  home: https://pypi.org/project/fingerprintscan/
+  license: GPL-2.0-only
+  license_file: COPYING
+  summary: Python bindings for FingerPRINTScan, the PRINTS motifs search tool
+build:
+  number: 0
+  run_exports: ''
+  script: -m pip install . -vvv --no-deps --no-build-isolation --no-cache-dir
+  skip: true
+extra:
+  additional-platforms:
+  - linux-aarch64
+  - osx-arm64
+  recipe-maintainers:
+  - matthiasblum
+package:
+  name: pyfingerprintscan
+  version: '3.598'
+requirements:
+  build:
+  - null
+  - null
+  - null
+  host:
+  - python
+  - setuptools >=77
+  - pybind11 >=3
+  - pip
+  run:
+  - python
+source:
+  sha256: 3b952d90163ec21d050b9833791152ba652ef85d3cc34521a0d9f9fa262ccbea
+  url: https://files.pythonhosted.org/packages/source/f/fingerprintscan/fingerprintscan-3.598.tar.gz
+test:
+  commands:
+  - pip check
+  imports:
+  - fingerprintscan
+  requires:
+  - pip
+  - python

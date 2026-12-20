@@ -1,0 +1,61 @@
+about:
+  description: 'A Python-based comparative bioinformatics pipeline for gene-family,
+
+    protein, promoter, transcription-start-site, nucleotide composition,
+
+    core promoter element, motif, CpG, DNA structural property,
+
+    and phylogenetic analyses.
+
+    '
+  dev_url: https://github.com/ausswal/PromEvo
+  home: https://github.com/ausswal/PromEvo
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE.txt
+  summary: PromEvo - comparative gene family and promoter analysis pipeline
+build:
+  noarch: generic
+  number: 0
+  run_exports:
+  - null
+extra:
+  recipe-maintainers:
+  - ausswal
+package:
+  name: promevo
+  version: 0.1.7
+requirements:
+  run:
+  - python >=3.10,<3.14
+  - pandas
+  - numpy
+  - scipy
+  - matplotlib-base
+  - seaborn
+  - biopython
+  - openpyxl
+  - scikit-learn
+  - requests
+  - ncbi-datasets-cli
+  - mafft
+  - meme
+  - orthofinder
+  - diamond
+  - mcl
+  - fasttree
+source:
+  sha256: 787fb2e09c96aacbd44c60b45bab5026b530e2c42240f60807dc448afb82db71
+  url: https://github.com/ausswal/PromEvo/archive/refs/tags/v0.1.7.tar.gz
+test:
+  commands:
+  - promevo-check
+  - datasets --version
+  - command -v mafft
+  - command -v meme
+  - command -v tomtom
+  - command -v ceqlogo
+  - command -v orthofinder
+  - command -v diamond
+  - command -v mcl
+  - command -v fasttree

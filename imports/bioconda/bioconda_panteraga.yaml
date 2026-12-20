@@ -24,7 +24,7 @@ extra:
   - piosierra
 package:
   name: panteraga
-  version: 2.1.0
+  version: 2.2.1
 requirements:
   run:
   - r-base >=4.1
@@ -32,6 +32,7 @@ requirements:
   - r-ape
   - r-stringi
   - r-data.table
+  - r-ggplot2
   - bioconductor-biostrings
   - mafft
   - blast >=2.12
@@ -44,18 +45,18 @@ requirements:
   - infernal
   - trf
 source:
-- sha256: 4b8197e378d7d100c213479f806909bf3d638ddac4454e237cb0ee6e8084b1aa
-  url: https://github.com/piosierra/panteraGA/archive/refs/tags/v2.1.0.tar.gz
+- sha256: be20bedb0206a04086b528901492eef0bd3fde5b679cc145c2d4bea95e9ebc4a
+  url: https://github.com/piosierra/panteraGA/archive/refs/tags/v2.2.1.tar.gz
 - folder: zenodo_hmm
   sha256: cb9ece1055401fc5141f36cf8781f1bed590c2eee0f921cd1410c2a2ee328156
   url: https://zenodo.org/records/24543291/files/pantera_hmm_v2.tar.gz
 test:
   commands:
   - panteraGA -h
-  - test -s $PREFIX/share/panteraga-2.1.0/scripts/pantera_classify.R
-  - test -s $PREFIX/share/panteraga-2.1.0/model/label_map.tsv
-  - test -s $PREFIX/share/panteraga-2.1.0/model/hmm/prot/pantera_v5.cal.hmm.gz
-  - test -s $PREFIX/share/panteraga-2.1.0/model/hmm/tir/pantera_tir_ends.hmm.gz
+  - test -s $PREFIX/share/panteraga-2.2.1/scripts/pantera_classify.R
+  - test -s $PREFIX/share/panteraga-2.2.1/model/label_map.tsv
+  - test -s $PREFIX/share/panteraga-2.2.1/model/hmm/prot/pantera_v5.cal.hmm.gz
+  - test -s $PREFIX/share/panteraga-2.2.1/model/hmm/tir/pantera_tir_ends.hmm.gz
   - hmmsearch -h > /dev/null
   - miniprot --version
   - cmscan -h > /dev/null

@@ -1,0 +1,43 @@
+about:
+  home: https://github.com/RuneBlaze/fifteen
+  license: GPL-3.0-only
+  license_file:
+  - LICENSE
+  - THIRDPARTY.yml
+  summary: Fast counting of the 15 unrooted quintet topologies
+build:
+  number: 0
+  run_exports:
+  - null
+  script:
+  - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
+  - -m pip install . -vv --no-deps --no-build-isolation
+  skip: true
+extra:
+  recipe-maintainers:
+  - ytabatabaee
+package:
+  name: table-five
+  version: 0.0.2
+requirements:
+  build:
+  - null
+  - null
+  - null
+  - cargo-bundle-licenses
+  host:
+  - python >=3.7,<3.12
+  - maturin >=0.13,<0.14
+  - pip
+  run:
+  - python >=3.7,<3.12
+source:
+  sha256: 9752b8b51db98306e56476735b627c4ea36f1a3e69895519217bcec0a68fb624
+  url: https://pypi.org/packages/source/t/table-five/table_five-0.0.2.tar.gz
+test:
+  commands:
+  - pip check
+  imports:
+  - table_five
+  requires:
+  - pip

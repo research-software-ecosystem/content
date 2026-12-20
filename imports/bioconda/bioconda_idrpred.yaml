@@ -1,0 +1,45 @@
+about:
+  home: https://github.com/matthiasblum/idrpred
+  license: GPL-2.0-only
+  license_file: LICENSE
+  summary: A consensus-based predictor of intrinsically disordered regions in proteins.
+build:
+  entry_points:
+  - idrpred = idrpred.idrpred:main
+  number: 0
+  run_exports:
+  - null
+  script: -m pip install . --no-deps --no-build-isolation --no-cache-dir -vvv
+  skip: true
+extra:
+  additional-platforms:
+  - linux-aarch64
+  - osx-arm64
+  recipe-maintainers:
+  - matthiasblum
+package:
+  name: idrpred
+  version: 2.0.2
+requirements:
+  build:
+  - null
+  - null
+  host:
+  - python
+  - setuptools >=77
+  - cython >=3.0
+  - pip
+  run:
+  - python
+source:
+  sha256: ada33c5b535eb4709e810ed7806a0dfa8ae31b824c05627a0557da58269f1850
+  url: https://files.pythonhosted.org/packages/source/i/idrpred/idrpred-2.0.2.tar.gz
+test:
+  commands:
+  - pip check
+  - idrpred --help
+  imports:
+  - idrpred
+  requires:
+  - pip
+  - python

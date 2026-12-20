@@ -1,0 +1,53 @@
+about:
+  description: 'Junctura Viewer shows gene fusions from long-read RNA data: metro
+    map and sashimi
+
+    views of fusion isoforms, reads on the transcript or the genome, the fusion protein
+
+    with domains, and comparison across samples. The junctura command builds reports
+
+    from indexed BAM files, a GTF and caller output (CTAT-LR-Fusion, STAR-Fusion,
+
+    JAFFA/JAFFAL, Arriba).
+
+    '
+  dev_url: https://github.com/Lutri22/junctura-viewer
+  doc_url: https://github.com/Lutri22/junctura-viewer/blob/main/docs/real-data.md
+  home: https://github.com/Lutri22/junctura-viewer
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: Interactive gene fusion viewer and report generator for long-read RNA data
+build:
+  entry_points:
+  - junctura = junctura.cli:main
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+  script: -m pip install . --no-deps --no-build-isolation -vvv
+extra:
+  recipe-maintainers:
+  - Lutri22
+package:
+  name: junctura-viewer
+  version: 0.1.0
+requirements:
+  host:
+  - python >=3.10
+  - pip
+  - hatchling >=1.27
+  - hatch-fancy-pypi-readme >=24
+  run:
+  - python >=3.10
+  - pysam >=0.21
+source:
+  sha256: a1979fa3ea9aea7d6869e911a39c36d4a1416ab14a94bf44f0ddfd4080b51380
+  url: https://pypi.org/packages/source/j/junctura-viewer/junctura_viewer-0.1.0.tar.gz
+test:
+  commands:
+  - junctura --version
+  - junctura view -o viewer.html
+  - test -s viewer.html
+  imports:
+  - junctura

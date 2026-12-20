@@ -1,0 +1,49 @@
+about:
+  dev_url: https://github.com/ikabadzhov/xbqsr
+  doc_url: https://github.com/ikabadzhov/xbqsr#readme
+  home: https://github.com/ikabadzhov/xbqsr
+  license: Apache-2.0
+  license_family: APACHE
+  license_file: LICENSE
+  summary: Cross-vendor GPU-accelerated Base Quality Score Recalibration (BQSR) implemented
+    in SYCL via AdaptiveCpp.
+build:
+  missing_dso_allowlist:
+  - '*/libcuda.so.1'
+  number: 0
+  run_exports:
+  - null
+  skip: true
+extra:
+  identifiers:
+  - doi:10.48550/arXiv.2611.31062
+  recipe-maintainers:
+  - ikabadzhov
+package:
+  name: xbqsr
+  version: 1.0.0
+requirements:
+  build:
+  - null
+  - null
+  - null
+  - cmake >=3.22
+  - ninja
+  host:
+  - adaptivecpp >=25.10.0,<26 cuda*
+  - cuda-cudart-dev
+  - cuda-version >=12.6,<13
+  - libboost-devel
+  - tbb-devel
+  - libdeflate
+  - zlib
+  run:
+  - cuda-cudart
+source:
+  sha256: 69b80fb0a0ccb83da2e1d834692f9c7cd0aa998c02e2d2fd6fdb400a2fdf9969
+  url: https://github.com/ikabadzhov/xbqsr/archive/refs/tags/v1.0.0.tar.gz
+test:
+  commands:
+  - bqsr --version | grep -qF "1.0.0"
+  - bqsr --help > /dev/null
+  - xbqsr --version | grep -qF "1.0.0"

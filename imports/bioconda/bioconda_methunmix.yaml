@@ -1,0 +1,39 @@
+about:
+  dev_url: https://github.com/Zhangmochen-zmc/MethUnmix
+  home: https://github.com/Zhangmochen-zmc/MethUnmix
+  license: MIT
+  license_file:
+  - LICENSE
+  - NOTICE
+  summary: Lightweight orchestration core for DNA methylation deconvolution
+build:
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+  script: -m pip install . -vv --no-deps --no-build-isolation
+extra:
+  recipe-maintainers:
+  - Zhangmochen-zmc
+package:
+  name: methunmix
+  version: 1.0.0
+requirements:
+  host:
+  - python >=3.10,<3.14
+  - pip
+  - setuptools >=68
+  - wheel
+  run:
+  - python >=3.10,<3.14
+source:
+  sha256: 6f45ec20d6059ab0fa59525bc0f0a8e27bfa1591e7ec27681aac19cb9e96c065
+  url: https://github.com/Zhangmochen-zmc/MethUnmix/releases/download/v1.0.0/methunmix-1.0.0.tar.gz
+test:
+  commands:
+  - methunmix --version
+  - methunmix --help
+  - methunmix adapter validate --json
+  imports:
+  - demethflow_core
+  - methunmix_assets

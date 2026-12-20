@@ -1,0 +1,59 @@
+about:
+  dev_url: https://github.com/oist/MFASeqPipeline
+  doc_url: https://github.com/oist/MFASeqPipeline#readme
+  home: https://github.com/oist/MFASeqPipeline
+  license: BSD-3-Clause
+  license_family: BSD
+  license_file:
+  - LICENSE
+  - pipelines/steps/velogp/LICENSE
+  summary: Pipelines for marker frequency analysis (MFA-seq) data, including replication
+    fork velocity estimation with VeloGP.
+build:
+  noarch: python
+  number: 0
+  run_exports:
+  - null
+  script: -m pip install . -vv --no-deps --no-build-isolation
+extra:
+  recipe-maintainers:
+  - fgp
+package:
+  name: mfaseq-pipeline
+  version: '1.1'
+requirements:
+  host:
+  - python >=3.10
+  - pip
+  - setuptools >=64
+  run:
+  - python >=3.10
+  - pyyaml
+  - biopython
+  - bcbio-gff
+  - intervaltree
+  - matplotlib-base
+  - numpy
+  - pandas
+  - pysam
+  - pytorch >=2.5
+  - bwa
+  - curl
+  - samtools >=1.4
+  - sra-tools >=3.1
+  - subread >=2.0.2
+  - unzip
+source:
+  sha256: 47428d9a4d0a1c1d9176fb4da34327d0fdf349e01007367dbd244874e09e4160
+  url: https://github.com/oist/MFASeqPipeline/releases/download/v1.1/MFASeqPipeline-1.1.tar.gz
+test:
+  commands:
+  - pip check
+  - arubaito --help
+  - mfaseq_mappability --help
+  - mfaseq_mapstats --help
+  - mfaseq_abundance --help
+  - mfaseq_velogp --help
+  - mfaseq_velomix --help
+  requires:
+  - pip

@@ -7,20 +7,26 @@ build:
   entry_points:
   - bacphlip=bacphlip.command_line:main
   noarch: python
-  number: 0
-  script: ' -m pip install . -vv --no-deps --ignore-installed'
+  number: 1
+  run_exports:
+  - null
+  script: ' -m pip install . -vv --no-deps --no-build-isolation --ignore-installed'
 package:
   name: bacphlip
   version: 0.9.6
 requirements:
   host:
+  - python >=3.8,<3.9
   - pip
-  - python >=3.6
+  - setuptools
+  - wheel
   run:
   - biopython >=1.7
+  - hmmer
   - joblib >=0.13
+  - numpy >=1.23.5,<1.24
   - pandas >=0.25
-  - python >=3.6
+  - python >=3.8,<3.9
   - scikit-learn ==0.23.1
 source:
   sha256: ce9c75630972b69158769e808ccc96821035147d7b3a415a2beda8e893870b38
@@ -28,5 +34,7 @@ source:
 test:
   commands:
   - bacphlip --help
+  - hmmsearch -h
   imports:
   - bacphlip
+  - sklearn.ensemble

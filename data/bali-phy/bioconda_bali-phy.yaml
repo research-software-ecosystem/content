@@ -19,7 +19,7 @@ extra:
   - biotools:bali-phy
 package:
   name: bali-phy
-  version: '4.3'
+  version: '4.4'
 requirements:
   build:
   - null
@@ -44,16 +44,17 @@ requirements:
   - xxhash
   - cli11 >=2.6.1
   - libutf8proc
+  - jemalloc
   - zstd
-  - zstd-static
   run:
-  - gnuplot
   - r-base
   - perl
   - python >=3
 source:
-  sha256: 02ea2f882ed55cd5cc1d4b15ceb56861c729f20f6302fbd3e65c8c61b848e3c6
-  url: https://github.com/bredelings/BAli-Phy/archive/refs/tags/4.3.tar.gz
+  patches:
+  - fix-double-round-trip-test.patch
+  sha256: 2bbea0e0f11c308cd209fdb140c3b4fdaa3d7369f2b167c77d6e0fd177b64f10
+  url: https://github.com/bredelings/BAli-Phy/archive/refs/tags/4.4.tar.gz
 test:
   commands:
   - bali-phy help
