@@ -31,6 +31,34 @@
                 "Training material"
             ],
             "url": "https://learn.biolang.dev"
+        },
+        {
+            "note": "The example scripts in JavaScript",
+            "type": [
+                "Quick start guide"
+            ],
+            "url": "https://samples.biolang.dev/files/bio-tools/javascript/"
+        },
+        {
+            "note": "The example scripts in Python",
+            "type": [
+                "Quick start guide"
+            ],
+            "url": "https://samples.biolang.dev/files/bio-tools/python/"
+        },
+        {
+            "note": "The example scripts in R",
+            "type": [
+                "Quick start guide"
+            ],
+            "url": "https://samples.biolang.dev/files/bio-tools/r/"
+        },
+        {
+            "note": "The example scripts of this entry in BioLang, Python, R and JavaScript, with their data and output",
+            "type": [
+                "Quick start guide"
+            ],
+            "url": "https://samples.biolang.dev/files/bio-tools/"
         }
     ],
     "download": [
@@ -73,7 +101,39 @@
     },
     "function": [
         {
-            "cmd": "bl run composition.bl",
+            "cmd": "bl run alignment.bl; python python/alignment.py; Rscript r/alignment.R; node javascript/alignment.mjs",
+            "input": [
+                {
+                    "data": {
+                        "term": "Nucleic acid sequence",
+                        "uri": "http://edamontology.org/data_2977"
+                    }
+                },
+                {
+                    "data": {
+                        "term": "Protein sequence",
+                        "uri": "http://edamontology.org/data_2976"
+                    }
+                }
+            ],
+            "note": "Global and local alignment of two DNA or protein sequences, with linear or affine gap costs. Example scripts: BioLang https://samples.biolang.dev/files/bio-tools/alignment.bl/ , Python https://samples.biolang.dev/files/bio-tools/python/alignment.py/ , R https://samples.biolang.dev/files/bio-tools/r/alignment.R/ , JavaScript https://samples.biolang.dev/files/bio-tools/javascript/alignment.mjs/",
+            "operation": [
+                {
+                    "term": "Pairwise sequence alignment",
+                    "uri": "http://edamontology.org/operation_0491"
+                }
+            ],
+            "output": [
+                {
+                    "data": {
+                        "term": "Sequence alignment",
+                        "uri": "http://edamontology.org/data_0863"
+                    }
+                }
+            ]
+        },
+        {
+            "cmd": "bl run composition.bl; python python/composition.py; Rscript r/composition.R; node javascript/composition.mjs",
             "input": [
                 {
                     "data": {
@@ -88,7 +148,7 @@
                     ]
                 }
             ],
-            "note": "Reads DNA sequences from a FASTA file and reports the length and GC content of each sequence as a table.",
+            "note": "Reads DNA sequences from a FASTA file and reports the length and GC content of each sequence as a table. Example scripts: BioLang https://samples.biolang.dev/files/bio-tools/composition.bl/ , Python https://samples.biolang.dev/files/bio-tools/python/composition.py/ , R https://samples.biolang.dev/files/bio-tools/r/composition.R/ , JavaScript https://samples.biolang.dev/files/bio-tools/javascript/composition.mjs/",
             "operation": [
                 {
                     "term": "Sequence composition calculation",
@@ -105,22 +165,152 @@
             ]
         },
         {
-            "cmd": "bl run plot.bl",
-            "note": "Draws plots from tables and biological data, and saves them as SVG, PNG or PDF.",
+            "cmd": "bl run diff_expr.bl; python python/diff_expr.py; Rscript r/diff_expr.R; node javascript/diff_expr.mjs",
+            "input": [
+                {
+                    "data": {
+                        "term": "Count matrix",
+                        "uri": "http://edamontology.org/data_3917"
+                    },
+                    "format": [
+                        {
+                            "term": "TSV",
+                            "uri": "http://edamontology.org/format_3475"
+                        }
+                    ]
+                }
+            ],
+            "note": "Tests each gene of a count matrix for a difference between two groups, and gives log2 fold changes and adjusted p-values. Example scripts: BioLang https://samples.biolang.dev/files/bio-tools/diff_expr.bl/ , Python https://samples.biolang.dev/files/bio-tools/python/diff_expr.py/ , R https://samples.biolang.dev/files/bio-tools/r/diff_expr.R/ , JavaScript https://samples.biolang.dev/files/bio-tools/javascript/diff_expr.mjs/",
+            "operation": [
+                {
+                    "term": "Differential gene expression profiling",
+                    "uri": "http://edamontology.org/operation_3223"
+                }
+            ],
+            "output": [
+                {
+                    "data": {
+                        "term": "P-value",
+                        "uri": "http://edamontology.org/data_1669"
+                    }
+                }
+            ]
+        },
+        {
+            "cmd": "bl run plot.bl; python python/plot.py; Rscript r/plot.R; node javascript/plot.mjs",
+            "input": [
+                {
+                    "data": {
+                        "term": "Matrix",
+                        "uri": "http://edamontology.org/data_2082"
+                    },
+                    "format": [
+                        {
+                            "term": "CSV",
+                            "uri": "http://edamontology.org/format_3752"
+                        },
+                        {
+                            "term": "TSV",
+                            "uri": "http://edamontology.org/format_3475"
+                        }
+                    ]
+                }
+            ],
+            "note": "Draws plots from tables and biological data, and saves them as SVG, PNG or PDF. Example scripts: BioLang https://samples.biolang.dev/files/bio-tools/plot.bl/ , Python https://samples.biolang.dev/files/bio-tools/python/plot.py/ , R https://samples.biolang.dev/files/bio-tools/r/plot.R/ , JavaScript https://samples.biolang.dev/files/bio-tools/javascript/plot.mjs/",
             "operation": [
                 {
                     "term": "Visualisation",
                     "uri": "http://edamontology.org/operation_0337"
                 }
+            ],
+            "output": [
+                {
+                    "data": {
+                        "term": "Plot",
+                        "uri": "http://edamontology.org/data_2884"
+                    },
+                    "format": [
+                        {
+                            "term": "PDF",
+                            "uri": "http://edamontology.org/format_3508"
+                        },
+                        {
+                            "term": "PNG",
+                            "uri": "http://edamontology.org/format_3603"
+                        },
+                        {
+                            "term": "SVG",
+                            "uri": "http://edamontology.org/format_3604"
+                        }
+                    ]
+                }
             ]
         },
         {
-            "cmd": "bl run statistics.bl",
-            "note": "Statistical tests and regression models on tables, including linear, generalised linear and mixed-effects models.",
+            "cmd": "bl run ttest.bl; python python/ttest.py; Rscript r/ttest.R; node javascript/ttest.mjs",
+            "input": [
+                {
+                    "data": {
+                        "term": "Matrix",
+                        "uri": "http://edamontology.org/data_2082"
+                    },
+                    "format": [
+                        {
+                            "term": "CSV",
+                            "uri": "http://edamontology.org/format_3752"
+                        },
+                        {
+                            "term": "TSV",
+                            "uri": "http://edamontology.org/format_3475"
+                        }
+                    ]
+                }
+            ],
+            "note": "Statistical tests and regression models on tables, including linear, generalised linear and mixed-effects models. Example scripts: BioLang https://samples.biolang.dev/files/bio-tools/ttest.bl/ , Python https://samples.biolang.dev/files/bio-tools/python/ttest.py/ , R https://samples.biolang.dev/files/bio-tools/r/ttest.R/ , JavaScript https://samples.biolang.dev/files/bio-tools/javascript/ttest.mjs/",
             "operation": [
                 {
                     "term": "Statistical calculation",
                     "uri": "http://edamontology.org/operation_2238"
+                }
+            ],
+            "output": [
+                {
+                    "data": {
+                        "term": "P-value",
+                        "uri": "http://edamontology.org/data_1669"
+                    }
+                }
+            ]
+        },
+        {
+            "cmd": "bl run variants.bl; python python/variants.py; Rscript r/variants.R; node javascript/variants.mjs",
+            "input": [
+                {
+                    "data": {
+                        "term": "Sequence variations",
+                        "uri": "http://edamontology.org/data_3498"
+                    },
+                    "format": [
+                        {
+                            "term": "VCF",
+                            "uri": "http://edamontology.org/format_3016"
+                        }
+                    ]
+                }
+            ],
+            "note": "Reads variants from a VCF file, filters them by quality and depth, and reports counts and the transition/transversion ratio. Example scripts: BioLang https://samples.biolang.dev/files/bio-tools/variants.bl/ , Python https://samples.biolang.dev/files/bio-tools/python/variants.py/ , R https://samples.biolang.dev/files/bio-tools/r/variants.R/ , JavaScript https://samples.biolang.dev/files/bio-tools/javascript/variants.mjs/",
+            "operation": [
+                {
+                    "term": "Variant filtering",
+                    "uri": "http://edamontology.org/operation_3675"
+                }
+            ],
+            "output": [
+                {
+                    "data": {
+                        "term": "Report",
+                        "uri": "http://edamontology.org/data_2048"
+                    }
                 }
             ]
         }
@@ -135,7 +325,7 @@
         "R",
         "Rust"
     ],
-    "lastUpdate": "2026-12-22T12:49:16.863648Z",
+    "lastUpdate": "2026-12-22T13:31:38.575086Z",
     "license": "MIT",
     "link": [
         {
