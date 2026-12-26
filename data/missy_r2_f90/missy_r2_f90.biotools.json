@@ -24,21 +24,35 @@
       ]
     }
   ],
-  "description": "MISSY Update 162 (OI15.07) offers 53 named menu destinations for real-time PCR (qPCR), online or offline. Fortran engines run in WebAssembly with an HTML, CSS and JavaScript interface.\n\n\u2022 MISSY R2 F90 \u00b7 27 views \u2014 Simulates thermal cycling, fluorescence and instrument faults, and exports virtual qPCR runs as RDMLt files.\n\n\u2022 MISSY \u00b7 8 sections \u2014 Imports qPCR runs, applies SOP rules and exports sample reports and control charts.\n\n\u2022 MISSY IXO IQ \u00b7 8 sections \u2014 Checks equipment qualification runs against certificate criteria and compares results across instruments and dates.\n\n\u2022 MISSY CATRINA \u00b7 10 destinations \u2014 Uses simulated qPCR data to explore PRAME expression and track engineered T cells.\n\nCATRINA includes 9 lessons and 1 workbench.\n\nDetailed module descriptions\nhttps://sourceforge.net/p/missy-r2-f90/wiki/Home/\n\nUpdate 162 DOI https://doi.org/10.5281/zenodo.25479913\n\nFirst version (25 November 2026, c952dcd) \u2014 https://missy-r2-f90.sourceforge.io/ \u00b7 Zenodo 24516953.",
+  "description": "MISSY P10t (OI15.29-P10t) is a browser suite for quantitative real-time PCR (qPCR) research and teaching. Its 53 menu destinations work online or after offline installation. Fortran engines run in WebAssembly alongside HTML, CSS and JavaScript.\n\n\u2022 MISSY R2 F90 (27 views) simulates a 384-well instrument, thermal cycling, fluorescence and faults. It exports virtual runs as RDMLt files.\n\n\u2022 MISSY (8 sections) imports runs, previews SOP rules, compares linked control charts and exports sample reports. It includes 21 synthetic training runs.\n\n\u2022 MISSY IXO IQ (8 sections) checks qualification runs against certificate criteria and compares instruments across dates. It includes four practice runs.\n\n\u2022 MISSY CATRINA (9 chapters and 1 workbench) uses 62 simulated examples to distinguish tumour PRAME RNA expression from engineered T-cell DNA persistence in blood.\n\nThe software has not been validated for laboratory release decisions.",
   "documentation": [
     {
-      "note": "Live application; the ? button in the bottom-right corner lists every voice command, key and mouse action.",
+      "note": "Technical report covering the four modules, data exchange, interface design, testing with pFUnit and engineering references including F Prime.",
       "type": [
         "General"
       ],
-      "url": "https://mihaiionitabio-alt.github.io/RDMLT/"
+      "url": "https://sourceforge.net/p/missy-r2-f90/wiki/Home/"
     },
     {
-      "note": "SourceForge wiki: getting started, virtual PCR, scenarios, schematics, voice commands, RDMLt export, verification and limits.",
+      "note": "MISSY 294 RT lists 294 design, implementation and testing requirements in the wiki.",
       "type": [
-        "User manual"
+        "Other"
       ],
-      "url": "https://sourceforge.net/p/missy-r2-f90/wiki/Home/"
+      "url": "https://sourceforge.net/p/missy-r2-f90/wiki/MISSY%20294%20RT/"
+    },
+    {
+      "note": "Offline installer with transfer progress, verification, repair and backup.",
+      "type": [
+        "Other"
+      ],
+      "url": "https://mihaiionitabio-alt.github.io/RDMLT/recovery/index.html"
+    },
+    {
+      "note": "P10t machine-readable dictionary of measurement names, units and sources.",
+      "type": [
+        "Other"
+      ],
+      "url": "https://github.com/mihaiionitabio-alt/RDMLT/blob/f9bc73f228a27319bfbcab7853c68ceec27aefa5/shared/measurements.json"
     },
     {
       "note": "Fortran module architecture with F Prime (F\u00b4) topology diagrams.",
@@ -70,6 +84,18 @@
     }
   ],
   "download": [
+    {
+      "note": "P10t participant ZIP for all four modules. SHA-256 8517015edeb5454c661f788cda0626c5f43065d4c386afd833325b720faf2d4e.",
+      "type": "Software package",
+      "url": "https://sourceforge.net/projects/missy-r2-f90/files/MISSY-P10t-OI15.29.zip/download",
+      "version": "OI15.29-P10t"
+    },
+    {
+      "note": "P10t source and browser distribution at commit f9bc73f.",
+      "type": "Source code",
+      "url": "https://github.com/mihaiionitabio-alt/RDMLT/tree/f9bc73f228a27319bfbcab7853c68ceec27aefa5",
+      "version": "OI15.29-P10t"
+    },
     {
       "note": "Participant ZIP for all four MISSY modules. DOI 10.5281/zenodo.25479913.",
       "type": "Software package",
@@ -126,12 +152,8 @@
           ]
         }
       ],
-      "note": "Simulates virtual real-time PCR runs from a run profile and exports .rdmlt packages with simulated fluorescence, run metadata, SOP information and telemetry; shows amplification and temperature charts and a results table. Artificial data.",
+      "note": "MISSY R2 F90 simulates a qPCR run from a profile. It displays temperature and fluorescence over time, supports instrument fault scenarios and saves simulation checkpoints. An RDMLt archive carries simulated measurements, run metadata, telemetry and SOP information into MISSY.",
       "operation": [
-        {
-          "term": "Virtual PCR",
-          "uri": "http://edamontology.org/operation_0307"
-        },
         {
           "term": "Modelling and simulation",
           "uri": "http://edamontology.org/operation_2426"
@@ -144,10 +166,49 @@
       "output": [
         {
           "data": {
-            "term": "Experimental measurement",
-            "uri": "http://edamontology.org/data_3108"
+            "term": "Data",
+            "uri": "http://edamontology.org/data_0006"
           },
           "format": [
+            {
+              "term": "ZIP format",
+              "uri": "http://edamontology.org/format_3987"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "data": {
+            "term": "Experimental measurement",
+            "uri": "http://edamontology.org/data_3108"
+          }
+        }
+      ],
+      "note": "MISSY imports IXO, EDS, EDT, RDML, RDMLt, ZPCR and PCRD files. It reads embedded profiles from RDMLt, previews standard operating procedure (SOP) rules on synthetic values and separates run decisions from control chart alerts. Users can inspect linked charts and export sample reports and analysis bundles.",
+      "operation": [
+        {
+          "term": "Data analysis",
+          "uri": "http://edamontology.org/operation_2945"
+        },
+        {
+          "term": "Visualisation",
+          "uri": "http://edamontology.org/operation_0337"
+        }
+      ],
+      "output": [
+        {
+          "data": {
+            "term": "Report",
+            "uri": "http://edamontology.org/data_2048"
+          },
+          "format": [
+            {
+              "term": "CSV",
+              "uri": "http://edamontology.org/format_3752"
+            },
             {
               "term": "ZIP format",
               "uri": "http://edamontology.org/format_3987"
@@ -163,6 +224,106 @@
             {
               "term": "PNG",
               "uri": "http://edamontology.org/format_3603"
+            },
+            {
+              "term": "SVG",
+              "uri": "http://edamontology.org/format_3604"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "data": {
+            "term": "Experimental measurement",
+            "uri": "http://edamontology.org/data_3108"
+          }
+        }
+      ],
+      "note": "MISSY IXO IQ compares instrument qualification runs in IXO files against certificate criteria. It charts quantification cycle (Cq) and melting temperature by instrument and date, displays amplification and melting curves and exports individual plots, CSV data and ZIP bundles.",
+      "operation": [
+        {
+          "term": "Data analysis",
+          "uri": "http://edamontology.org/operation_2945"
+        },
+        {
+          "term": "Visualisation",
+          "uri": "http://edamontology.org/operation_0337"
+        }
+      ],
+      "output": [
+        {
+          "data": {
+            "term": "Report",
+            "uri": "http://edamontology.org/data_2048"
+          },
+          "format": [
+            {
+              "term": "CSV",
+              "uri": "http://edamontology.org/format_3752"
+            },
+            {
+              "term": "ZIP format",
+              "uri": "http://edamontology.org/format_3987"
+            }
+          ]
+        },
+        {
+          "data": {
+            "term": "Plot",
+            "uri": "http://edamontology.org/data_2884"
+          },
+          "format": [
+            {
+              "term": "PNG",
+              "uri": "http://edamontology.org/format_3603"
+            },
+            {
+              "term": "SVG",
+              "uri": "http://edamontology.org/format_3604"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "input": [
+        {
+          "data": {
+            "term": "Data",
+            "uri": "http://edamontology.org/data_0006"
+          },
+          "format": [
+            {
+              "term": "JSON",
+              "uri": "http://edamontology.org/format_3464"
+            }
+          ]
+        }
+      ],
+      "note": "MISSY CATRINA combines narrated lessons with a simulation workbench. It models PRAME expression in tumour samples and engineered T-cell persistence in blood as separate measurements. Simulated RDMLt exports can be reviewed in MISSY.",
+      "operation": [
+        {
+          "term": "Modelling and simulation",
+          "uri": "http://edamontology.org/operation_2426"
+        },
+        {
+          "term": "Visualisation",
+          "uri": "http://edamontology.org/operation_0337"
+        }
+      ],
+      "output": [
+        {
+          "data": {
+            "term": "Data",
+            "uri": "http://edamontology.org/data_0006"
+          },
+          "format": [
+            {
+              "term": "ZIP format",
+              "uri": "http://edamontology.org/format_3987"
             }
           ]
         }
@@ -174,11 +335,11 @@
     "JavaScript",
     "Fortran"
   ],
-  "lastUpdate": "2026-12-21T10:40:14.189196Z",
+  "lastUpdate": "2026-12-26T22:11:10.120417Z",
   "license": "GPL-3.0",
   "link": [
     {
-      "note": "Update 162 includes Fortran simulation engines compiled to WebAssembly, HTML, CSS and JavaScript. See VERSIONS.md for both releases.",
+      "note": "Source repository for the four modules. The file shared/versions.json records component versions.",
       "type": [
         "Repository"
       ],
@@ -210,20 +371,32 @@
         "Mirror"
       ],
       "url": "https://missy-r2-f90.sourceforge.io/"
+    },
+    {
+      "note": "Open the browser console for MISSY, MISSY IXO IQ, MISSY R2 F90 and MISSY CATRINA.",
+      "type": [
+        "Other"
+      ],
+      "url": "https://mihaiionitabio-alt.github.io/RDMLT/console.html"
     }
   ],
   "maturity": "Emerging",
   "name": "MISSY R2 F90",
   "operatingSystem": [
     "Linux",
-    "Mac",
-    "Windows"
+    "Windows",
+    "Mac"
   ],
   "otherID": [
     {
       "type": "doi",
       "value": "doi:10.5281/zenodo.24516953",
       "version": "2026.11.25"
+    },
+    {
+      "type": "doi",
+      "value": "doi:10.5281/zenodo.25479913",
+      "version": "Update 162 (OI15.07)"
     }
   ],
   "owner": "mihai",
@@ -246,19 +419,16 @@
       "uri": "http://edamontology.org/topic_3524"
     },
     {
-      "term": "Laboratory techniques",
-      "uri": "http://edamontology.org/topic_3361"
-    },
-    {
       "term": "Data visualisation",
       "uri": "http://edamontology.org/topic_0092"
     },
     {
-      "term": "Software engineering",
-      "uri": "http://edamontology.org/topic_3372"
+      "term": "Data quality management",
+      "uri": "http://edamontology.org/topic_3572"
     }
   ],
   "version": [
+    "OI15.29-P10t",
     "2026.11.25",
     "Update 162 (OI15.07)"
   ]
