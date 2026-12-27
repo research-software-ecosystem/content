@@ -1,11 +1,19 @@
 about:
   description: 'spaclone reads a spatial transcriptome and an immune-receptor table
-    from any mainstream tool, tests whether
+    from any mainstream short-read or long-read
 
-    receptor positions can be trusted, maps class-switch and somatic-hypermutation
-    hotspots with their transcriptome
+    tool (10x Visium, Curio Seeker, Stereo-seq, Xenium, Slide-seqV2; AIRR, Cell Ranger,
+    TRUST4, MiXCR, SIRUP,
 
-    identity, places lineage trees on the tissue and runs sciCSR-style class-switch
+    Spatial VDJ, SPTCR-seq), tests whether receptor positions can be trusted, provides
+    technology-adaptive long-read
+
+    BCR/TCR preprocessing (R2C2 ONT, 1D ONT, PacBio HiFi), maps class-switch and somatic-hypermutation
+    hotspots with
+
+    their transcriptome identity, places germline-rooted lineage trees on tissue and
+    runs sciCSR-style class-switch
+
     dynamics on spatial graphs.
 
     '
@@ -21,7 +29,7 @@ build:
   entry_points:
   - spaclone = spaclone.cli:main
   noarch: python
-  number: 0
+  number: 1
   run_exports:
   - null
   script: -m pip install . --no-deps --no-build-isolation --no-cache-dir -vvv
@@ -59,6 +67,11 @@ test:
   - spaclone --help
   imports:
   - spaclone
+  - spaclone.pp.longread
+  - spaclone.pp.noise
+  - spaclone.pp.stereoir
+  - spaclone.ext.backends
+  - spaclone.io.spatial_vdj
   requires:
   - python 3.11
   - pip

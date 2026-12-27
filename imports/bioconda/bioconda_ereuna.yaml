@@ -1,0 +1,58 @@
+about:
+  dev_url: https://github.com/iKaiao/Ereuna
+  doc_url: https://github.com/iKaiao/Ereuna/wiki
+  home: https://github.com/iKaiao/Ereuna
+  license: Apache-2.0
+  license_family: APACHE
+  license_file:
+  - LICENSE
+  - NOTICE
+  - THIRD_PARTY_NOTICES.md
+  - RUST-STANDARD-LIBRARY-LICENSES.html
+  summary: Paired-end bacterial RNA-seq differential-expression workflow
+build:
+  number: 0
+  run_exports:
+  - null
+  script:
+  - SDKROOT="$(env -u SDKROOT xcrun --sdk macosx --show-sdk-path)"
+  - export SDKROOT CONDA_BUILD_SYSROOT="$SDKROOT"
+  - cp "$BUILD_PREFIX/share/doc/rust/COPYRIGHT-library.html" RUST-STANDARD-LIBRARY-LICENSES.html
+  - cargo install -v --locked --no-track --root "$PREFIX" --path .
+extra:
+  additional-platforms:
+  - linux-aarch64
+  - osx-arm64
+  recipe-maintainers:
+  - iKaiao
+package:
+  name: ereuna
+  version: 0.1.0
+requirements:
+  build:
+  - null
+  - null
+  - null
+  run:
+  - openjdk 17.*
+  - trimmomatic 0.40.*
+  - bowtie2
+  - subread >=2.0.2
+  - font-ttf-dejavu-sans-mono
+source:
+  sha256: e5c1990bc2caff1928d39f55dbf2bbcf702c174ad4460c03eb402cafd6e96717
+  url: https://github.com/iKaiao/Ereuna/archive/refs/tags/v0.1.0-apache.tar.gz
+test:
+  commands:
+  - ereuna --version | grep -Fx "ereuna 0.1.0"
+  - ereuna rnaseq --help
+  - command -v trimmomatic
+  - java -version
+  - bowtie2-align-s --version
+  - command -v bowtie2-align-l
+  - command -v bowtie2-build-s
+  - command -v bowtie2-build-l
+  - command -v bowtie2-inspect-s
+  - command -v bowtie2-inspect-l
+  - featureCounts -v
+  - test -n "$(find "$PREFIX/share" -name TruSeq3-PE.fa -print)"

@@ -1,30 +1,13 @@
 about:
-  description: "Given an MS run in the mzLite or mzml format and a list of a list\
-    \ of peptides deduced by alignment., this tool iterates accross all and performs\
-    \ an XIC extration and quantification in similar to the PSMbasedQuantification\
-    \ tool. \nOne of the drawbacks of data-dependent acquisition is the stochastic\
-    \ nature of peptide ion selection for MSMS fragmentation as a prerequisite for\
-    \ peptide identification and quantification. A way to overcome this drawback is\
-    \ the transfer of identified ions from one run to another using the assumption\
-    \ that the run is merely lacking a successful MSMS scan, but still containing\
-    \ the peptide itself. \nFor each peptide ion the tools uses the scan time prediction\
-    \ derived using the quant based alignment tool to extract a XIC. To refine the\
-    \ derived scan time estimate, we then locally align the extracted XIC to the XIC\
-    \ of the aligned peptide using dynamic time warping. \nUsing this scan time estimate,\
-    \ we use wavelet based peak detection techniques to identify all peaks present\
-    \ in the XIC and select the most probable peak as our target for quantification.\
-    \ Using parameter estimation techniques we subsequently use peak fitting to fit\
-    \ a set of two gaussian models to the detected peak, from whom the one with the\
-    \ better fit is selected. This allows us not only to report how well the signal\
-    \ fitted to the theoretical expected peak shape but also to obtain accurate estimates\
-    \ for the peak area, our estimator for peptide ion abundance.\n"
+  description: 'QuantBasedAlignment predicts where a peptide ion identified in another
+    run should elute in this run.
+
+    '
   dev_url: https://github.com/CSBiology/ProteomIQon
-  doc_url: https://csbiology.github.io/ProteomIQon/tools/AlignmentBasedQuantification.html
+  doc_url: https://csbiology.github.io/ProteomIQon/tools/alignment-based-quantification/
   home: https://csbiology.github.io/ProteomIQon/
   license: MIT
-  summary: Given an MS run in the mzLite or mzml format and a list of a list of peptides
-    deduced by alignment, this tool iterates accross all and performs an XIC extration
-    and quantification in similar to the PSMbasedQuantification tool.
+  summary: Quantifies peptide ions at retention times predicted by cross-run alignment.
 build:
   noarch: generic
   number: 0
@@ -32,7 +15,7 @@ build:
   - null
 package:
   name: proteomiqon-alignmentbasedquantification
-  version: 0.0.4
+  version: 0.1.1
 requirements:
   build:
   - null
@@ -42,8 +25,8 @@ requirements:
   - dotnet-runtime >=10.0, <11.0
   - zlib
 source:
-  sha256: 8787adfdff3521d41c5287342147cb131c12156bd83ce6228a996c8a9309ad11
-  url: https://www.nuget.org/api/v2/package/ProteomIQon.AlignmentBasedQuantification/0.0.4
+  sha256: caa5d9597740b0b81570f0e497b95a09a79270dfaec3840dfacae75eef5b8a6d
+  url: https://www.nuget.org/api/v2/package/ProteomIQon.AlignmentBasedQuantification/0.1.1
 test:
   commands:
   - test -x "$PREFIX/bin/proteomiqon-alignmentbasedquantification"

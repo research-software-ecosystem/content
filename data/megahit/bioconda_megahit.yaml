@@ -1,6 +1,6 @@
 about:
   dev_url: https://github.com/voutcn/megahit
-  doc_url: https://github.com/voutcn/megahit/blob/v1.2.9/README.md
+  doc_url: https://github.com/voutcn/megahit/blob/1.2.10/README.md
   home: https://github.com/voutcn/megahit
   license: GPL-3.0-or-later
   license_family: GPL3
@@ -8,7 +8,7 @@ about:
   summary: 'MEGAHIT: An ultra-fast single-node solution for large and complex metagenomics
     assembly via succinct de Bruijn graph.'
 build:
-  number: 8
+  number: 0
   run_exports:
   - null
 extra:
@@ -23,11 +23,12 @@ extra:
   - doi:10.1016/j.ymeth.2016.02.020
 package:
   name: megahit
-  version: 1.2.9
+  version: 1.2.10
 requirements:
   build:
   - ninja
   - cmake <4
+  - null
   - null
   - pkg-config
   host:
@@ -40,14 +41,11 @@ requirements:
   - llvm-openmp
   - python
 source:
-  patches:
-  - 0001-master.patch
-  - linux-aarch64-support-pr-368.patch
-  - gcc-13-support-pr-366.patch
-  sha256: 09026eb07cc4e2d24f58b0a13f7a826ae8bb73da735a47cb1cbe6e4693118852
-  url: https://github.com/voutcn/megahit/archive/v1.2.9.tar.gz
+  sha256: 9b197166bea1df7b75c755b4864009e7e0b6f7cda958a43ba53f26307c414b00
+  url: https://github.com/voutcn/megahit/archive/1.2.10.tar.gz
 test:
   commands:
-  - test -x ${PREFIX}/bin/megahit
-  - megahit --test --kmin-1pass || (echo "error log:" && cat /tmp/megahit_test_*/log
+  - megahit --test -t 4 -o test_default || (echo "error log:" && cat test_default/log
+    && exit 1)
+  - megahit --test -t 4 --kmin-1pass -o test_1pass || (echo "error log:" && cat test_1pass/log
     && exit 1)

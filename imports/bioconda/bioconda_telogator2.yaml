@@ -15,38 +15,36 @@ about:
 
     '
   dev_url: https://github.com/zstephens/telogator2
-  doc_url: https://github.com/zstephens/telogator2/blob/main/README.md
+  doc_url: https://github.com/zstephens/telogator2/blob/2.3.1/README.md
   home: https://github.com/zstephens/telogator2
   license: MIT
   license_family: MIT
   license_file: LICENSE
-  summary: Analyze allele-specific telomere length from PacBio and Nanopore reads
+  summary: Analyze allele-specific telomere length from PacBio and Nanopore reads.
 build:
   entry_points:
-  - telogator2=telogator2:main
-  - make_telogator_ref=make_telogator_ref:main
+  - telogator2 = telogator2:main
+  - make_telogator_ref = make_telogator_ref:main
   noarch: python
   number: 0
   run_exports:
   - null
-  script: -m pip install . -vv --no-deps --no-build-isolation
+  script: -m pip install . -vvv --no-deps --no-build-isolation --no-cache-dir
 extra:
-  additional-platforms:
-  - linux-aarch64
-  - osx-arm64
   recipe-maintainers:
   - smeds
   - zstephens
 package:
   name: telogator2
-  version: 2.2.3
+  version: 2.3.1
 requirements:
   host:
-  - python >=3.10
+  - python >=3.9
   - pip
   - setuptools >=61.0
   run:
-  - python >=3.10
+  - python >=3.9
+  - parasail-python >=1.3.4
   - biopython >=1.86
   - matplotlib-base >=3.3.4
   - numpy >=1.19.0
@@ -55,8 +53,8 @@ requirements:
   - scipy >=1.6.0
   - minimap2
 source:
-  sha256: 9d6ee33773dddb612cf045a586d6bb1dbcfad5ea1804f0684ecc21cecb2c9e69
-  url: https://github.com/zstephens/telogator2/archive/refs/tags/v2.2.3.tar.gz
+  sha256: 452eea8907171b869cd511460a1a39c81f07212660ebc7e8486f58a780c1ac62
+  url: https://github.com/zstephens/telogator2/archive/refs/tags/v2.3.1.tar.gz
 test:
   commands:
   - telogator2 --help

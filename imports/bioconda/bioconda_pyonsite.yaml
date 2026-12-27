@@ -1,43 +1,48 @@
 about:
   dev_url: https://www.github.com/bigbio/onsite
+  doc_url: https://github.com/bigbio/onsite/blob/v0.0.6/README.md
   home: https://www.github.com/bigbio/onsite
   license: MIT
+  license_family: MIT
   license_file: LICENSE
-  summary: 'onsite: mass spectrometry post-translational localization tool'
+  summary: 'onsite: mass spectrometry post-translational localization tool.'
 build:
   entry_points:
   - onsite = onsite.onsitec:main
   - ascore = onsite.ascore.cli:main
   - phosphors = onsite.phosphors.cli:main
   - lucxor = onsite.lucxor.cli:main
+  - phospho-scoring = onsite.ascore.cli:main
+  - phosphors-scoring = onsite.phosphors.cli:main
   noarch: python
   number: 0
   run_exports:
   - null
-  script: -m pip install . -vv --no-deps --no-build-isolation
+  script: -m pip install . -vvv --no-deps --no-build-isolation --no-cache-dir
 extra:
+  identifiers:
+  - doi:10.1021/acs.jproteome.6c00570
   recipe-maintainers:
   - ypriverol
   - weizhongchun
 package:
   name: pyonsite
-  version: 0.0.5
+  version: 0.0.6
 requirements:
   host:
-  - python >=3.11,<3.13
+  - python >=3.11
   - poetry-core
   - pip
   run:
-  - python >=3.11,<3.13
-  - pyopenms >=3.5.0
-  - eigen >=3.4.0
-  - numpy >=1.26.0
-  - scipy >=1.16.0
+  - python >=3.11
+  - pyopenms >=3.6.0
+  - numpy >=2.3.2
+  - scipy >=1.16.1
   - click >=8.0.0
   - pyarrow
 source:
-  sha256: eb228d2681586d5ef454c0c08697d9ac35768944d60db9bf08dea7645334814f
-  url: https://pypi.io/packages/source/p/pyonsite/pyonsite-0.0.5.tar.gz
+  sha256: 8fa2e2ef78c5983b816e8bddb18f6d5720c3016acb29750f019879c67a63613d
+  url: https://pypi.org/packages/source/p/pyonsite/pyonsite-0.0.6.tar.gz
 test:
   commands:
   - pip check
@@ -47,5 +52,3 @@ test:
   - lucxor --help
   imports:
   - onsite
-  requires:
-  - pip

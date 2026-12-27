@@ -5,7 +5,9 @@ about:
 
     in a single analysis. It uses a junction-informed Expectation-Maximization
 
-    algorithm operating on a joint gene+TE feature space.
+    algorithm operating on a joint gene+TE feature space. Long-read mode
+
+    (--long_read) requires the compiled majec-core package.
 
     '
   dev_url: https://github.com/calico/majec
@@ -18,14 +20,14 @@ build:
   entry_points:
   - majec_run_pipeline = majec.pipeline:main
   - majec_precompute_annotations = majec.preprocess:main
-  - majec_build_db = majec.database:main
+  - majec_build_db = majec.cli:build_db
   - majec_add_norm_factors = majec.tools.normalization:main
   - majec_prepare_deseq2 = majec.analysis.deseq2:main
-  - majec_visualize = majec.analysis.visualization:main
+  - majec_visualize = majec.cli:visualize
   - majec_calc_frag_len = majec.tools.fragment_lengths:main
-  - majec_calc_thresholds = majec.tools.thresholds:main
+  - majec_calc_thresholds = majec.cli:calc_thresholds
   noarch: python
-  number: 1
+  number: 0
   run_exports:
   - null
   script: -m pip install . -vv --no-deps --no-build-isolation
@@ -34,12 +36,12 @@ extra:
   - ajfirestone
 package:
   name: majec
-  version: 0.2.0
+  version: 0.3.0
 requirements:
   host:
   - python >=3.11
   - pip
-  - poetry-core >=1.0.0
+  - poetry-core >=2.0.0
   run:
   - python >=3.11
   - numpy >=2.3
@@ -47,12 +49,11 @@ requirements:
   - scipy >=1.16
   - pysam >=0.22
   - polars >=1.33
-  - samtools >=1.20
   - subread >=2.0.2
   - sqlite
 source:
-  sha256: dbbec6f1bf2bb32113d50ddf8a87185faeeda5e52659031d04008a78e2a06f9c
-  url: https://pypi.org/packages/source/m/majec/majec-0.2.0.tar.gz
+  sha256: a4bb1f529255ac02d41720405e51cf969fb0d0e532059044e93c3f118bbbaf49
+  url: https://pypi.org/packages/source/m/majec/majec-0.3.0.tar.gz
 test:
   commands:
   - majec_run_pipeline --help

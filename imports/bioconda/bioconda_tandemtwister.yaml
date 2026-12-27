@@ -16,25 +16,32 @@ about:
   license: BSD-3-Clause-Non-Commercial
   license_family: BSD
   license_file: LICENSE
-  summary: Detection of interleaved and embedded tandem repeats from long reads
+  summary: Detection of interleaved and embedded tandem repeats from long reads.
 build:
   number: 0
   run_exports:
   - null
   skip: true
 extra:
+  additional-platforms:
+  - osx-arm64
+  identifiers:
+  - doi:10.1093/nargab/lqag096
   recipe-maintainers:
   - lionward
 package:
   name: tandemtwister
-  version: 0.2.0
+  version: 0.4.1
 requirements:
   build:
   - null
-  - make 4.4.1
+  - null
+  - make ==4.4.1
   host:
   - libdeflate >=1.22,<1.26
   - htslib ==1.22.1
+  - abpoa ==1.5.7
+  - zlib
   - mlpack ==4.5.0
   - cereal ==1.3.2
   - spdlog ==1.15.3
@@ -42,13 +49,12 @@ requirements:
   - libgomp
   run:
   - htslib ==1.22.1
-  - mlpack ==4.5.0
   - fmt ==11.2.0
   - libgomp
 source:
-  sha256: 9c278a0ae55ae54222166fe6d9ee890ff5ec68c9a382587125916ec78cd77976
-  url: https://github.com/Lionward/tandemtwister/archive/refs/tags/v0.2.0.tar.gz
+  sha256: a42c15993f4bab2fb680cff179e718de87ab6f0a222500101f78a96e7ae9f77a
+  url: https://github.com/Lionward/tandemtwister/archive/refs/tags/v0.4.1.tar.gz
 test:
   commands:
   - test -f ${PREFIX}/bin/tandemtwister
-  - tandemtwister --help 2>&1 | head -n 1
+  - tandemtwister --version 2>&1 | grep -q "0.4.1"

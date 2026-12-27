@@ -16,17 +16,20 @@ extra:
   - osx-arm64
 package:
   name: blobtk
-  version: 0.8.0
+  version: 0.9.3
 requirements:
   build:
   - null
   - null
   - null
+  - null
+  - cargo-bundle-licenses
   - cmake
   - make
-  - clangdev
-  - llvmlite
   - pkg-config
+  - clang
+  - libclang
+  - libclang
   host:
   - python
   - pip
@@ -34,14 +37,20 @@ requirements:
   - curl
   - wget
   - openssl
+  - libiconv
   - zlib
   run:
   - python
 source:
-  sha256: a32c7e532a550b74cbbf649e7d1d37879f6404336ca5d4c5c7690d9d4d0a8c19
-  url: https://github.com/genomehubs/blobtk/archive/0.8.0.tar.gz
+  sha256: a7285e759d65b4a87000630fb27cf1490880263043e3a293784244dd1c43aafd
+  url: https://github.com/genomehubs/blobtk/archive/0.9.3.tar.gz
 test:
   commands:
+  - blobtk --version
   - blobtk --help
+  - blobtk depth --help
+  - blobtk filter --help
+  - blobtk plot --help
+  - python -c "from blobtk import depth, filter, plot"
   imports:
   - blobtk

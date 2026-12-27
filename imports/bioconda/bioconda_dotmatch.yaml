@@ -31,7 +31,7 @@ extra:
   - dnncha
 package:
   name: dotmatch
-  version: 0.7.0
+  version: 0.8.0
 requirements:
   build:
   - null
@@ -46,17 +46,17 @@ requirements:
   - python
   - tomli
 source:
-  sha256: c1b2bae12b56738c76d0b24d095c1c3c1deb42242c4553913187122de0575bd1
-  url: https://github.com/dnncha/dotmatch/archive/refs/tags/v0.7.0.tar.gz
+  sha256: 614f4fd41419139a53d33601d6780eaf64b59fc3ad3dead4681b8bd05388b47a
+  url: https://github.com/dnncha/dotmatch/archive/refs/tags/v0.8.0.tar.gz
 test:
   commands:
   - python -c "import assaycode, dotmatch; assert assaycode.engine is dotmatch; assert
     dotmatch.distance('ACGT', 'AGGT') == 1"
   - python -c "from dotmatch.native import find_native_cli; p=find_native_cli(); assert
     p.name == 'dotmatch-native' and p.exists()"
-  - assaycode --version | grep '^assaycode 0.7.0 (DotMatch engine 0.7.0)$'
+  - assaycode --version | grep '^assaycode 0.8.0 (DotMatch engine 0.8.0)$'
   - assaycode --help | grep 'additive assay-level identity'
-  - dotmatch --version | grep '^dotmatch 0.7.0$'
+  - dotmatch --version | grep '^dotmatch 0.8.0$'
   - dotmatch dist ACGT AGGT | grep '^1$'
   - dotmatch leq 1 ACGT AGGT | grep '^true$'
   - 'dotmatch citation | grep ''Citation metadata: CITATION.cff'''

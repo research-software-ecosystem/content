@@ -1,0 +1,57 @@
+about:
+  description: 'majec-core is the compiled BAM scanner, equivalence-class builder
+    and
+
+    junction-prior kernels used by MAJEC (bioconda package majec). Short-read
+
+    runs can fall back to MAJEC''s pure-Python pysam builder; long-read mode
+
+    (--long_read) requires majec-core.
+
+    '
+  dev_url: https://github.com/calico/majec
+  home: https://github.com/calico/majec
+  license: Apache-2.0
+  license_family: Apache
+  license_file:
+  - LICENSE
+  - THIRDPARTY.yml
+  summary: Compiled (Rust) equivalence-class builder and junction-prior kernels for
+    MAJEC
+build:
+  number: 0
+  run_exports:
+  - null
+  script:
+  - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
+  - -m pip install . -vv --no-deps --no-build-isolation --no-cache-dir
+  skip: true
+extra:
+  additional-platforms:
+  - linux-aarch64
+  - osx-arm64
+  recipe-maintainers:
+  - ajfirestone
+package:
+  name: majec-core
+  version: 0.3.0
+requirements:
+  build:
+  - null
+  - null
+  - cargo-bundle-licenses
+  host:
+  - python
+  - pip
+  - maturin >=1.9.3,<2
+  run:
+  - python
+source:
+  sha256: b05d19ee565072e1a4f320c3ada3ed855123a51c2b5c163a4ccb8b7c2af32b46
+  url: https://pypi.org/packages/source/m/majec-core/majec_core-0.3.0.tar.gz
+test:
+  commands:
+  - python -c "import majec_core as m; print(m.JUNCTION_COUNT_RULE, m.JUNCTION_PRIORS_RULE,
+    m.LONG_READ_RULE)"
+  imports:
+  - majec_core

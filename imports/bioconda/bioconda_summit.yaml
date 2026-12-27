@@ -24,8 +24,8 @@ build:
   run_exports:
   - null
   script_env:
-  - SUMMIT_SOURCE_COMMIT=cdd08116b18176f9109883577ce3030477d1bcb9
-  - SUMMIT_SOURCE_TREE_SHA256=5583d78c5f45559730fdedd5bbdf94ad1cbbf3d859aded4d8e9a5098d670ad0b
+  - SUMMIT_SOURCE_COMMIT=0b2354ced3697ccb51c672689ad65e6c345cd104
+  - SUMMIT_SOURCE_TREE_SHA256=748330be54916edd6fc809561b5ad669d371262a023c997561f809539c0d6023
   skip: true
 extra:
   additional-platforms:
@@ -36,7 +36,7 @@ extra:
   - bronsonj98
 package:
   name: summit
-  version: 1.0.1
+  version: 1.1.0
 requirements:
   build:
   - null
@@ -68,23 +68,26 @@ requirements:
   - libblas * *openblas
   - libcblas * *openblas
 source:
-  sha256: 3572522d1fa07498a34619b317ea4f5786896bddc861ac4145a40384f2f325ad
-  url: https://github.com/sriramlab/SUMMIT/archive/refs/tags/v1.0.1.tar.gz
+  sha256: 4cc62f743e7f87774af90bddaf62c7b883abce6967907c224ce947b19993800a
+  url: https://github.com/sriramlab/SUMMIT/archive/refs/tags/v1.1.0.tar.gz
 test:
   commands:
   - pip check
-  - summit --version | grep -qx "summit 1.0.1"
+  - summit --version | grep -qx "summit 1.1.0"
   - summit --help > /dev/null
+  - summit fit --help > /dev/null
+  - summit sumstats --help > /dev/null
   - summit pgs --help > /dev/null
   - summit reference --help > /dev/null
   - summit admixed-ld --help > /dev/null
   - python -c "from summit import gxeldcore as g; b = g.build_info(); assert (b.get('source_commit'),
-    b.get('source_tree_sha256')) == ('cdd08116b18176f9109883577ce3030477d1bcb9', '5583d78c5f45559730fdedd5bbdf94ad1cbbf3d859aded4d8e9a5098d670ad0b'),
+    b.get('source_tree_sha256')) == ('0b2354ced3697ccb51c672689ad65e6c345cd104', '748330be54916edd6fc809561b5ad669d371262a023c997561f809539c0d6023'),
     b"
   imports:
   - summit
   - summit.gwldcore
   - summit.winldcore
   - summit.gxeldcore
+  - summit.gwascore
   requires:
   - pip
