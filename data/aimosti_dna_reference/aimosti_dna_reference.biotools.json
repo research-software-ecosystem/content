@@ -1,0 +1,228 @@
+{
+    "accessibility": "Open access (with restrictions)",
+    "additionDate": "2026-12-20T00:44:02.424780Z",
+    "biotoolsCURIE": "biotools:aimosti_dna_reference",
+    "biotoolsID": "aimosti_dna_reference",
+    "cost": "Free of charge",
+    "credit": [
+        {
+            "name": "Raine Laurila",
+            "note": "Founder of Aimosti Oy.",
+            "orcidid": "https://orcid.org/0009-0004-6916-1467",
+            "typeEntity": "Person",
+            "typeRole": [
+                "Developer",
+                "Maintainer",
+                "Primary contact"
+            ],
+            "url": "https://www.aimosti.com/about/raine-laurila"
+        },
+        {
+            "name": "Aimosti Oy",
+            "note": "Finnish limited company, Business ID 3630145-4, Oulu, Finland. Contact through the helpdesk link.",
+            "typeEntity": "Institute",
+            "typeRole": [
+                "Provider"
+            ],
+            "url": "https://www.aimosti.com/about"
+        }
+    ],
+    "description": "Read-only MCP server and JSON API with short, sourced reference summaries for consumer genetics: pharmacogenes, medications with gene-based guidance, inherited conditions, genetics terms, guides, rs numbers discussed on Aimosti's pages, and where each DNA company keeps its raw data download. For one medication it returns every CPIC gene-drug pair and every row of the FDA Table of Pharmacogenetic Associations (about 300 medications). It also reports how much of a reference panel each consumer DNA file type was measured to read, and identifies a DNA file's type, genome build and chip vendor from its header lines where the header names them. It takes no genotypes, uploads or personal data and returns no personal results. Every record carries its sources and a link to its page. Free, with no account or key. Educational reference, not medical advice.",
+    "documentation": [
+        {
+            "note": "OpenAPI document.",
+            "type": [
+                "API documentation"
+            ],
+            "url": "https://www.aimosti.com/api/v1/openapi.json"
+        },
+        {
+            "note": "Tools, prompts, API routes, terms, logging and version policy.",
+            "type": [
+                "API documentation"
+            ],
+            "url": "https://www.aimosti.com/developers"
+        },
+        {
+            "type": [
+                "Citation instructions"
+            ],
+            "url": "https://www.aimosti.com/developers#cite"
+        },
+        {
+            "type": [
+                "Terms of use"
+            ],
+            "url": "https://www.aimosti.com/developers#terms"
+        }
+    ],
+    "editPermission": {
+        "type": "private"
+    },
+    "function": [
+        {
+            "input": [
+                {
+                    "data": {
+                        "term": "Drug name",
+                        "uri": "http://edamontology.org/data_2899"
+                    }
+                },
+                {
+                    "data": {
+                        "term": "Gene symbol",
+                        "uri": "http://edamontology.org/data_1026"
+                    }
+                },
+                {
+                    "data": {
+                        "term": "dbSNP ID",
+                        "uri": "http://edamontology.org/data_1106"
+                    }
+                }
+            ],
+            "note": "Lookups by gene symbol, medication name (generic or brand, up to ten at once), condition name, genetics term, guide key, DNA company or rs number, plus word search over guides. Served as 12 MCP tools and as JSON over GET routes under /api/v1.",
+            "operation": [
+                {
+                    "term": "Data retrieval",
+                    "uri": "http://edamontology.org/operation_2422"
+                },
+                {
+                    "term": "Database search",
+                    "uri": "http://edamontology.org/operation_2421"
+                }
+            ],
+            "output": [
+                {
+                    "data": {
+                        "term": "Report",
+                        "uri": "http://edamontology.org/data_2048"
+                    },
+                    "format": [
+                        {
+                            "term": "JSON",
+                            "uri": "http://edamontology.org/format_3464"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "input": [
+                {
+                    "data": {
+                        "term": "Sequence variations",
+                        "uri": "http://edamontology.org/data_3498"
+                    },
+                    "format": [
+                        {
+                            "term": "SAM",
+                            "uri": "http://edamontology.org/format_2573"
+                        },
+                        {
+                            "term": "TSV",
+                            "uri": "http://edamontology.org/format_3475"
+                        },
+                        {
+                            "term": "VCF",
+                            "uri": "http://edamontology.org/format_3016"
+                        }
+                    ]
+                }
+            ],
+            "note": "identify_dna_file: from a file's header lines (those starting with # or @, plus the column line) returns the kind of file, its genome build when the header shows it, the vendor and version a chip export names, and which Aimosti report it gets. Data rows are dropped and nothing sent is stored.",
+            "operation": [
+                {
+                    "term": "Format detection",
+                    "uri": "http://edamontology.org/operation_3357"
+                }
+            ],
+            "output": [
+                {
+                    "data": {
+                        "term": "Report",
+                        "uri": "http://edamontology.org/data_2048"
+                    },
+                    "format": [
+                        {
+                            "term": "JSON",
+                            "uri": "http://edamontology.org/format_3464"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "homepage": "https://www.aimosti.com/developers",
+    "language": [
+        "Python"
+    ],
+    "lastUpdate": "2026-12-20T01:04:36.223796Z",
+    "license": "Proprietary",
+    "link": [
+        {
+            "note": "Claude connectors directory.",
+            "type": [
+                "Software catalogue"
+            ],
+            "url": "https://claude.ai/directory/aimosti-reference"
+        },
+        {
+            "note": "Connection instructions and the MCP Registry entry. The server's source code is not published.",
+            "type": [
+                "Repository"
+            ],
+            "url": "https://github.com/Aimosti/aimosti-mcp"
+        },
+        {
+            "note": "JSON API, GET only, no key.",
+            "type": [
+                "Service"
+            ],
+            "url": "https://www.aimosti.com/api/v1"
+        },
+        {
+            "note": "MCP server, Streamable HTTP, no sign-in. Use the address with www.",
+            "type": [
+                "Service"
+            ],
+            "url": "https://www.aimosti.com/mcp"
+        },
+        {
+            "note": "Official MCP Registry entry com.aimosti/reference.",
+            "type": [
+                "Software catalogue"
+            ],
+            "url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.aimosti/reference"
+        },
+        {
+            "type": [
+                "Helpdesk"
+            ],
+            "url": "https://www.aimosti.com/contact"
+        }
+    ],
+    "maturity": "Emerging",
+    "name": "Aimosti DNA reference",
+    "owner": "rainelli",
+    "toolType": [
+        "Web API"
+    ],
+    "topic": [
+        {
+            "term": "Genetic variation",
+            "uri": "http://edamontology.org/topic_0199"
+        },
+        {
+            "term": "Human genetics",
+            "uri": "http://edamontology.org/topic_3574"
+        },
+        {
+            "term": "Pharmacogenomics",
+            "uri": "http://edamontology.org/topic_0208"
+        }
+    ],
+    "version": [
+        "1.0.0"
+    ]
+}
