@@ -14,7 +14,7 @@ about:
   - LICENSE
   - orthofinder_hog/LICENSE
   - THIRD_PARTY_NOTICES.md
-  summary: Orthologous-Gene-Group Inference toolkit for plant pangenome analyses
+  summary: Orthologous-Gene-Group Inference toolkit for plant pangenome analyses.
 build:
   entry_points:
   - oggi = oggi:main
@@ -22,21 +22,18 @@ build:
   number: 0
   run_exports:
   - null
-  script: ' -m pip install . -vv --no-deps --no-build-isolation'
+  script: -m pip install . -vvv --no-deps --no-build-isolation --no-cache-dir
 extra:
   recipe-maintainers:
   - liushuotong
-  skip-lints:
-  - uses_setuptools
 package:
   name: oggi
-  version: 3.1.6
+  version: 3.2.1
 requirements:
   host:
   - python 3.11
   - pip
   - setuptools >=77
-  - wheel
   run:
   - python >=3.11
   - setuptools
@@ -64,9 +61,10 @@ requirements:
   - mcscanx
   - wgdi
   - agat
+  - quickjs
 source:
-  sha256: 3af1e1914f2d35bf661707f20aa5f92d9a00799c085118c03b91974975489cf2
-  url: https://github.com/liushuotong/oggi/archive/refs/tags/v3.1.6.tar.gz
+  sha256: 95e417235b27cdd4e044754fecfdabab6cb9b6144f82ceee676b13132e156ffe
+  url: https://github.com/liushuotong/oggi/archive/refs/tags/v3.2.1.tar.gz
 test:
   commands:
   - oggi --version
@@ -74,11 +72,7 @@ test:
   - python -c "import brotli"
   - python -c "import jwt; assert 'RS256' in jwt.algorithms.get_default_algorithms()"
   - astral -h
-  - pip check
   imports:
   - oggi
   - cluster_engine
   - orthofinder_hog
-  requires:
-  - pip
-  - python 3.11

@@ -3,10 +3,13 @@ about:
   doc_url: https://txnova.readthedocs.io
   home: https://github.com/leelieber2025/TxNova
   license: Apache-2.0
+  license_family: APACHE
   license_file: LICENSE
   summary: Experimental-group-specific novel intergenic transcripts from bulk RNA-seq
-    BAMs
+    BAMs.
 build:
+  entry_points:
+  - txnova = txnova.cli:app
   ignore_run_exports_from:
   - clangdev
   - libclang
@@ -16,9 +19,12 @@ build:
   - null
   script:
   - export LIBCLANG_PATH="${PREFIX}/lib"
-  - ' -m pip install . --no-deps --no-build-isolation -vv'
+  - -m pip install . --no-deps --no-build-isolation --no-cache-dir -vvv
   skip: true
 extra:
+  additional-platforms:
+  - linux-aarch64
+  - osx-arm64
   notes: 'Input is a coordinate-sorted, indexed BAM from STAR or HISAT2.
 
     Windows is not built; use WSL2.'
@@ -26,14 +32,14 @@ extra:
   - leelieber2025
 package:
   name: txnova
-  version: 0.2.0
+  version: 0.2.1
 requirements:
   build:
   - null
   - null
   - null
   host:
-  - python >=3.10,<3.15
+  - python
   - pip
   - maturin >=1.7,<2
   - clangdev .*
@@ -46,19 +52,19 @@ requirements:
   - bzip2
   - xz
   run:
-  - python >=3.10,<3.15
+  - python
   - typer >=0.12
   - pydantic >=2.5,<3
   - pyyaml >=6.0
   - pandas >=2.0,<3
   - rich >=13.0
   - jinja2 >=3.1
-  - pydeseq2 >=0.4
+  - pydeseq2 >=0.5
   - numpy >=1.23,<3
   - scipy >=1.9
 source:
-  sha256: 39b34d95511b774c4427b7d4ebe6043c3a4c559203fa9d945d2c94293de7e42c
-  url: https://pypi.io/packages/source/t/txnova/txnova-0.2.0.tar.gz
+  sha256: 22397d14baee6de9afac6ab692b9909d95693e11e2d62c74f2c4ba059fa6c7b9
+  url: https://pypi.org/packages/source/t/txnova/txnova-0.2.1.tar.gz
 test:
   commands:
   - txnova --version

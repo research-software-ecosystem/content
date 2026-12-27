@@ -1,0 +1,58 @@
+about:
+  dev_url: https://github.com/RunshengShang/LIA
+  home: https://github.com/RunshengShang/LIA
+  license: GPL-3.0-only
+  license_file:
+  - LICENSE
+  - kernel/core/licenses/miniprot-LICENSE.txt
+  summary: Comparative genome alignment and chain projection
+build:
+  binary_relocation: false
+  number: 0
+  run_exports:
+  - null
+  skip: true
+extra:
+  additional-platforms:
+  - linux-aarch64
+  - osx-arm64
+  notes: The lia launcher runs the packaged Python CLI and compiled workers.
+  recipe-maintainers:
+  - RunshengShang
+package:
+  name: lia
+  version: 1.0.0
+requirements:
+  build:
+  - null
+  - null
+  - null
+  - patchelf
+  - python
+  host:
+  - libboost-headers
+  - liblzma-devel
+  - openssl
+  - zlib
+  - zstd
+  run:
+  - liblzma
+  - libzlib
+  - openssl
+  - python >=3.9
+  - zstd
+source:
+  sha256: b4f621fd26a4c986c9756f0b52ccbf28e1aad87c107146fe6008bda1fe617330
+  url: https://github.com/RunshengShang/LIA/archive/8af4476380cfc845a28d44bfe5ee16f8e924773f.tar.gz
+test:
+  commands:
+  - lia --version | grep -Fx LIA1.0.0
+  - lia_test_dir=$(mktemp -d) && trap 'rm -rf -- "$lia_test_dir"' EXIT && cd "$lia_test_dir"
+  - python -c "from pathlib import Path; from random import Random; random = Random(1);
+    sequence = ''.join(random.choices('ACGT', k=8000)); insertion = ''.join(random.choices('ACGT',
+    k=1500)); Path('query.fa').write_text('>query\n' + sequence + '\n'); Path('target.fa').write_text('>target\n'
+    + sequence[:4000] + insertion + sequence[4000:] + '\n')"
+  - lia --query query.fa --target target.fa --output test-result --search-mode Auto
+    --output-format paf --downstream-analysis --threads 2
+  - test -s test-result/q1_t1.paf
+  - test -s test-result/downstream/primary.chain

@@ -1,29 +1,15 @@
 about:
-  description: "After quantification and protein inference are performed, it is known\
-    \ which peptide originated from which protein, as well as the intensity of each\
-    \ peptide. \nThe information available for each peptide now needs to be aggragated\
-    \ for their proteins. This tool performs the aggregation from the peptides to\
-    \ the protein in several steps. \nThe first step for the labeled protein quantification\
-    \ is the aggregation of the differently labeled peptides. Peptides with the same\
-    \ sequence, modifications and\ncharge are aggregated and the ratio between the\
-    \ intensity from the light and heavy version is calculated. \nThe next two aggregation\
-    \ steps are optional. One of them is the aggregation based on charge state. Similarily\
-    \ to the first step, peptides with the same sequence \nand modifications, but\
-    \ different charge states are being aggregated. \nThe next optional step does\
-    \ the same for peptides with the same sequence, but different modification. Those\
-    \ steps build upon each other. \nThe last step is the aggregation of all peptides\
-    \ of a protein. \nThe result of each aggregation step is given as a tab separated\
-    \ file. The aggregation is performed according to the given parameters for each\
-    \ step. \nIf an optional aggregation is not performed, the next step takes the\
-    \ result from the prior aggregation. \nFor example, if aggregation by charge and\
-    \ modification are skipped, the protein aggregation gets a collection of peptides,\
-    \ where a peptidesequence can occur \nwith different charge states and midifications.\n"
+  description: 'After JoinQuantPepIonsWithProteins, each quantified peptide ion is
+    assigned to a protein group. LabeledProteinQuantification combines the light and
+    heavy peptide intensities and calculates a light-to-heavy ratio for each protein
+    group and run.
+
+    '
   dev_url: https://github.com/CSBiology/ProteomIQon
-  doc_url: https://csbiology.github.io/ProteomIQon/tools/LabeledProteinQuantification.html
+  doc_url: https://csbiology.github.io/ProteomIQon/tools/labeled-protein-quantification/
   home: https://csbiology.github.io/ProteomIQon/
   license: MIT
-  summary: The tool LabeledProteinQuantification combines the results from ProteomIQon
-    ProteinInference and ProteomIQon PSMBasedQuantification
+  summary: Calculates light-to-heavy abundance ratios for protein groups.
 build:
   noarch: generic
   number: 0
@@ -31,7 +17,7 @@ build:
   - null
 package:
   name: proteomiqon-labeledproteinquantification
-  version: 0.0.5
+  version: 0.1.1
 requirements:
   build:
   - null
@@ -41,8 +27,8 @@ requirements:
   - dotnet-runtime >=10.0, <11.0
   - zlib
 source:
-  sha256: c266d2b7f964dde71ef7c597e12bfb5ad72cc7202a145753f5f786490a6cb76e
-  url: https://www.nuget.org/api/v2/package/ProteomIQon.LabeledProteinQuantification/0.0.5
+  sha256: a06268f9096cea972971d4b15e18acc82641088a3e19bcc2ed88848ac7c47692
+  url: https://www.nuget.org/api/v2/package/ProteomIQon.LabeledProteinQuantification/0.1.1
 test:
   commands:
   - test -x "$PREFIX/bin/proteomiqon-labeledproteinquantification"

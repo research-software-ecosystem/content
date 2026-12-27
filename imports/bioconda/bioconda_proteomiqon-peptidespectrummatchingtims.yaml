@@ -1,0 +1,38 @@
+about:
+  description: 'PeptideSpectrumMatchingTIMs identifies peptides from timsTOF runs
+    using precursor ion mobility data. It accepts mzlite input and follows the search
+    pattern used by MSFragger. PeptideSpectrumMatching performs the corresponding
+    search for mzlite and mzML files.
+
+    '
+  dev_url: https://github.com/CSBiology/ProteomIQon
+  doc_url: https://csbiology.github.io/ProteomIQon/tools/peptide-spectrum-matching-tims/
+  home: https://csbiology.github.io/ProteomIQon/
+  license: MIT
+  summary: Identifies peptides in timsTOF MS/MS data using precursor ion mobility.
+build:
+  noarch: generic
+  number: 0
+  run_exports:
+  - null
+package:
+  name: proteomiqon-peptidespectrummatchingtims
+  version: 0.1.1
+requirements:
+  build:
+  - null
+  host:
+  - unzip
+  run:
+  - dotnet-runtime >=10.0, <11.0
+  - zlib
+source:
+  sha256: 6102c25c97675a37dbff93bd536943070cc5329a4b5521b8b956c9f203fbcec1
+  url: https://www.nuget.org/api/v2/package/ProteomIQon.PeptideSpectrumMatchingTIMs/0.1.1
+test:
+  commands:
+  - test -x "$PREFIX/bin/proteomiqon-peptidespectrummatchingtims"
+  - test -f "$PREFIX/lib/dotnet/tools/PeptideSpectrumMatchingTIMs/ProteomIQon.PeptideSpectrumMatchingTIMs.dll"
+  - bash -n "$PREFIX/bin/proteomiqon-peptidespectrummatchingtims"
+  - grep -q "PeptideSpectrumMatchingTIMs/ProteomIQon.PeptideSpectrumMatchingTIMs.dll"
+    "$PREFIX/bin/proteomiqon-peptidespectrummatchingtims"

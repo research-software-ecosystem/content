@@ -1,25 +1,24 @@
 about:
-  description: 'LOSAT is a Rust implementation of BLAST-compatible local sequence
-    alignment
+  description: 'LOSAT is a drop-in Rust implementation of the local search programs
+    and
 
-    focused on certified local query/subject profiles for BLASTN, BLASTP, and
+    database tools of NCBI BLAST+ 2.17.0, and rpsbproc, in one standalone
 
-    TBLASTX. NCBI BLAST+ is a validation oracle only and is not a LOSAT runtime
-
-    or build dependency.
+    executable. It needs no BLAST+ installation or NCBI libraries.
 
     '
   dev_url: https://github.com/satoshikawato/LOSAT
-  doc_url: https://github.com/satoshikawato/LOSAT/blob/v0.1.0/README.md
+  doc_url: https://satoshikawato.github.io/LOSAT/
   home: https://github.com/satoshikawato/LOSAT
   license: MIT
   license_family: MIT
   license_file:
   - LICENSE
+  - THIRD_PARTY_NOTICES
   - THIRDPARTY.yml
-  summary: BLAST-compatible local sequence alignment tool implemented in Rust
+  summary: Rust implementation of the NCBI BLAST+ search programs and database tools
 build:
-  number: 1
+  number: 0
   run_exports:
   - null
 extra:
@@ -30,7 +29,7 @@ extra:
   - satoshikawato
 package:
   name: losat
-  version: 0.1.0
+  version: 0.2.0
 requirements:
   build:
   - null
@@ -38,13 +37,13 @@ requirements:
   - null
   - cargo-bundle-licenses
 source:
-  sha256: dc5ab9a34ec419f412892e9464f6947d6b57224e4691df8f8d558fe7371aadaf
-  url: https://github.com/satoshikawato/LOSAT/archive/refs/tags/v0.1.0.tar.gz
+  sha256: 2804acc610a1d417c2277b2da260736445be676d6d75cc9ec2f2e2115d19776a
+  url: https://github.com/satoshikawato/LOSAT/archive/refs/tags/v0.2.0.tar.gz
 test:
   commands:
   - test -x "${PREFIX}/bin/losat"
   - losat --version
   - losat --help
-  - losat blastp --help
-  - losat blastn --help
-  - losat tblastx --help
+  - losat blastp -help
+  - losat blastn -help
+  - losat tblastx -help

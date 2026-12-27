@@ -8,44 +8,48 @@ about:
   summary: Variant annotation in Python.
 build:
   entry_points:
-  - varcode-genes = varcode.cli.genes_script:main
-  - varcode = varcode.cli.effects_script:main
+  - varcode = varcode.cli.main:main
   noarch: python
   number: 0
   run_exports:
   - null
-  script: -m pip install . --no-deps --no-build-isolation --no-cache-dir -vvv
+  script:
+  - wget https://files.pythonhosted.org/packages/37/a8/dbf8126096eb30389f62c35ffb1535aeadb68b67483a48b05f7891e4296a/datacache-1.42.4.tar.gz
+  - tar -xvzf datacache-1.42.4.tar.gz
+  - cd datacache-1.42.4
+  - -m pip install . --no-deps --no-build-isolation --no-cache-dir -vvv
+  - cd ../
+  - -m pip install . --no-deps --no-build-isolation --no-cache-dir -vvv
 extra:
   recipe-maintainers:
   - jonasscheid
 package:
   name: varcode
-  version: 14.7.13
+  version: 15.16.0
 requirements:
   host:
-  - python >=3.9
+  - python >=3.11
   - pip
   - setuptools <82
+  - wget
+  - tar
   run:
-  - python >=3.9
+  - python >=3.11
   - setuptools <82
   - biopython >=1.64
-  - memoized-property >=1.0.2
   - numpy >=2.0.0,<3
-  - pandas >=2.0.0,<3
-  - pyensembl >=2.6.2
+  - pandas >=3,<4
+  - pyensembl >=2.47.0
   - pyvcf3 >=1.0.0
   - sercol >=0.1.4
-  - serializable >=0.2.1
+  - serializable >=1.1.0
+  - orfdata >=0.63.4,<1
+  - argcomplete
 source:
-  sha256: 0990accc3d573b9046bcec8a9f55d8467ef746be2fed14f9ffd2a99cf3043d60
-  url: https://pypi.org/packages/source/v/varcode/varcode-14.7.13.tar.gz
+  sha256: 8ea73ff1e2ccae780b2aa41d020690f272de45f5f002d6332cb173a1a2f17164
+  url: https://pypi.org/packages/source/v/varcode/varcode-15.16.0.tar.gz
 test:
   commands:
-  - varcode-genes --help
   - varcode --help
   imports:
-  - test
   - varcode
-  - varcode.cli
-  - varcode.effects

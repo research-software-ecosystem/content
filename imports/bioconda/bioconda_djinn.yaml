@@ -25,19 +25,22 @@ build:
   - CGO_ENABLED=0 go build -ldflags "-X github.com/blinkseq/djinn/cmd.VERSION=${PKG_VERSION}
     -s -w" -o $PREFIX/bin/djinn
 extra:
+  additional-platforms:
+  - linux-aarch64
+  - osx-arm64
   recipe-maintainers:
   - pdimens
 package:
   name: djinn
-  version: '3.1'
+  version: '3.2'
 requirements:
   build:
   - null
   - null
   - go-licenses
 source:
-  sha256: 2485111feed31b134de113750c427b4206d54488ead2510b289959cd1b0c96b5
-  url: https://github.com/BLinkseq/djinn/releases/download/3.1/djinn.3.1.tar.gz
+  sha256: aaca9b3b5f9aa0ea6183cf00319b57d7d079344b729bab838088019391adda5c
+  url: https://github.com/BLinkseq/djinn/releases/download/3.2/djinn.3.2.tar.gz
 test:
   commands:
   - djinn --version

@@ -11,7 +11,7 @@ build:
   entry_points:
   - cellbender = cellbender.base_cli:main
   noarch: python
-  number: 1
+  number: 0
   run_exports:
   - null
   script: -m pip install . --no-deps --no-build-isolation --no-cache-dir -vvv
@@ -23,7 +23,7 @@ extra:
   - mencian
 package:
   name: cellbender
-  version: 0.4.0
+  version: 0.5.0
 requirements:
   host:
   - python >=3.10
@@ -46,12 +46,14 @@ requirements:
   - lxml-html-clean
   - psutil
   - dill >0.3.1
+  - pyarrow
+  - python-duckdb
 source:
-  sha256: 91a6449d66c4dcff4368a52153d3d093a44c724abe69bc16dc4519bbfcafeaed
-  url: https://pypi.org/packages/source/c/cellbender/cellbender-0.4.0.tar.gz
+  sha256: 00a61bd0fe12e9b5ae456a72f24b164f48390304800854ed37b2bf528ad09560
+  url: https://pypi.org/packages/source/c/cellbender/cellbender-0.5.0.tar.gz
 test:
   commands:
   - cellbender --help
-  - cellbender --version | grep -Fx "0.4.0"
+  - cellbender --version | grep -Fx "0.5.0"
   imports:
   - cellbender

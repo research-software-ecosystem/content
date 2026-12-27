@@ -1,0 +1,58 @@
+about:
+  description: 'Python bindings (`import tsalign`) of tsalign, which aligns two DNA
+    sequences while allowing
+
+    for template switch mutations (TSMs) based on the four-point model. This is the
+    PyPI package
+
+    `tsalign`; the command line tool is the conda package `tsalign`.
+
+    '
+  dev_url: https://github.com/algbio/tsalign
+  doc_url: https://github.com/algbio/tsalign/blob/main/python_bindings/README.md
+  home: https://github.com/algbio/tsalign
+  license: BSD-2-Clause
+  license_family: BSD
+  license_file:
+  - LICENSE
+  - THIRDPARTY.yml
+  summary: Python bindings of tsalign, an aligner that accounts for template switch
+    mutations.
+build:
+  number: 0
+  run_exports:
+  - null
+extra:
+  additional-platforms:
+  - linux-aarch64
+  - osx-arm64
+  recipe-maintainers:
+  - sebschmi
+package:
+  name: python-tsalign
+  version: 9.0.1
+requirements:
+  build:
+  - python
+  - cross-python_
+  - maturin >=1.8,<2
+  - null
+  - null
+  - null
+  - cargo-bundle-licenses
+  host:
+  - python
+  - pip
+  - maturin >=1.8,<2
+  run:
+  - python
+source:
+  sha256: bf43448fed6e2882e75b918b7eacd70517047b6b184e0e4b69c748ba29c313b8
+  url: https://github.com/algbio/tsalign/archive/refs/tags/tsalign-v9.0.1.tar.gz
+test:
+  commands:
+  - pip check
+  imports:
+  - tsalign
+  requires:
+  - pip

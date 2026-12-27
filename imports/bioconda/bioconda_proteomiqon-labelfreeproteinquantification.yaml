@@ -1,26 +1,14 @@
 about:
-  description: "After quantification and protein inference are performed, it is known\
-    \ which peptide originated from which protein, as well as the intensity of each\
-    \ peptide. \nThe information available for each peptide now needs to be aggragated\
-    \ for their proteins.\nThis tool performs the aggregation from the peptides to\
-    \ the protein in several steps. The first two aggregation steps are optional.\
-    \ One of them is the \naggregation based on charge state. Peptides with the same\
-    \ sequence and modifications, but different charge states are being aggregated.\
-    \ The next optional step \ndoes the same for peptides with the same sequence,\
-    \ but different modifications. Those steps build upon each other. The last step\
-    \ is the aggregation of all \npeptides of a protein. The result of each aggregation\
-    \ step is given as a tab separated file. The aggregation is performed according\
-    \ to the given parameters for \neach step. If an optional aggregation is not performed,\
-    \ the next step takes the result from the prior aggregation. For example, if aggregation\
-    \ by charge and \nmodification are skipped, the protein aggregation is performed\
-    \ on previously unaggregated peptides, where a peptidesequence can occur with\
-    \ different charge \nstates and modifications.\n"
+  description: 'After JoinQuantPepIonsWithProteins every quantified peptide ion carries
+    its protein group. LabelFreeProteinQuantification turns these ion intensities
+    into one intensity per protein group and run.
+
+    '
   dev_url: https://github.com/CSBiology/ProteomIQon
-  doc_url: https://csbiology.github.io/ProteomIQon/tools/LabelFreeProteinQuantification.html
+  doc_url: https://csbiology.github.io/ProteomIQon/tools/label-free-protein-quantification/
   home: https://csbiology.github.io/ProteomIQon/
   license: MIT
-  summary: The tool LabelFreeProteinQuantification estimates protein abundances using
-    quantified peptide ions.
+  summary: Aggregates peptide ion intensities into label-free protein group abundances.
 build:
   noarch: generic
   number: 0
@@ -28,7 +16,7 @@ build:
   - null
 package:
   name: proteomiqon-labelfreeproteinquantification
-  version: 0.0.5
+  version: 0.1.1
 requirements:
   build:
   - null
@@ -38,8 +26,8 @@ requirements:
   - dotnet-runtime >=10.0, <11.0
   - zlib
 source:
-  sha256: 23a15f8e5c51ed678f54bb22a5f89f3704423751056cee32b7d9ff6d5d522574
-  url: https://www.nuget.org/api/v2/package/ProteomIQon.LabelFreeProteinQuantification/0.0.5
+  sha256: 78265dd90cf07b9611b97d3f47c0d578e2bfb0dcdb3ca2b7b4c299129efab914
+  url: https://www.nuget.org/api/v2/package/ProteomIQon.LabelFreeProteinQuantification/0.1.1
 test:
   commands:
   - test -x "$PREFIX/bin/proteomiqon-labelfreeproteinquantification"
