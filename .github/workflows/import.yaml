@@ -354,6 +354,44 @@ jobs:
         commit_message: import WorkflowHub data
         branch: workflowhub-import-branch
         create_branch: true
+  tess:
+    runs-on: ubuntu-latest
+    outputs:
+      commit_hash: ${{ steps.commit-and-push-tess.outputs.commit_hash }}
+    steps:
+    - name: checkout contents repository
+      uses: actions/checkout@v7
+      with:
+        ref: ${{ github.ref }}
+    - name: delete previous import branch
+      run: |
+        branch_name="tess-import-branch"
+        # Check if the branch exists on the remote repository
+        if git rev-parse --verify --quiet "origin/$branch_name"; then
+          # The branch exists, so it can be safely deleted
+          git push origin --delete "$branch_name"
+          echo "Branch $branch_name has been deleted."
+        else
+          # The branch does not exist
+          echo "Branch $branch_name does not exist on the remote repository."
+        fi
+    - name: Create and checkout feature branch
+      run: git checkout -b tess-import-branch
+    - name: import TeSS training materials from server
+      uses: research-software-ecosystem/utils/tess-import@main
+      with:
+        repo-user: ${{ secrets.GITHUB_USER }}
+        repo-token: ${{ secrets.GITHUB_TOKEN }}
+    - name: Commit and Push Changes
+      id: commit-and-push-tess
+      uses: stefanzweifel/git-auto-commit-action@v7
+      with:
+        commit_user_name: Tools Platform Ecosystem bot
+        commit_user_email: tpe-bot@github.com
+        commit_author: Tools Platform Ecosystem bot <tpe-bot@github.com>
+        commit_message: import TeSS training materials
+        branch: tess-import-branch
+        create_branch: true
   notify:
     # Runs whatever the importers did: a failure opens or updates the tracking
     # issue for that resource, and a success closes it again. Parallel to
@@ -369,6 +407,7 @@ jobs:
       - debian-med
       - bioconductor
       - workflowhub
+      - tess
     if: always()
     permissions:
       # A job-level permissions map sets every scope it does not mention to
@@ -411,6 +450,7 @@ jobs:
       - debian-med
       - bioconductor
       - workflowhub
+      - tess
     if: always()
     steps:
       - name: Checkout Repository
@@ -442,6 +482,7 @@ jobs:
           merge_branch_if_exists "debianmed-import-branch"
           merge_branch_if_exists "bioconductor-import-branch"
           merge_branch_if_exists "workflowhub-import-branch"
+          merge_branch_if_exists "tess-import-branch"
           # Push only if a merge actually moved HEAD. Comparing against
           # origin/master instead would read a master that advanced during the
           # run as evidence that something merged, and push the stale checkout.
@@ -628,6 +669,7 @@ jobs:
           delete_branch_if_exists "debianmed-import-branch"
           delete_branch_if_exists "bioconductor-import-branch"
           delete_branch_if_exists "workflowhub-import-branch"
+          delete_branch_if_exists "tess-import-branch"
           delete_branch_if_exists "bioconductor-to-biotools-branch"
   build-dumps:
     # Build each aggregate dataset dump right after the imports have merged,
