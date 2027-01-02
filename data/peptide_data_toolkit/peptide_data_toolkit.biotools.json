@@ -1,395 +1,402 @@
 {
-    "additionDate": "2026-12-28T11:52:16.055467Z",
-    "biotoolsCURIE": "biotools:peptide_data_toolkit",
-    "biotoolsID": "peptide_data_toolkit",
-    "cost": "Free of charge",
-    "credit": [
-        {
-            "name": "SeqLine Bio",
-            "typeRole": [
-                "Maintainer",
-                "Provider"
-            ],
-            "url": "https://seqline.bio/about"
-        }
-    ],
-    "description": "Peptide Data Toolkit is open-source software maintained by SeqLine Bio (https://seqline.bio/). It checks structured certificates of analysis (COAs) for research peptides and flags conflicting identifiers, dates, quantities and results outside stated limits. Users can match receipts to COAs by issuer and report number, compare lot numbers across documents, review changes between report revisions and convert tables between CSV, TSV, XLSX and JSON. Files are processed locally in a browser or with the Python command-line tool. The checks cannot authenticate a report or establish sample identity or purity.",
-    "documentation": [
-        {
-            "note": "Field definitions, supported file formats and Excel workbook layout.",
-            "type": [
-                "User manual"
-            ],
-            "url": "https://tools.seqline.bio/docs/data/"
-        },
-        {
-            "note": "Review rules, matching criteria and limitations.",
-            "type": [
-                "User manual"
-            ],
-            "url": "https://tools.seqline.bio/docs/rules/"
-        },
-        {
-            "type": [
-                "General"
-            ],
-            "url": "https://tools.seqline.bio/docs/"
-        }
-    ],
-    "download": [
-        {
-            "note": "Pre-release source archive with fictional examples and regression tests.",
-            "type": "Source code",
-            "url": "https://github.com/seqline-bio/peptide-data-toolkit/releases/download/v0.3.0/Peptide-Data-Toolkit-0.3.0-source.zip",
-            "version": "0.3.0"
-        }
-    ],
-    "editPermission": {
-        "type": "private"
+  "additionDate": "2026-12-28T11:52:16.055467Z",
+  "biotoolsCURIE": "biotools:peptide_data_toolkit",
+  "biotoolsID": "peptide_data_toolkit",
+  "cost": "Free of charge",
+  "credit": [
+    {
+      "name": "SeqLine Bio",
+      "typeRole": [
+        "Maintainer",
+        "Provider"
+      ],
+      "url": "https://seqline.bio/about"
+    }
+  ],
+  "description": "Peptide Data Toolkit is open-source software maintained by SeqLine Bio (https://seqline.bio/). It checks structured certificates of analysis (COAs) for research peptides and flags conflicting identifiers, dates, quantities and results outside stated limits. Users can match receipts to COAs by issuer and report number, compare lot numbers across documents, review changes between report revisions and convert tables between CSV, TSV, XLSX and JSON. Files are processed locally in a browser or with the Python command-line tool. The checks cannot authenticate a report or establish sample identity or purity.",
+  "documentation": [
+    {
+      "type": [
+        "General"
+      ],
+      "url": "https://tools.seqline.bio/docs/"
     },
-    "function": [
+    {
+      "note": "Field definitions, supported file formats and Excel workbook layout.",
+      "type": [
+        "User manual"
+      ],
+      "url": "https://tools.seqline.bio/docs/data/"
+    },
+    {
+      "note": "Review rules, matching criteria and limitations.",
+      "type": [
+        "User manual"
+      ],
+      "url": "https://tools.seqline.bio/docs/rules/"
+    },
+    {
+      "note": "SeqLine Bio COA field guide for distinguishing manufacturer lot numbers, report identifiers and reported results before importing data.",
+      "type": [
+        "Training material"
+      ],
+      "url": "https://seqline.bio/peptide-coa-hplc-ms-explained#coa-field-guide"
+    }
+  ],
+  "download": [
+    {
+      "note": "Pre-release source archive with fictional examples and regression tests.",
+      "type": "Source code",
+      "url": "https://github.com/seqline-bio/peptide-data-toolkit/releases/download/v0.3.0/Peptide-Data-Toolkit-0.3.0-source.zip",
+      "version": "0.3.0"
+    }
+  ],
+  "editPermission": {
+    "type": "private"
+  },
+  "function": [
+    {
+      "cmd": "peptide-data check examples/coa.csv",
+      "input": [
         {
-            "cmd": "peptide-data check examples/coa.csv",
-            "input": [
-                {
-                    "data": {
-                        "term": "Quality control report",
-                        "uri": "http://edamontology.org/data_3914"
-                    },
-                    "format": [
-                        {
-                            "term": "CSV",
-                            "uri": "http://edamontology.org/format_3752"
-                        },
-                        {
-                            "term": "JSON",
-                            "uri": "http://edamontology.org/format_3464"
-                        },
-                        {
-                            "term": "TSV",
-                            "uri": "http://edamontology.org/format_3475"
-                        },
-                        {
-                            "term": "xlsx",
-                            "uri": "http://edamontology.org/format_3620"
-                        }
-                    ]
-                }
-            ],
-            "note": "Check structured COA rows for inconsistent identifiers, dates, quantities and results outside stated limits.",
-            "operation": [
-                {
-                    "term": "Validation",
-                    "uri": "http://edamontology.org/operation_2428"
-                }
-            ],
-            "output": [
-                {
-                    "data": {
-                        "term": "Report",
-                        "uri": "http://edamontology.org/data_2048"
-                    },
-                    "format": [
-                        {
-                            "term": "CSV",
-                            "uri": "http://edamontology.org/format_3752"
-                        },
-                        {
-                            "term": "JSON",
-                            "uri": "http://edamontology.org/format_3464"
-                        },
-                        {
-                            "term": "TSV",
-                            "uri": "http://edamontology.org/format_3475"
-                        },
-                        {
-                            "term": "xlsx",
-                            "uri": "http://edamontology.org/format_3620"
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "cmd": "peptide-data compare examples/earlier.csv examples/later.csv --changes-only -o changes.xlsx",
-            "input": [
-                {
-                    "data": {
-                        "term": "Quality control report",
-                        "uri": "http://edamontology.org/data_3914"
-                    },
-                    "format": [
-                        {
-                            "term": "CSV",
-                            "uri": "http://edamontology.org/format_3752"
-                        },
-                        {
-                            "term": "JSON",
-                            "uri": "http://edamontology.org/format_3464"
-                        },
-                        {
-                            "term": "TSV",
-                            "uri": "http://edamontology.org/format_3475"
-                        },
-                        {
-                            "term": "xlsx",
-                            "uri": "http://edamontology.org/format_3620"
-                        }
-                    ]
-                },
-                {
-                    "data": {
-                        "term": "Quality control report",
-                        "uri": "http://edamontology.org/data_3914"
-                    },
-                    "format": [
-                        {
-                            "term": "CSV",
-                            "uri": "http://edamontology.org/format_3752"
-                        },
-                        {
-                            "term": "JSON",
-                            "uri": "http://edamontology.org/format_3464"
-                        },
-                        {
-                            "term": "TSV",
-                            "uri": "http://edamontology.org/format_3475"
-                        },
-                        {
-                            "term": "xlsx",
-                            "uri": "http://edamontology.org/format_3620"
-                        }
-                    ]
-                }
-            ],
-            "note": "Compare earlier and later COA tables and flag changes or unresolved matches.",
-            "operation": [
-                {
-                    "term": "Comparison",
-                    "uri": "http://edamontology.org/operation_2424"
-                }
-            ],
-            "output": [
-                {
-                    "data": {
-                        "term": "Report",
-                        "uri": "http://edamontology.org/data_2048"
-                    },
-                    "format": [
-                        {
-                            "term": "CSV",
-                            "uri": "http://edamontology.org/format_3752"
-                        },
-                        {
-                            "term": "JSON",
-                            "uri": "http://edamontology.org/format_3464"
-                        },
-                        {
-                            "term": "TSV",
-                            "uri": "http://edamontology.org/format_3475"
-                        },
-                        {
-                            "term": "xlsx",
-                            "uri": "http://edamontology.org/format_3620"
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "cmd": "peptide-data convert examples/vendor.csv -o normalized.tsv",
-            "input": [
-                {
-                    "data": {
-                        "term": "Report",
-                        "uri": "http://edamontology.org/data_2048"
-                    },
-                    "format": [
-                        {
-                            "term": "CSV",
-                            "uri": "http://edamontology.org/format_3752"
-                        },
-                        {
-                            "term": "JSON",
-                            "uri": "http://edamontology.org/format_3464"
-                        },
-                        {
-                            "term": "TSV",
-                            "uri": "http://edamontology.org/format_3475"
-                        },
-                        {
-                            "term": "xlsx",
-                            "uri": "http://edamontology.org/format_3620"
-                        }
-                    ]
-                }
-            ],
-            "note": "Convert structured report tables while reviewing column mappings and preserving text identifiers.",
-            "operation": [
-                {
-                    "term": "Conversion",
-                    "uri": "http://edamontology.org/operation_3434"
-                }
-            ],
-            "output": [
-                {
-                    "data": {
-                        "term": "Report",
-                        "uri": "http://edamontology.org/data_2048"
-                    },
-                    "format": [
-                        {
-                            "term": "CSV",
-                            "uri": "http://edamontology.org/format_3752"
-                        },
-                        {
-                            "term": "JSON",
-                            "uri": "http://edamontology.org/format_3464"
-                        },
-                        {
-                            "term": "TSV",
-                            "uri": "http://edamontology.org/format_3475"
-                        },
-                        {
-                            "term": "xlsx",
-                            "uri": "http://edamontology.org/format_3620"
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "cmd": "peptide-data trace examples/trace-demo.xlsx -o findings.xlsx",
-            "input": [
-                {
-                    "data": {
-                        "term": "Quality control report",
-                        "uri": "http://edamontology.org/data_3914"
-                    },
-                    "format": [
-                        {
-                            "term": "CSV",
-                            "uri": "http://edamontology.org/format_3752"
-                        },
-                        {
-                            "term": "JSON",
-                            "uri": "http://edamontology.org/format_3464"
-                        },
-                        {
-                            "term": "TSV",
-                            "uri": "http://edamontology.org/format_3475"
-                        },
-                        {
-                            "term": "xlsx",
-                            "uri": "http://edamontology.org/format_3620"
-                        }
-                    ]
-                },
-                {
-                    "data": {
-                        "term": "Report",
-                        "uri": "http://edamontology.org/data_2048"
-                    },
-                    "format": [
-                        {
-                            "term": "CSV",
-                            "uri": "http://edamontology.org/format_3752"
-                        },
-                        {
-                            "term": "JSON",
-                            "uri": "http://edamontology.org/format_3464"
-                        },
-                        {
-                            "term": "TSV",
-                            "uri": "http://edamontology.org/format_3475"
-                        },
-                        {
-                            "term": "xlsx",
-                            "uri": "http://edamontology.org/format_3620"
-                        }
-                    ]
-                }
-            ],
-            "note": "Compare receipt and packing list lots against COA lots. A linked COA table is optional.",
-            "operation": [
-                {
-                    "term": "Comparison",
-                    "uri": "http://edamontology.org/operation_2424"
-                }
-            ],
-            "output": [
-                {
-                    "data": {
-                        "term": "Report",
-                        "uri": "http://edamontology.org/data_2048"
-                    },
-                    "format": [
-                        {
-                            "term": "CSV",
-                            "uri": "http://edamontology.org/format_3752"
-                        },
-                        {
-                            "term": "JSON",
-                            "uri": "http://edamontology.org/format_3464"
-                        },
-                        {
-                            "term": "TSV",
-                            "uri": "http://edamontology.org/format_3475"
-                        },
-                        {
-                            "term": "xlsx",
-                            "uri": "http://edamontology.org/format_3620"
-                        }
-                    ]
-                }
-            ]
+          "data": {
+            "term": "Quality control report",
+            "uri": "http://edamontology.org/data_3914"
+          },
+          "format": [
+            {
+              "term": "xlsx",
+              "uri": "http://edamontology.org/format_3620"
+            },
+            {
+              "term": "CSV",
+              "uri": "http://edamontology.org/format_3752"
+            },
+            {
+              "term": "JSON",
+              "uri": "http://edamontology.org/format_3464"
+            },
+            {
+              "term": "TSV",
+              "uri": "http://edamontology.org/format_3475"
+            }
+          ]
         }
-    ],
-    "homepage": "https://tools.seqline.bio/",
-    "language": [
-        "JavaScript",
-        "Python"
-    ],
-    "lastUpdate": "2026-12-29T02:31:46.206573Z",
-    "license": "MIT",
-    "link": [
+      ],
+      "note": "Check structured COA rows for inconsistent identifiers, dates, quantities and results outside stated limits.",
+      "operation": [
         {
-            "type": [
-                "Issue tracker"
-            ],
-            "url": "https://github.com/seqline-bio/peptide-data-toolkit/issues"
+          "term": "Validation",
+          "uri": "http://edamontology.org/operation_2428"
+        }
+      ],
+      "output": [
+        {
+          "data": {
+            "term": "Report",
+            "uri": "http://edamontology.org/data_2048"
+          },
+          "format": [
+            {
+              "term": "xlsx",
+              "uri": "http://edamontology.org/format_3620"
+            },
+            {
+              "term": "CSV",
+              "uri": "http://edamontology.org/format_3752"
+            },
+            {
+              "term": "JSON",
+              "uri": "http://edamontology.org/format_3464"
+            },
+            {
+              "term": "TSV",
+              "uri": "http://edamontology.org/format_3475"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cmd": "peptide-data trace examples/trace-demo.xlsx -o findings.xlsx",
+      "input": [
+        {
+          "data": {
+            "term": "Report",
+            "uri": "http://edamontology.org/data_2048"
+          },
+          "format": [
+            {
+              "term": "xlsx",
+              "uri": "http://edamontology.org/format_3620"
+            },
+            {
+              "term": "CSV",
+              "uri": "http://edamontology.org/format_3752"
+            },
+            {
+              "term": "JSON",
+              "uri": "http://edamontology.org/format_3464"
+            },
+            {
+              "term": "TSV",
+              "uri": "http://edamontology.org/format_3475"
+            }
+          ]
         },
         {
-            "type": [
-                "Repository"
-            ],
-            "url": "https://github.com/seqline-bio/peptide-data-toolkit"
+          "data": {
+            "term": "Quality control report",
+            "uri": "http://edamontology.org/data_3914"
+          },
+          "format": [
+            {
+              "term": "xlsx",
+              "uri": "http://edamontology.org/format_3620"
+            },
+            {
+              "term": "CSV",
+              "uri": "http://edamontology.org/format_3752"
+            },
+            {
+              "term": "JSON",
+              "uri": "http://edamontology.org/format_3464"
+            },
+            {
+              "term": "TSV",
+              "uri": "http://edamontology.org/format_3475"
+            }
+          ]
         }
-    ],
-    "maturity": "Emerging",
-    "name": "Peptide Data Toolkit",
-    "otherID": [
+      ],
+      "note": "Compare receipt and packing list lots against COA lots. A linked COA table is optional.",
+      "operation": [
         {
-            "type": "doi",
-            "value": "doi:10.5281/zenodo.25735828"
+          "term": "Comparison",
+          "uri": "http://edamontology.org/operation_2424"
         }
-    ],
-    "owner": "Seqline",
-    "toolType": [
-        "Command-line tool",
-        "Web application"
-    ],
-    "topic": [
+      ],
+      "output": [
         {
-            "term": "Data management",
-            "uri": "http://edamontology.org/topic_3071"
+          "data": {
+            "term": "Report",
+            "uri": "http://edamontology.org/data_2048"
+          },
+          "format": [
+            {
+              "term": "xlsx",
+              "uri": "http://edamontology.org/format_3620"
+            },
+            {
+              "term": "CSV",
+              "uri": "http://edamontology.org/format_3752"
+            },
+            {
+              "term": "JSON",
+              "uri": "http://edamontology.org/format_3464"
+            },
+            {
+              "term": "TSV",
+              "uri": "http://edamontology.org/format_3475"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cmd": "peptide-data compare examples/earlier.csv examples/later.csv --changes-only -o changes.xlsx",
+      "input": [
+        {
+          "data": {
+            "term": "Quality control report",
+            "uri": "http://edamontology.org/data_3914"
+          },
+          "format": [
+            {
+              "term": "xlsx",
+              "uri": "http://edamontology.org/format_3620"
+            },
+            {
+              "term": "CSV",
+              "uri": "http://edamontology.org/format_3752"
+            },
+            {
+              "term": "JSON",
+              "uri": "http://edamontology.org/format_3464"
+            },
+            {
+              "term": "TSV",
+              "uri": "http://edamontology.org/format_3475"
+            }
+          ]
         },
         {
-            "term": "Data quality management",
-            "uri": "http://edamontology.org/topic_3572"
+          "data": {
+            "term": "Quality control report",
+            "uri": "http://edamontology.org/data_3914"
+          },
+          "format": [
+            {
+              "term": "xlsx",
+              "uri": "http://edamontology.org/format_3620"
+            },
+            {
+              "term": "CSV",
+              "uri": "http://edamontology.org/format_3752"
+            },
+            {
+              "term": "JSON",
+              "uri": "http://edamontology.org/format_3464"
+            },
+            {
+              "term": "TSV",
+              "uri": "http://edamontology.org/format_3475"
+            }
+          ]
         }
-    ],
-    "version": [
-        "0.3.0"
-    ]
+      ],
+      "note": "Compare earlier and later COA tables and flag changes or unresolved matches.",
+      "operation": [
+        {
+          "term": "Comparison",
+          "uri": "http://edamontology.org/operation_2424"
+        }
+      ],
+      "output": [
+        {
+          "data": {
+            "term": "Report",
+            "uri": "http://edamontology.org/data_2048"
+          },
+          "format": [
+            {
+              "term": "xlsx",
+              "uri": "http://edamontology.org/format_3620"
+            },
+            {
+              "term": "CSV",
+              "uri": "http://edamontology.org/format_3752"
+            },
+            {
+              "term": "JSON",
+              "uri": "http://edamontology.org/format_3464"
+            },
+            {
+              "term": "TSV",
+              "uri": "http://edamontology.org/format_3475"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cmd": "peptide-data convert examples/vendor.csv -o normalized.tsv",
+      "input": [
+        {
+          "data": {
+            "term": "Report",
+            "uri": "http://edamontology.org/data_2048"
+          },
+          "format": [
+            {
+              "term": "xlsx",
+              "uri": "http://edamontology.org/format_3620"
+            },
+            {
+              "term": "CSV",
+              "uri": "http://edamontology.org/format_3752"
+            },
+            {
+              "term": "JSON",
+              "uri": "http://edamontology.org/format_3464"
+            },
+            {
+              "term": "TSV",
+              "uri": "http://edamontology.org/format_3475"
+            }
+          ]
+        }
+      ],
+      "note": "Convert structured report tables while reviewing column mappings and preserving text identifiers.",
+      "operation": [
+        {
+          "term": "Conversion",
+          "uri": "http://edamontology.org/operation_3434"
+        }
+      ],
+      "output": [
+        {
+          "data": {
+            "term": "Report",
+            "uri": "http://edamontology.org/data_2048"
+          },
+          "format": [
+            {
+              "term": "xlsx",
+              "uri": "http://edamontology.org/format_3620"
+            },
+            {
+              "term": "CSV",
+              "uri": "http://edamontology.org/format_3752"
+            },
+            {
+              "term": "JSON",
+              "uri": "http://edamontology.org/format_3464"
+            },
+            {
+              "term": "TSV",
+              "uri": "http://edamontology.org/format_3475"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "homepage": "https://tools.seqline.bio/",
+  "language": [
+    "Python",
+    "JavaScript"
+  ],
+  "lastUpdate": "2027-01-02T11:22:17.452859Z",
+  "license": "MIT",
+  "link": [
+    {
+      "type": [
+        "Repository"
+      ],
+      "url": "https://github.com/seqline-bio/peptide-data-toolkit"
+    },
+    {
+      "type": [
+        "Issue tracker"
+      ],
+      "url": "https://github.com/seqline-bio/peptide-data-toolkit/issues"
+    }
+  ],
+  "maturity": "Emerging",
+  "name": "Peptide Data Toolkit",
+  "otherID": [
+    {
+      "type": "doi",
+      "value": "doi:10.5281/zenodo.25735828"
+    }
+  ],
+  "owner": "Seqline",
+  "toolType": [
+    "Web application",
+    "Command-line tool"
+  ],
+  "topic": [
+    {
+      "term": "Data quality management",
+      "uri": "http://edamontology.org/topic_3572"
+    },
+    {
+      "term": "Data management",
+      "uri": "http://edamontology.org/topic_3071"
+    }
+  ],
+  "version": [
+    "0.3.0"
+  ]
 }
