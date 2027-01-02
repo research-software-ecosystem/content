@@ -20,7 +20,7 @@
             "url": "https://readyourdna.com/about"
         }
     ],
-    "description": "Web application that turns a raw DNA file a person already holds into personal reports. It reads genotyping-array exports from 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA and Living DNA, and whole-genome VCF and gVCF files on GRCh37 or GRCh38. The reports cover polygenic scores for 102 health traits, each combining every published score the PGS Catalog keeps for the trait, ancestry-corrected; 85 everyday traits read from single well-studied positions; medication response for 717 medicines, with guideline calls from PharmCAT (CPIC, DPWG) kept apart from PharmGKB research findings; carrier annotation across 3,321 inherited conditions from ClinVar, graded into three confidence tiers; and 5,000+ individually researched variants. Each result links to the studies behind it. On a computer, chip files can be analysed in the browser without upload; otherwise files are processed on a server in the EU. Free to start; the full report is paid once. Educational, not medical advice.",
+    "description": "Web application that turns a raw DNA file a person already holds into personal reports. It reads genotyping-array exports from 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA and Living DNA, and whole-genome VCF and gVCF files on GRCh37 or GRCh38. Positions an array does not read are imputed with Beagle 5.5 from the 1000 Genomes high-coverage panel. The reports cover polygenic scores from the PGS Catalog for 147 health traits, ranked against reference genomes of similar ancestry; 68 lifestyle traits; medication response for 717 medicines, with guideline calls from PharmCAT (CPIC, DPWG) kept apart from PharmGKB research findings; carrier annotation across 3,312 inherited conditions from ClinVar in three confidence tiers; 94 nutrition results; and 5,000+ researched variants. Each result links to its studies. On a computer the analysis can run in the browser without upload; otherwise on a server in the EU. Free to start; each report is paid once. Educational, not medical advice.",
     "documentation": [
         {
             "note": "Every section of a report, each with one real result from a sample genome.",
@@ -135,11 +135,15 @@
                     ]
                 }
             ],
-            "note": "Input: a genotyping-array raw data export (tab- or comma-separated text from 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA or Living DNA; .txt, .csv, .gz or the .zip the company sends) or a whole-genome VCF or gVCF (.vcf or .vcf.gz, GRCh37 or GRCh38), up to 10 GB. Positions are normalised onto one genome edition and annotated against dbSNP and gnomAD, the genome is assigned the nearest 1000 Genomes super-population, and the results are read against the PGS Catalog, PharmCAT, PharmGKB and ClinVar. Output: an interactive report with health and everyday traits, medication response, carrier annotation and a variant explorer.",
+            "note": "Input: a genotyping-array raw data export (tab- or comma-separated text from 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA or Living DNA; .txt, .csv, .gz or the .zip the company sends) or a whole-genome VCF or gVCF (.vcf or .vcf.gz, GRCh37 or GRCh38), up to 10 GB. Positions are normalised onto one genome edition and annotated against dbSNP and gnomAD, positions an array did not read are imputed with Beagle 5.5, and polygenic scores are ranked against 1000 Genomes and Human Genome Diversity Project genomes of similar ancestry. The results are read against the PGS Catalog, PharmCAT, PharmGKB and ClinVar. Output: an interactive report with health and lifestyle traits, nutrition, medication response, carrier annotation and a variant explorer.",
             "operation": [
                 {
                     "term": "Genetic variation analysis",
                     "uri": "http://edamontology.org/operation_3197"
+                },
+                {
+                    "term": "Imputation",
+                    "uri": "http://edamontology.org/operation_3557"
                 },
                 {
                     "term": "SNP annotation",
@@ -167,7 +171,7 @@
         "JavaScript",
         "Python"
     ],
-    "lastUpdate": "2026-12-08T20:55:43.376767Z",
+    "lastUpdate": "2027-01-02T09:43:32.647279Z",
     "license": "Proprietary",
     "link": [
         {
@@ -214,6 +218,10 @@
         {
             "term": "Human genetics",
             "uri": "http://edamontology.org/topic_3574"
+        },
+        {
+            "term": "Nutritional science",
+            "uri": "http://edamontology.org/topic_3390"
         },
         {
             "term": "Pharmacogenomics",
